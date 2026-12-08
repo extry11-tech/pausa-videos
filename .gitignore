@@ -1,0 +1,25 @@
+work/
+scripts/assets/
+scripts/renders/
+__pycache__/
+# the pack (zack-3d-short) is only stored encrypted in pack/pack.tgz.enc
+ready/
+docs-pack/
+scripts/doc_pose.py
+scripts/family.py
+scripts/fetch_polyhaven.py
+scripts/fix_*.py
+scripts/kitchen_*.py
+scripts/living_room.py
+scripts/make_kitchen_tex.py
+scripts/mpfb_loadpack.py
+scripts/paint_family.py
+scripts/post.py
+scripts/render_frames.py
+scripts/street.py
+scripts/pausa_shots.py
+scripts/compose.py
+scripts/tex/calendar.png
+scripts/tex/drawing.png
+scripts/tex/math_test.png
+scripts/tex/tvshow_*.png

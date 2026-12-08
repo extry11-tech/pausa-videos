@@ -1,0 +1,132 @@
+name: short
+# Builds one Pausa short in the cloud, free: this repo is public, so GitHub's runners cost nothing.
+#   mode=test  -> one frame per shot (contact sheet) pushed to the `renders` branch
+#   mode=voice -> only the voice (wav + timings) pushed to `renders`
+#   mode=full  -> whole video: bake here, render in parallel shards, compose -> `renders` branch
+# The pack (characters, set scripts) is only stored encrypted (pack/pack.tgz.enc, key in secret PACK_KEY),
+# and the baked scene travels between jobs encrypted too.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "test | full | voice", default: "full" }
+      samples: { description: "Cycles samples", default: "24" }
+      width: { description: "frame width (9:16)", default: "720" }
+      shards: { description: "parallel render jobs", default: "20" }
+      voice: { description: "gemini | piper | eleven", default: "gemini" }
+
+permissions:
+  contents: write
+
+env:
+  BPY: "bpy==5.3.0"
+  PYV: "3.13"
+  GH_TOKEN: ${{ github.token }}
+  PACK_KEY: ${{ secrets.PACK_KEY }}
+
+jobs:
+  prep:
+    # safety: never run while the repo is private (private runs would spend the account's minutes)
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      frames: ${{ steps.meta.outputs.frames }}
+      shards: ${{ steps.meta.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: sh pack/unpack.sh
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYV }}", cache: pip, cache-dependency-path: requirements.txt }
+      - name: System libs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null
+      - name: Python packages
+        run: pip install -q "$BPY" -r requirements.txt
+      - uses: actions/cache@v4
+        with: { path: scripts/assets, key: "polyhaven-${{ hashFiles('pausa/assets.txt') }}" }
+      - name: Poly Haven assets + font
+        run: |
+          [ -d scripts/assets/dining_table ] || (cd scripts && python fetch_polyhaven.py "$(sed -n 1p ../pausa/assets.txt)" "$(sed -n 2p ../pausa/assets.txt)")
+          mkdir -p work && curl -sSL -o work/Montserrat.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
+      - name: Voice + word times
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE }}
+          ELEVEN_VOICE_ID: ${{ vars.ELEVEN_VOICE_ID }}
+        run: python scripts/voice.py pausa/script.txt work/voice --engine ${{ inputs.voice }}
+      - name: Voice check -> renders branch
+        if: inputs.mode == 'voice'
+        run: python scripts/publish.py work/voice/vo.wav "voice-$(date +%Y%m%d-%H%M).wav" work/voice/words.json
+      - name: Build set + bake every frame
+        if: inputs.mode != 'voice'
+        run: |
+          mkdir -p scripts/renders work/test
+          python scripts/make_pausa_tex.py
+          python scripts/run_bpy.py ready/family_ready.blend scripts/kitchen_set.py -- none 16 360
+          F=none; [ "${{ inputs.mode }}" = "test" ] && F=shots
+          python scripts/run_bpy.py scripts/renders/kitchen.blend scripts/pausa_shots.py -- work/voice work/test ${{ inputs.samples }} ${{ inputs.width }} $F | grep -E "DUR|TABLE|BAKED|FRAME|rror"
+      - id: meta
+        if: inputs.mode != 'voice'
+        run: |
+          python -c "import json;print('frames='+str(json.load(open('scripts/renders/pausa_anim.json'))['N']))" >> $GITHUB_OUTPUT
+          python -c "import json;n=int('${{ inputs.shards }}');print('shards='+json.dumps(list(range(n))))" >> $GITHUB_OUTPUT
+      - name: Test sheet -> renders branch
+        if: inputs.mode == 'test'
+        run: |
+          python scripts/contact.py work/test work/sheet.jpg 6
+          python scripts/publish.py work/sheet.jpg "test-$(date +%Y%m%d-%H%M).jpg"
+      - name: Encrypt the baked scene for the render jobs
+        if: inputs.mode == 'full'
+        run: |
+          tar cz scripts/renders/pausa_anim.blend scripts/renders/pausa_anim.json work/voice/vo.wav work/voice/words.json work/Montserrat.ttf \
+            | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -out scene.enc -pass env:PACK_KEY
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'full'
+        with: { name: scene, path: scene.enc, retention-days: 1 }
+
+  render:
+    if: ${{ !github.event.repository.private && inputs.mode == 'full' }}
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { shard: "${{ fromJson(needs.prep.outputs.shards) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh pack/unpack.sh
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYV }}", cache: pip, cache-dependency-path: requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null && pip install -q "$BPY"
+      - uses: actions/download-artifact@v4
+        with: { name: scene }
+      - run: openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in scene.enc -pass env:PACK_KEY | tar xz
+      - name: Render this shard (every Nth frame, so slow shots are shared out)
+        run: |
+          python -c "n=${{ needs.prep.outputs.frames }};k=${{ inputs.shards }};i=${{ matrix.shard }};print(','.join(str(f) for f in range(1,n+1) if (f-1)%k==i))" > list.txt
+          python scripts/run_bpy.py scripts/renders/pausa_anim.blend scripts/render_frames.py -- frames ${{ inputs.samples }} ${{ inputs.width }} @list.txt | grep FRAME
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.shard }}", path: frames, retention-days: 1 }
+
+  finish:
+    if: ${{ !github.event.repository.private && inputs.mode == 'full' }}
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh pack/unpack.sh
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYV }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow numpy
+      - uses: actions/download-artifact@v4
+        with: { name: scene }
+      - run: openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in scene.enc -pass env:PACK_KEY | tar xz
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: frames, merge-multiple: true }
+      - name: Compose (look, numbers, captions, end card) + voice -> renders branch
+        run: |
+          ls frames | wc -l
+          python scripts/compose.py frames work/voice work/out/pausa_short.mp4 --fps 30
+          python scripts/publish.py work/out/pausa_short.mp4 "pausa-$(date +%Y%m%d-%H%M).mp4"

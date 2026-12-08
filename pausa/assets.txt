@@ -1,0 +1,2 @@
+brass_pan_01,ceramic_vase_04,dining_chair_02,dining_table,electric_stove,food_apple_01,lemon,metal_jug,pot_enamel_01,potted_plant_04,tea_set_01,wall_clock,wooden_bowl_02,wooden_cutting_board,wooden_spoon,yellow_onion
+wood_floor,painted_plaster_wall,marble_01
