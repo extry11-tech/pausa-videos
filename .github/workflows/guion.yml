@@ -30,4 +30,4 @@ jobs:
       - name: Commit
         run: |
           git config user.name "pausa-guiones"; git config user.email "actions@github.com"
-          git add pausa/guiones pausa/script.txt && git commit -m "guion(es) nuevo(s)" && git push || echo "nada nuevo"
+          git add pausa/guiones && git commit -m "guion(es) nuevo(s)" && git push || echo "nada nuevo"

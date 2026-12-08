@@ -1,6 +1,6 @@
 # Writes the next short automatically with Gemini (free API key): story + shot plan + checked numbers.
 #   python scripts/write_script.py [--market ES|MX] [--topic "..."]
-# Output: pausa/guiones/<date>-<slug>.json  and  pausa/script.txt (the narration the voice step reads).
+# Output: pausa/guiones/<date>-<slug>.json (narration in "texto", shot plan in "beats", checked numbers in "cuentas").
 # Rules it enforces (and retries until met): fixed 5-beat structure, 55-80 words, Pausa only in the resolution,
 # every number is the result of a simple calculation that is re-checked here, no real brands, no invented statistics.
 import os, sys, json, re, random, datetime, urllib.request, urllib.error, unicodedata, time
@@ -76,6 +76,9 @@ Reglas:
 - Cada cifra sale de una cuenta simple a partir de los supuestos (precio por pedido realista para {CUR[2].split(' (')[0]}, veces por semana o mes). Pon todas las cuentas en "cuentas" con la operación y el resultado exacto. Nada de estadísticas, estudios ni porcentajes "de la gente".
 - Las cifras que se dicen en el texto van escritas con palabras ("tres mil ciento veinte euros"), como se leerían.
 - No nombres marcas reales (ni apps de reparto, ni restaurantes, ni bancos).
+- Nada de equivalencias que no estén en las cuentas ("un viaje", "un sueldo", "un coche"): solo cifras calculadas.
+- La protagonista es una mujer adulta (es el personaje 3D disponible). Usa un nombre corriente y distinto cada vez; evita Lucía.
+- Cada "cifra" que aparece en pantalla tiene que ser el resultado de una de las "cuentas" o un supuesto (precio por pedido).
 - Tono: sorpresa y cercanía, sin culpar ni hablar de adicción.
 - Planos: entre 9 y 14 en total, uno nuevo cada 1,5-2,5 segundos. "empieza_en" es una palabra que aparece en el texto de esa fase. Usa "cifra" para mostrar en grande la cifra clave del dato imposible y del ahorro; "movil" para la app de pedidos o la pantalla de Pausa (en resolucion); bolsas para mostrar pedidos que se acumulan o desaparecen.
 """
@@ -105,6 +108,13 @@ def validate(d):
         e = check_calc(c)
         if e: errs.append(e)
     if re.search(r"\d", text): errs.append("cifras con dígitos en el texto hablado")
+    allowed = {round(float(c["resultado"])) for c in d["cuentas"]}
+    for c in d["cuentas"]: allowed |= {round(float(x)) for x in re.findall(r"\d+(?:\.\d+)?", c["operacion"].replace(",", "."))}
+    for b in d["beats"]:
+        for p in b["planos"]:
+            if p.get("cifra") and re.search(r"\d", p["cifra"]):
+                v = int(re.sub(r"[^\d]", "", p["cifra"].split(",")[0] if "€" in p["cifra"] else p["cifra"].split(".")[0]) or 0)
+                if v not in allowed: errs.append(f"cifra en pantalla {p['cifra']} no sale de las cuentas")
     return errs, text
 
 feedback = ""; mi = 0
@@ -131,7 +141,7 @@ else:
 d.update({"tema": topic, "mercado": MARKET, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
 name = f"{d['fecha']}-{slug(d['titulo'])}"
 json.dump(d, open(os.path.join(gdir, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-open(os.path.join(ROOT, "pausa", "script.txt"), "w", encoding="utf-8").write(text + "\n")
+# (pausa/script.txt stays the Lucía short until the generic director reads these plans)
 print("\nGUION", name, "\n" + text, "\n\ncuentas:", "; ".join(f"{c['nombre']}: {c['operacion']} = {c['resultado']}" for c in d["cuentas"]))
 gh_out = os.environ.get("GITHUB_OUTPUT")
 if gh_out: open(gh_out, "a").write(f"name={name}\n")
