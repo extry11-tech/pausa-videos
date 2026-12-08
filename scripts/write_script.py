@@ -1,0 +1,132 @@
+# Writes the next short automatically with Gemini (free API key): story + shot plan + checked numbers.
+#   python scripts/write_script.py [--market ES|MX] [--topic "..."]
+# Output: pausa/guiones/<date>-<slug>.json  and  pausa/script.txt (the narration the voice step reads).
+# Rules it enforces (and retries until met): fixed 5-beat structure, 55-80 words, Pausa only in the resolution,
+# every number is the result of a simple calculation that is re-checked here, no real brands, no invented statistics.
+import os, sys, json, re, random, datetime, urllib.request, urllib.error, unicodedata, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+G = "https://generativelanguage.googleapis.com/v1beta"
+KEY = os.environ["GEMINI_API_KEY"]; H = {"x-goog-api-key": KEY, "Content-Type": "application/json"}
+def opt(k, d=None): return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+MARKET = (opt("--market") or random.choice(["ES", "ES", "MX"])).upper()
+CUR = {"ES": ("€", "euros", "España (español de España)"), "MX": ("$ MXN", "pesos", "México (español de México)")}[MARKET]
+
+def slug(s):
+    s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:50]
+
+# ---- pick a topic not used yet
+gdir = os.path.join(ROOT, "pausa", "guiones"); os.makedirs(gdir, exist_ok=True)
+used = set()
+for f in os.listdir(gdir):
+    if f.endswith(".json"):
+        try: used.add(json.load(open(os.path.join(gdir, f), encoding="utf-8"))["tema"])
+        except Exception: pass
+temas = [l.strip() for l in open(os.path.join(ROOT, "pausa", "temas.md"), encoding="utf-8") if l.strip() and not l.startswith("#")]
+topic = opt("--topic") or next((t for t in temas if t not in used), None) or random.choice(temas)
+print("tema:", topic, "| mercado:", MARKET, flush=True)
+
+# ---- model: newest "flash" text model the key can use (not tts / image / lite)
+ms = json.load(urllib.request.urlopen(urllib.request.Request(f"{G}/models?pageSize=1000", headers=H)))["models"]
+cands = [m["name"].split("/")[-1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])
+         and "flash" in m["name"] and not any(x in m["name"] for x in ("tts", "image", "lite", "live", "audio", "embedding"))]
+def rank(n): return ([int(x) for x in re.findall(r"\d+", n)[:2]], "preview" not in n and "exp" not in n)
+MODEL = os.environ.get("GEMINI_TEXT_MODEL") or sorted(cands, key=rank)[-1]
+print("modelo:", MODEL, flush=True)
+
+SHOTS = ["general", "cara", "movil", "bolsa_cae", "bolsas_acumulan", "bolsas_desaparecen", "cifra"]
+EXPR = ["neutral", "contenta", "susto", "preocupada", "aliviada", "feliz"]
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "titulo": {"type": "string"},
+        "protagonista": {"type": "string", "description": "nombre de pila corriente"},
+        "supuestos": {"type": "string", "description": "precio por pedido y frecuencia de los que salen las cuentas"},
+        "cuentas": {"type": "array", "items": {"type": "object", "properties": {
+            "nombre": {"type": "string"}, "operacion": {"type": "string", "description": "solo números y + - * / ( ), p. ej. 20*3*52"},
+            "resultado": {"type": "number"}}, "required": ["nombre", "operacion", "resultado"]}},
+        "beats": {"type": "array", "items": {"type": "object", "properties": {
+            "fase": {"type": "string", "enum": ["dato_imposible", "empeora", "giro", "resolucion", "final"]},
+            "texto": {"type": "string", "description": "lo que dice el narrador en esta fase, tal cual"},
+            "planos": {"type": "array", "items": {"type": "object", "properties": {
+                "tipo": {"type": "string", "enum": SHOTS},
+                "empieza_en": {"type": "string", "description": "la palabra EXACTA del texto de esta fase donde corta a este plano"},
+                "expresion": {"type": "string", "enum": EXPR},
+                "cifra": {"type": "string", "description": "solo si tipo=cifra o movil: la cifra a mostrar, p. ej. 3.120 €"},
+                "rotulo": {"type": "string", "description": "texto corto bajo la cifra o titular de la pantalla del móvil"}},
+                "required": ["tipo", "empieza_en", "expresion"]}}},
+            "required": ["fase", "texto", "planos"]}},
+        "descripcion_redes": {"type": "string", "description": "texto para la publicación, 1-2 frases + 3-5 hashtags"}},
+    "required": ["titulo", "protagonista", "supuestos", "cuentas", "beats", "descripcion_redes"]}
+
+PROMPT = f"""Eres guionista de vídeos cortos virales en 3D (estilo Zack D. Films) para Pausa, una app que ayuda a pedir MENOS comida a domicilio y ahorrar, con un reto mensual (pasar de N pedidos al mes a menos) que muestra el ahorro estimado. No prohíbe pedir: ayuda a pedir menos.
+
+Escribe UN guion para {CUR[2]}. Moneda: {CUR[1]} ({CUR[0]}). Tema: «{topic}».
+
+Estructura obligatoria, 5 fases en este orden:
+1. dato_imposible: una cifra que parece imposible sobre la protagonista (gancho en la primera frase).
+2. empeora: el problema crece.
+3. giro: se da cuenta (hace la cuenta).
+4. resolucion: se pone un reto con Pausa (aquí y solo aquí aparece la palabra Pausa).
+5. final: una frase corta con sorpresa.
+
+Reglas:
+- 55 a 80 palabras en total, frases cortas, para leer en voz alta en unos 25 segundos. Narrador en tercera persona.
+- Cada cifra sale de una cuenta simple a partir de los supuestos (precio por pedido realista para {CUR[2].split(' (')[0]}, veces por semana o mes). Pon todas las cuentas en "cuentas" con la operación y el resultado exacto. Nada de estadísticas, estudios ni porcentajes "de la gente".
+- Las cifras que se dicen en el texto van escritas con palabras ("tres mil ciento veinte euros"), como se leerían.
+- No nombres marcas reales (ni apps de reparto, ni restaurantes, ni bancos).
+- Tono: sorpresa y cercanía, sin culpar ni hablar de adicción.
+- Planos: entre 9 y 14 en total, uno nuevo cada 1,5-2,5 segundos. "empieza_en" es una palabra que aparece en el texto de esa fase. Usa "cifra" para mostrar en grande la cifra clave del dato imposible y del ahorro; "movil" para la app de pedidos o la pantalla de Pausa (en resolucion); bolsas para mostrar pedidos que se acumulan o desaparecen.
+"""
+
+def check_calc(c):
+    op = c["operacion"].replace(",", ".").replace("×", "*").replace("x", "*")
+    if not re.fullmatch(r"[\d\.\s\+\-\*/\(\)]+", op): return f"operación no válida: {c['operacion']}"
+    v = eval(op, {"__builtins__": {}})
+    if abs(v - float(c["resultado"])) > 0.5: return f"cuenta mal: {c['operacion']} = {v}, no {c['resultado']}"
+    return None
+
+def validate(d):
+    errs = []
+    fases = [b["fase"] for b in d["beats"]]
+    if fases != ["dato_imposible", "empeora", "giro", "resolucion", "final"]: errs.append(f"fases {fases}")
+    text = " ".join(b["texto"] for b in d["beats"]); n = len(text.split())
+    if not 55 <= n <= 80: errs.append(f"{n} palabras")
+    for b in d["beats"]:
+        if ("pausa" in b["texto"].lower()) != (b["fase"] == "resolucion"): errs.append(f"'Pausa' en fase {b['fase']}")
+        words = [re.sub(r"[^\wáéíóúñü]", "", w.lower()) for w in b["texto"].split()]
+        for p in b["planos"]:
+            if re.sub(r"[^\wáéíóúñü]", "", p["empieza_en"].lower()) not in words: errs.append(f"plano en '{p['empieza_en']}' no está en la fase {b['fase']}")
+    np_ = sum(len(b["planos"]) for b in d["beats"])
+    if not 8 <= np_ <= 15: errs.append(f"{np_} planos")
+    if not d["cuentas"]: errs.append("sin cuentas")
+    for c in d["cuentas"]:
+        e = check_calc(c)
+        if e: errs.append(e)
+    if re.search(r"\d", text): errs.append("cifras con dígitos en el texto hablado")
+    return errs, text
+
+feedback = ""
+for attempt in range(1, 5):
+    body = {"contents": [{"parts": [{"text": PROMPT + feedback}]}],
+            "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.9}}
+    try:
+        r = json.load(urllib.request.urlopen(urllib.request.Request(f"{G}/models/{MODEL}:generateContent", data=json.dumps(body).encode(), headers=H), timeout=180))
+    except urllib.error.HTTPError as e:
+        print("gemini", e.code, e.read()[:300]); time.sleep(20 * attempt); continue
+    d = json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
+    errs, text = validate(d)
+    print(f"intento {attempt}: {'OK' if not errs else '; '.join(errs)}", flush=True)
+    if not errs: break
+    feedback = "\n\nTu intento anterior no valía por esto, corrígelo: " + "; ".join(errs)
+else:
+    sys.exit("no salió un guion válido en 4 intentos")
+
+d.update({"tema": topic, "mercado": MARKET, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
+name = f"{d['fecha']}-{slug(d['titulo'])}"
+json.dump(d, open(os.path.join(gdir, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+open(os.path.join(ROOT, "pausa", "script.txt"), "w", encoding="utf-8").write(text + "\n")
+print("\nGUION", name, "\n" + text, "\n\ncuentas:", "; ".join(f"{c['nombre']}: {c['operacion']} = {c['resultado']}" for c in d["cuentas"]))
+gh_out = os.environ.get("GITHUB_OUTPUT")
+if gh_out: open(gh_out, "a").write(f"name={name}\n")

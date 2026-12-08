@@ -1,0 +1,33 @@
+name: guion
+# Writes the next script + shot plan with Gemini and commits it to pausa/guiones/ (free: public repo, Gemini free key).
+on:
+  workflow_dispatch:
+    inputs:
+      market: { description: "ES | MX | (vacío = al azar, más ES)", default: "" }
+      topic: { description: "tema concreto (vacío = el siguiente de pausa/temas.md)", default: "" }
+      count: { description: "cuántos guiones", default: "1" }
+
+permissions:
+  contents: write
+
+jobs:
+  write:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Write script(s)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for i in $(seq 1 ${{ inputs.count }}); do
+            ARGS=""; [ -n "${{ inputs.market }}" ] && ARGS="$ARGS --market ${{ inputs.market }}"
+            if [ -n "${{ inputs.topic }}" ]; then python scripts/write_script.py $ARGS --topic "${{ inputs.topic }}"; else python scripts/write_script.py $ARGS; fi
+          done
+      - name: Commit
+        run: |
+          git config user.name "pausa-guiones"; git config user.email "actions@github.com"
+          git add pausa/guiones pausa/script.txt && git commit -m "guion(es) nuevo(s)" && git push || echo "nada nuevo"
