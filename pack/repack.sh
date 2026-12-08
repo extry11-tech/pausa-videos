@@ -1,5 +1,9 @@
 #!/bin/sh
-# Re-encrypt after editing pack files (pausa_shots.py, compose.py, ...). Needs PACK_KEY.
+# Re-encrypt the pack after editing its files, optionally adding new ones:  sh pack/repack.sh [new files...]
+# Needs PACK_KEY. Only the files already in the pack (plus the ones given) go back in.
 set -e; cd "$(dirname "$0")/.."
-F=$(tar tzf /dev/stdin < /dev/null 2>/dev/null; openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in pack/pack.tgz.enc -pass env:PACK_KEY | tar tz | grep -v '/$' | sed 's#/.*##' | sort -u)
-tar cz $F | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -out pack/pack.tgz.enc -pass env:PACK_KEY
+LIST=$(mktemp)
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in pack/pack.tgz.enc -pass env:PACK_KEY | tar tz | grep -v '/$' > "$LIST"
+for f in "$@"; do grep -qxF "$f" "$LIST" || echo "$f" >> "$LIST"; done
+tar cz -T "$LIST" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -out pack/pack.tgz.enc -pass env:PACK_KEY
+echo "repacked $(wc -l < "$LIST") files"; rm -f "$LIST"

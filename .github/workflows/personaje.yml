@@ -1,0 +1,43 @@
+name: personaje
+# One-off: builds the "Dad" character with MPFB2 (real Blender + the free CC0 asset packs), adds it to the
+# encrypted pack and posts test portraits to the `renders` branch. Free (public repo).
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+env:
+  PACK_KEY: ${{ secrets.PACK_KEY }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  dad:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh pack/unpack.sh
+      - name: Blender 5.3 + MPFB + asset packs
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          V=$(curl -s https://download.blender.org/release/Blender5.3/ | grep -o 'blender-5\.3\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1)
+          echo "using $V"; curl -sL -o b.tar.xz "https://download.blender.org/release/Blender5.3/$V" && tar xf b.tar.xz && mv blender-5.3.*-linux-x64 /opt/blender && rm b.tar.xz
+          B=/opt/blender/blender
+          $B -b --online-mode -c extension install -s -e mpfb
+          mkdir -p mpfb_pack
+          curl -sL -o mpfb_pack/system.zip http://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+          curl -sL -o mpfb_pack/faceunits01.zip https://files.makehumancommunity.org/functional/faceunits01.zip
+          ls -la mpfb_pack
+          $B -b -P scripts/mpfb_loadpack.py -- mpfb_pack/system.zip | grep -E "LOADPACK|rror"
+          $B -b -P scripts/mpfb_loadpack.py -- mpfb_pack/faceunits01.zip | grep -E "LOADPACK|rror"
+      - name: Build Dad
+        run: /opt/blender/blender -b --factory-startup -P scripts/make_dad.py -- work/dad 2>&1 | grep -E "DAD|AVAILABLE|BODY|RENDERED|SAVED|rror|Traceback"
+      - name: Add to the encrypted pack + portraits to renders
+        run: |
+          test -f ready/dad_ready.blend
+          sh pack/repack.sh ready/dad_ready.blend
+          git config user.name "pausa-personajes"; git config user.email "actions@github.com"
+          git add pack/pack.tgz.enc && git commit -qm "pack: add Dad character" && git push -q
+          pip install -q pillow && python scripts/contact.py work/dad work/dad_sheet.jpg 4
+          python scripts/publish.py work/dad_sheet.jpg "dad-$(date +%Y%m%d-%H%M).jpg"
