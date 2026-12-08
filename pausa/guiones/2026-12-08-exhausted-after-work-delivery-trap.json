@@ -1,0 +1,131 @@
+{
+ "titulo": "Exhausted After Work Delivery Trap",
+ "protagonista": "Jason",
+ "personaje": "hombre",
+ "situacion": "Coming home exhausted from work and ordering takeout because there is no energy to cook",
+ "supuestos": "$30 average takeout order, ordered 3 times per week ($90/week), calculated for 52 weeks per year. Challenge reduces orders by 2 per week (saving 8 orders per month).",
+ "cuentas": [
+  {
+   "nombre": "gasto_anual",
+   "operacion": "30*3*52",
+   "resultado": 4680
+  },
+  {
+   "nombre": "ahorro_mensual",
+   "operacion": "30*8",
+   "resultado": 240
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Jason spent four thousand six hundred eighty dollars just from coming home too exhausted to cook.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Jason",
+     "expresion": "susto",
+     "cifra": "$4,680",
+     "rotulo": "Spent on tired takeout"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "coming",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every Tuesday, Thursday, and Friday, opening a delivery app felt easier than grabbing a pan.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Every",
+     "expresion": "neutral"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "opening",
+     "expresion": "preocupada",
+     "cifra": "$30",
+     "rotulo": "Order confirmed"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "easier",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Thirty dollars per order did not feel like much, until he checked his bank statement.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Thirty",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "feel",
+     "expresion": "susto"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "checked",
+     "expresion": "susto",
+     "cifra": "$4,680",
+     "rotulo": "Yearly total"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "With Pausa, he set a challenge to cut back just two orders a week.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "With",
+     "expresion": "contenta",
+     "cifra": "$240",
+     "rotulo": "Monthly savings goal"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "set",
+     "expresion": "aliviada"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "orders",
+     "expresion": "contenta"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now his wallet is full and his stove is actually getting used.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Now",
+     "expresion": "feliz"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "stove",
+     "expresion": "feliz"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Too tired to cook after work? Ordering takeout just a few times a week adds up faster than you think. #SaveMoney #TakeoutHacks #PausaApp #BudgetingTips #FinancialGoals",
+ "tema": "Volver cansado del trabajo y pedir porque no hay fuerzas para cocinar",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-08",
+ "texto": "Jason spent four thousand six hundred eighty dollars just from coming home too exhausted to cook. Every Tuesday, Thursday, and Friday, opening a delivery app felt easier than grabbing a pan. Thirty dollars per order did not feel like much, until he checked his bank statement. With Pausa, he set a challenge to cut back just two orders a week. Now his wallet is full and his stove is actually getting used."
+}
