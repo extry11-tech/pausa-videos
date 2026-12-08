@@ -30,8 +30,8 @@ print("tema:", topic, "| mercado:", MARKET, flush=True)
 # ---- model: newest "flash" text model the key can use (not tts / image / lite)
 ms = json.load(urllib.request.urlopen(urllib.request.Request(f"{G}/models?pageSize=1000", headers=H)))["models"]
 cands = [m["name"].split("/")[-1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])
-         and "flash" in m["name"] and not any(x in m["name"] for x in ("tts", "image", "lite", "live", "audio", "embedding"))]
-def rank(n): return ([int(x) for x in re.findall(r"\d+", n)[:2]], "preview" not in n and "exp" not in n)
+         and "flash" in m["name"] and not any(x in m["name"] for x in ("tts", "image", "live", "audio", "embedding"))]
+def rank(n): return ("lite" not in n, [int(x) for x in re.findall(r"\d+", n)[:2]], "preview" not in n and "exp" not in n)
 MODELS = ([os.environ["GEMINI_TEXT_MODEL"]] if os.environ.get("GEMINI_TEXT_MODEL") else []) + sorted(cands, key=rank, reverse=True)
 MODEL = MODELS[0]; print("modelos:", MODELS[:4], flush=True)
 
@@ -108,23 +108,25 @@ def validate(d):
     return errs, text
 
 feedback = ""; mi = 0
-for attempt in range(1, 9):
+for attempt in range(1, 15):
     MODEL = MODELS[mi % len(MODELS)]
     body = {"contents": [{"parts": [{"text": PROMPT + feedback}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.9}}
     try:
         r = json.load(urllib.request.urlopen(urllib.request.Request(f"{G}/models/{MODEL}:generateContent", data=json.dumps(body).encode(), headers=H), timeout=180))
     except urllib.error.HTTPError as e:
-        print("gemini", MODEL, e.code, e.read()[:160], flush=True)
+        print("gemini", MODEL, e.code, e.read()[:120], flush=True)
         if e.code in (429, 500, 503): mi += 1                 # busy or out of quota: try the next model
-        time.sleep(10); continue
+        time.sleep(15 if mi % len(MODELS) else 60); continue
+    except (TimeoutError, OSError) as e:
+        print("gemini", MODEL, "timeout/red:", e, flush=True); mi += 1; continue
     d = json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
     errs, text = validate(d)
     print(f"intento {attempt}: {'OK' if not errs else '; '.join(errs)}", flush=True)
     if not errs: break
     feedback = "\n\nTu intento anterior no valía por esto, corrígelo: " + "; ".join(errs)
 else:
-    sys.exit("no salió un guion válido en 8 intentos")
+    sys.exit("no salió un guion válido (Gemini saturado o guiones inválidos)")
 
 d.update({"tema": topic, "mercado": MARKET, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
 name = f"{d['fecha']}-{slug(d['titulo'])}"
