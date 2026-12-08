@@ -10,6 +10,8 @@ on:
 permissions:
   contents: write
 
+concurrency: { group: guion, cancel-in-progress: false }   # one at a time, so commits never clash
+
 jobs:
   write:
     if: ${{ !github.event.repository.private }}
@@ -30,4 +32,7 @@ jobs:
       - name: Commit
         run: |
           git config user.name "pausa-guiones"; git config user.email "actions@github.com"
-          git add pausa/guiones && git commit -m "guion(es) nuevo(s)" && git push || echo "nada nuevo"
+          git add pausa/guiones
+          git diff --cached --quiet && { echo "nada nuevo"; exit 0; }
+          git commit -m "guion(es) nuevo(s)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

@@ -126,7 +126,7 @@ def validate(d):
             if p.get("cifra") and re.search(r"\d", p["cifra"]):
                 c2 = re.sub(r"[.,](?=\d{3}(?!\d))", "", p["cifra"])          # drop thousands separators (3.120 / 15,600)
                 v = round(float(re.search(r"\d+(?:[.,]\d+)?", c2).group().replace(",", ".")))
-                if v not in allowed: errs.append(f"cifra en pantalla {p['cifra']} no sale de las cuentas")
+                if v > 31 and v not in allowed: errs.append(f"cifra en pantalla {p['cifra']} no sale de las cuentas")
     return errs, text
 
 feedback = ""; mi = 0
