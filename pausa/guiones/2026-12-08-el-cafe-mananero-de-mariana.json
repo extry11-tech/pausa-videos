@@ -1,0 +1,125 @@
+{
+ "titulo": "El café mañanero de Mariana",
+ "protagonista": "Mariana",
+ "supuestos": "150 MXN por pedido de café y pan dulce, 5 días a la semana.",
+ "cuentas": [
+  {
+   "nombre": "Pedido diario",
+   "operacion": "150",
+   "resultado": 150
+  },
+  {
+   "nombre": "Gasto mensual",
+   "operacion": "150*5*4",
+   "resultado": 3000
+  },
+  {
+   "nombre": "Gasto anual",
+   "operacion": "150*5*52",
+   "resultado": 39000
+  },
+  {
+   "nombre": "Ahorro mensual",
+   "operacion": "150*4*4",
+   "resultado": 2400
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Mariana gasta treinta y nueve mil pesos al año casi sin notar.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Mariana",
+     "expresion": "susto",
+     "cifra": "$39,000 MXN",
+     "rotulo": "Gasto anual en café y dulce"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "gasta",
+     "expresion": "susto"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Cada mañana pide café y pan a domicilio por ciento cincuenta pesos. Las bolsas se acumulan en su escritorio.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Cada",
+     "expresion": "neutral",
+     "cifra": "$150 MXN",
+     "rotulo": "Pedido mañanero"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Las",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Al multiplicar cinco días a la semana, vio que se le iban tres mil pesos al mes.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Al",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "tres",
+     "expresion": "susto",
+     "cifra": "$3,000 MXN",
+     "rotulo": "Gasto al mes"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Con Pausa aceptó el reto de pedir solo un día a la semana para ahorrar dos mil cuatrocientos pesos al mes.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "contenta",
+     "cifra": "$2,400 MXN",
+     "rotulo": "Reto Pausa: 1 pedido/sem"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "dos",
+     "expresion": "aliviada",
+     "cifra": "$2,400 MXN",
+     "rotulo": "Ahorro mensual estimado"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "para",
+     "expresion": "feliz"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "¡Y su café casero sabe aún mejor!",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "¡Y",
+     "expresion": "feliz"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Mariana descubrió cuánto gastaba en sus desayunos a domicilio cada mañana. Con Pausa redujo sus pedidos sin sufrir. #Ahorro #Café #Pausa #FinanzasPersonales #México",
+ "tema": "El café y el dulce a domicilio cada mañana",
+ "mercado": "MX",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-08",
+ "texto": "Mariana gasta treinta y nueve mil pesos al año casi sin notar. Cada mañana pide café y pan a domicilio por ciento cincuenta pesos. Las bolsas se acumulan en su escritorio. Al multiplicar cinco días a la semana, vio que se le iban tres mil pesos al mes. Con Pausa aceptó el reto de pedir solo un día a la semana para ahorrar dos mil cuatrocientos pesos al mes. ¡Y su café casero sabe aún mejor!"
+}

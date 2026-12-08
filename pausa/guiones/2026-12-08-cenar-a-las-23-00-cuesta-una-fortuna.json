@@ -1,0 +1,130 @@
+{
+ "titulo": "Cenar a las 23:00 cuesta una fortuna",
+ "protagonista": "Elena",
+ "supuestos": "Cada pedido cuesta 20 € y se realiza 3 veces por semana a las 23:00.",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en cenas tardías",
+   "operacion": "20*3*52",
+   "resultado": 3120
+  },
+  {
+   "nombre": "Ahorro mensual reduciendo 2 pedidos a la semana",
+   "operacion": "20*2*4",
+   "resultado": 160
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Elena tira tres mil ciento veinte euros al año por cenar demasiado tarde.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Elena",
+     "expresion": "neutral"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "tres",
+     "expresion": "susto",
+     "cifra": "3.120 €",
+     "rotulo": "Gasto anual en cenas"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "por",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Cada noche llega exhausta a las once, le da pereza cocinar y pide comida con dos clics.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Cada",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "pide",
+     "expresion": "neutral",
+     "cifra": "20 €",
+     "rotulo": "Pedido a domicilio"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "con",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Al calcular veinte euros por pedido, tres veces por semana, no da crédito al total acumulado.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Al",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "tres",
+     "expresion": "susto",
+     "cifra": "3.120 €",
+     "rotulo": "Total tirado al año"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Con Pausa se propone pedir solo una vez por semana y ahorra ciento sesenta euros al mes.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "contenta",
+     "cifra": "160 €",
+     "rotulo": "Reto mensual de Pausa"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "por",
+     "expresion": "aliviada"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "ciento",
+     "expresion": "feliz",
+     "cifra": "160 €",
+     "rotulo": "Ahorro al mes"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Y lo mejor es que sigue cenando caliente sin tocar la sartén.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Y",
+     "expresion": "feliz"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "sin",
+     "expresion": "contenta"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "¿Llegas tarde a casa y siempre terminas pidiendo cena por pereza? Descubre cuánto puedes ahorrar reduciendo solo un par de pedidos. #Ahorro #CenasRápidas #PausaApp #FinanzasPersonales #ComidaADomicilio",
+ "tema": "Pedir a las 23:00 por pereza de cocinar después de trabajar",
+ "mercado": "ES",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-08",
+ "texto": "Elena tira tres mil ciento veinte euros al año por cenar demasiado tarde. Cada noche llega exhausta a las once, le da pereza cocinar y pide comida con dos clics. Al calcular veinte euros por pedido, tres veces por semana, no da crédito al total acumulado. Con Pausa se propone pedir solo una vez por semana y ahorra ciento sesenta euros al mes. Y lo mejor es que sigue cenando caliente sin tocar la sartén."
+}
