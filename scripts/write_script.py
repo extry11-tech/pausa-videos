@@ -32,8 +32,8 @@ ms = json.load(urllib.request.urlopen(urllib.request.Request(f"{G}/models?pageSi
 cands = [m["name"].split("/")[-1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])
          and "flash" in m["name"] and not any(x in m["name"] for x in ("tts", "image", "lite", "live", "audio", "embedding"))]
 def rank(n): return ([int(x) for x in re.findall(r"\d+", n)[:2]], "preview" not in n and "exp" not in n)
-MODEL = os.environ.get("GEMINI_TEXT_MODEL") or sorted(cands, key=rank)[-1]
-print("modelo:", MODEL, flush=True)
+MODELS = ([os.environ["GEMINI_TEXT_MODEL"]] if os.environ.get("GEMINI_TEXT_MODEL") else []) + sorted(cands, key=rank, reverse=True)
+MODEL = MODELS[0]; print("modelos:", MODELS[:4], flush=True)
 
 SHOTS = ["general", "cara", "movil", "bolsa_cae", "bolsas_acumulan", "bolsas_desaparecen", "cifra"]
 EXPR = ["neutral", "contenta", "susto", "preocupada", "aliviada", "feliz"]
@@ -107,21 +107,24 @@ def validate(d):
     if re.search(r"\d", text): errs.append("cifras con dígitos en el texto hablado")
     return errs, text
 
-feedback = ""
-for attempt in range(1, 5):
+feedback = ""; mi = 0
+for attempt in range(1, 9):
+    MODEL = MODELS[mi % len(MODELS)]
     body = {"contents": [{"parts": [{"text": PROMPT + feedback}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.9}}
     try:
         r = json.load(urllib.request.urlopen(urllib.request.Request(f"{G}/models/{MODEL}:generateContent", data=json.dumps(body).encode(), headers=H), timeout=180))
     except urllib.error.HTTPError as e:
-        print("gemini", e.code, e.read()[:300]); time.sleep(20 * attempt); continue
+        print("gemini", MODEL, e.code, e.read()[:160], flush=True)
+        if e.code in (429, 500, 503): mi += 1                 # busy or out of quota: try the next model
+        time.sleep(10); continue
     d = json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
     errs, text = validate(d)
     print(f"intento {attempt}: {'OK' if not errs else '; '.join(errs)}", flush=True)
     if not errs: break
     feedback = "\n\nTu intento anterior no valía por esto, corrígelo: " + "; ".join(errs)
 else:
-    sys.exit("no salió un guion válido en 4 intentos")
+    sys.exit("no salió un guion válido en 8 intentos")
 
 d.update({"tema": topic, "mercado": MARKET, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
 name = f"{d['fecha']}-{slug(d['titulo'])}"
