@@ -1,0 +1,139 @@
+{
+ "titulo": "The Cost of an Empty Fridge",
+ "protagonista": "David",
+ "personaje": "hombre",
+ "situacion": "Opening an empty fridge after a long workday and defaulting to food delivery",
+ "supuestos": "$35 per takeout delivery order, ordered 3 times per week, reduced to 1 time per week",
+ "cuentas": [
+  {
+   "nombre": "Annual delivery spend",
+   "operacion": "35*3*52",
+   "resultado": 5460
+  },
+  {
+   "nombre": "Annual savings",
+   "operacion": "35*2*52",
+   "resultado": 3640
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "David stared into his empty fridge and spent five thousand four hundred sixty dollars.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "David",
+     "expresion": "neutral"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "empty",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "five",
+     "expresion": "susto",
+     "cifra": "$5,460",
+     "rotulo": "Spent on dinner"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Exhausted after work, cooking felt impossible. He tapped order three nights a week, spending thirty-five dollars each time. Bags quietly piled up.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Exhausted",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "tapped",
+     "expresion": "neutral",
+     "cifra": "$35",
+     "rotulo": "Single order"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "spending",
+     "expresion": "neutral"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Bags",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Then he checked his statements. Those quick lazy dinners cost him five thousand four hundred sixty dollars every single year.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Then",
+     "expresion": "susto",
+     "cifra": "$5,460",
+     "rotulo": "Annual delivery total"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "five",
+     "expresion": "susto",
+     "cifra": "$5,460",
+     "rotulo": "Yearly total"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "He did not stop ordering. He just aimed for one delivery a week instead of three, instantly saving three thousand six hundred forty dollars.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "He",
+     "expresion": "neutral"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "aimed",
+     "expresion": "aliviada"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "saving",
+     "expresion": "feliz",
+     "cifra": "$3,640",
+     "rotulo": "Saved per year"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "The fridge stayed empty, but his savings grew.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "The",
+     "expresion": "contenta"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "his",
+     "expresion": "feliz"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Ever opened an empty fridge after work and immediately ordered takeout? Here is what those lazy dinners actually add up to. #budgetingtips #savingmoney #fooddelivery #moneymindset",
+ "formato": "sin_app",
+ "tema": "Abrir la nevera y no tener nada preparado para cenar",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.7-flash",
+ "fecha": "2026-12-08",
+ "texto": "David stared into his empty fridge and spent five thousand four hundred sixty dollars. Exhausted after work, cooking felt impossible. He tapped order three nights a week, spending thirty-five dollars each time. Bags quietly piled up. Then he checked his statements. Those quick lazy dinners cost him five thousand four hundred sixty dollars every single year. He did not stop ordering. He just aimed for one delivery a week instead of three, instantly saving three thousand six hundred forty dollars. The fridge stayed empty, but his savings grew."
+}

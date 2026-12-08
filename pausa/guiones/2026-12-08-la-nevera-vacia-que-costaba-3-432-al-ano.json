@@ -1,0 +1,176 @@
+{
+ "titulo": "La nevera vacía que costaba 3.432 € al año",
+ "protagonista": "Carlos",
+ "personaje": "hombre",
+ "situacion": "Llegar a casa cansado a las nueve y media, abrir la nevera y pedir cena porque no hay nada hecho",
+ "supuestos": "22 € de media por pedido a domicilio, 3 veces por semana; al cambiar pasa a pedir 1 vez por semana ahorrando 2 pedidos semanales",
+ "cuentas": [
+  {
+   "nombre": "gasto_anual_inicial",
+   "operacion": "22*3*52",
+   "resultado": 3432
+  },
+  {
+   "nombre": "ahorro_anual",
+   "operacion": "22*2*52",
+   "resultado": 2288
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Carlos se ha gastado tres mil cuatrocientos treinta y dos euros en cenas solo por tener la nevera vacía.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Carlos",
+     "expresion": "susto"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "tres",
+     "expresion": "susto",
+     "cifra": "3.432 €",
+     "rotulo": "Gastados en cenas a domicilio"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "por",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Son las nueve y media de la noche. Carlos llega reventado del trabajo, abre el frigorífico y solo ve un limón seco. Sin ganas de cocinar, saca el móvil y pide cena por veintidós euros. Pasa el martes, se repite el jueves y otra vez el domingo. Casi sin darse cuenta, son tres pedidos por semana que van acumulando bolsas en la cocina.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Son",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Carlos",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "abre",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "saca",
+     "expresion": "neutral",
+     "cifra": "22 €",
+     "rotulo": "Pedido de cena"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "pide",
+     "expresion": "contenta"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Pasa",
+     "expresion": "neutral"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "repite",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Casi",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "tres",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Al revisar su extracto bancario anual, descubre que esos repartos improvisados sumaban tres mil cuatrocientos treinta y dos euros.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Al",
+     "expresion": "susto",
+     "cifra": "3.432 €",
+     "rotulo": "Total anual en comida rápida"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "descubre",
+     "expresion": "susto"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "tres",
+     "expresion": "susto",
+     "cifra": "3.432 €",
+     "rotulo": "En cenas no planificadas"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Decide cambiar. Ahora cocina raciones dobles el domingo y reserva el reparto a domicilio solo para una noche por semana.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Decide",
+     "expresion": "neutral"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Ahora",
+     "expresion": "contenta"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "reserva",
+     "expresion": "aliviada"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Con Pausa controla su reto mensual y ahora ahorra dos mil doscientos ochenta y ocho euros al año.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "feliz",
+     "cifra": "2.288 €",
+     "rotulo": "Ahorro anual estimado"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "dos",
+     "expresion": "feliz",
+     "cifra": "2.288 €",
+     "rotulo": "Ahorro al año"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "año",
+     "expresion": "feliz"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Llegas tarde, abres la nevera y no hay nada: el hábito que vacía tu cuenta casi sin darte cuenta. Aprende a frenar con Pausa. #ahorro #finanzaspersonales #comidaadomicilio #españa #trucosahorro",
+ "formato": "historia",
+ "tema": "Abrir la nevera y no tener nada preparado para cenar",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-08",
+ "texto": "Carlos se ha gastado tres mil cuatrocientos treinta y dos euros en cenas solo por tener la nevera vacía. Son las nueve y media de la noche. Carlos llega reventado del trabajo, abre el frigorífico y solo ve un limón seco. Sin ganas de cocinar, saca el móvil y pide cena por veintidós euros. Pasa el martes, se repite el jueves y otra vez el domingo. Casi sin darse cuenta, son tres pedidos por semana que van acumulando bolsas en la cocina. Al revisar su extracto bancario anual, descubre que esos repartos improvisados sumaban tres mil cuatrocientos treinta y dos euros. Decide cambiar. Ahora cocina raciones dobles el domingo y reserva el reparto a domicilio solo para una noche por semana. Con Pausa controla su reto mensual y ahora ahorra dos mil doscientos ochenta y ocho euros al año."
+}
