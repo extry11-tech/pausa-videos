@@ -1,0 +1,122 @@
+{
+ "titulo": "The Tired Commute Cost",
+ "protagonista": "Oliver",
+ "personaje": "hombre",
+ "situacion": "Returning home exhausted after a long workday and ordering takeaway instead of cooking.",
+ "supuestos": "20 pounds per takeaway order, 3 takeaways per week (156 per year). Reducing to 1 takeaway per week saves 2 takeaways per week (104 per year).",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en comida a domicilio",
+   "operacion": "20*3*52",
+   "resultado": 3120
+  },
+  {
+   "nombre": "Ahorro anual recortando dos pedidos a la semana",
+   "operacion": "20*2*52",
+   "resultado": 2080
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Oliver spent three thousand one hundred and twenty pounds just coming home tired from work.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Oliver",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "cifra": "£3,120",
+     "rotulo": "Spent after work"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every evening, exhausted from his commute, he tapped his phone for a quick takeaway instead of cooking.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Every",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "tapped",
+     "expresion": "neutral",
+     "cifra": "£20",
+     "rotulo": "Takeaway order"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "takeaway",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Three takeaways a week at twenty pounds each added up fast.",
+   "planos": [
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "Three",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "twenty",
+     "expresion": "susto",
+     "cifra": "£3,120",
+     "rotulo": "Yearly total"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "So he set a monthly challenge with Pausa to order just once a week.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "So",
+     "expresion": "contenta",
+     "rotulo": "Pausa Challenge"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "order",
+     "expresion": "aliviada"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now he saves over two thousand pounds without giving up his favourite meals.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "cifra": "£2,080",
+     "rotulo": "Yearly savings"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "without",
+     "expresion": "feliz"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Coming home tired shouldn't cost you thousands in takeaway orders. Take control with Pausa and start saving today! #Budgeting #Takeaway #SavingsGoal #PausaApp #UKLife",
+ "tema": "Volver cansado del trabajo y pedir porque no hay fuerzas para cocinar",
+ "mercado": "UK",
+ "idioma": "en",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-08",
+ "texto": "Oliver spent three thousand one hundred and twenty pounds just coming home tired from work. Every evening, exhausted from his commute, he tapped his phone for a quick takeaway instead of cooking. Three takeaways a week at twenty pounds each added up fast. So he set a monthly challenge with Pausa to order just once a week. Now he saves over two thousand pounds without giving up his favourite meals."
+}
