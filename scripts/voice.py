@@ -89,7 +89,7 @@ def synth_and_hear():
     m = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
     import numpy as np                                     # pass samples directly: faster-whisper's PyAV loader breaks on new PyAV
     with wave.open(w16) as wf: audio = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768
-    segs, _ = m.transcribe(audio, language="es", word_timestamps=True, initial_prompt=text)
+    segs, _ = m.transcribe(audio, language=os.environ.get("VOICE_LANG", "es"), word_timestamps=True, initial_prompt=text)
     heard = [(x.word.strip(), x.start, x.end) for s in segs for x in s.words]
     json.dump(heard, open(os.path.join(out, "whisper.json"), "w"), ensure_ascii=False, indent=1)
     print("heard:", " ".join(h[0] for h in heard)[:900])
