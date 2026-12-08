@@ -1,0 +1,128 @@
+{
+ "titulo": "El precio del cansancio tras trabajar",
+ "protagonista": "Javier",
+ "personaje": "hombre",
+ "situacion": "Volver exhausto del trabajo y pedir cena a domicilio por no tener energía para cocinar",
+ "supuestos": "25 € por pedido, 2 pedidos a la semana durante 52 semanas. El reto reduce a 1 pedido a la semana.",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual total",
+   "operacion": "25*2*52",
+   "resultado": 2600
+  },
+  {
+   "nombre": "Ahorro anual con el reto",
+   "operacion": "25*1*52",
+   "resultado": 1300
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Javier se gastó dos mil seiscientos euros por llegar cansado del trabajo.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Javier",
+     "expresion": "susto",
+     "cifra": "2.600 €",
+     "rotulo": "Gasto acumulado"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "por",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Sin ganas de cocinar, pedía cena a domicilio dos veces por semana.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Sin",
+     "expresion": "preocupada"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "pedía",
+     "expresion": "neutral",
+     "cifra": "25 €",
+     "rotulo": "Pedido de cena"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "dos",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Al sumar esos veinticinco euros por pedido, descubrió que tiraba una fortuna al año.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Al",
+     "expresion": "susto",
+     "cifra": "25 €",
+     "rotulo": "Por pedido"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "descubrió",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Con Pausa aceptó el reto de reducir los pedidos a la mitad y ahorrar mil trescientos euros.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "contenta",
+     "cifra": "1.300 €",
+     "rotulo": "Reto mensual Pausa"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "reducir",
+     "expresion": "aliviada"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "ahorrar",
+     "expresion": "feliz",
+     "cifra": "1.300 €",
+     "rotulo": "Ahorro estimado"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "¡Y ahora sus cenas caseras saben mucho mejor!",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "ahora",
+     "expresion": "feliz"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "saben",
+     "expresion": "feliz"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Llegar cansado del trabajo te puede costar más de dos mil euros al año en pedidos de cena. Descubre cómo reducir entregas y ahorrar sin dejar de disfrutar. #ahorro #comidaadomicilio #Pausa #finanzaspersonales #retodeahorro",
+ "tema": "Volver cansado del trabajo y pedir porque no hay fuerzas para cocinar",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.5-flash",
+ "fecha": "2026-12-08",
+ "texto": "Javier se gastó dos mil seiscientos euros por llegar cansado del trabajo. Sin ganas de cocinar, pedía cena a domicilio dos veces por semana. Al sumar esos veinticinco euros por pedido, descubrió que tiraba una fortuna al año. Con Pausa aceptó el reto de reducir los pedidos a la mitad y ahorrar mil trescientos euros. ¡Y ahora sus cenas caseras saben mucho mejor!"
+}
