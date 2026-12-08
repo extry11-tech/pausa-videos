@@ -32,6 +32,39 @@ temas = [l.strip() for l in open(os.path.join(ROOT, "pausa", "temas.md"), encodi
 topic = opt("--topic") or next((t for t in temas if (t, MARKET) not in used), None) or random.choice(temas)
 print("tema:", topic, "| mercado:", MARKET, flush=True)
 
+# ---- format: rotate so every format gets tested (least used first), or --format
+FORMATS = {
+    "rapido": {"words": (55, 80), "shots": (8, 15), "pausa": "resolucion", "secs": "25",
+        "estructura": """1. dato_imposible: una cifra que parece imposible sobre el/la protagonista y el momento cotidiano que la causa (gancho en la primera frase, p. ej. "Elena se gastó dos mil euros por llegar cansada del trabajo").
+2. empeora: el problema crece.
+3. giro: se da cuenta (hace la cuenta).
+4. resolucion: se pone un reto con Pausa (aquí y solo aquí aparece la palabra Pausa).
+5. final: una frase corta con sorpresa."""},
+    "historia": {"words": (110, 150), "shots": (15, 26), "pausa": "final", "secs": "45-55",
+        "estructura": """Una HISTORIA completa con ritmo, como un mini-cortometraje narrado. La app solo aparece en los últimos 5 segundos.
+1. dato_imposible: gancho en la primera frase con la cifra que parece imposible.
+2. empeora: cuenta su vida cotidiana con detalles concretos (qué día, qué hora, qué pide, cómo se siente), el hábito se repite semana tras semana y la cifra va creciendo. Es la parte más larga.
+3. giro: un momento concreto en el que se da cuenta (mira el extracto, alguien le pregunta, hace la cuenta) y la cifra real le impacta.
+4. resolucion: decide cambiar por sí mismo/a con algo concreto y realista (cocinar dos noches, dejar algo preparado, pedir solo los viernes). Aquí NO aparece Pausa.
+5. final: una o dos frases cortas (máximo 18 palabras) con el resultado en dinero ahorrado; aquí, y solo aquí, se menciona Pausa como la app con la que lo controla."""},
+    "sin_app": {"words": (70, 110), "shots": (10, 18), "pausa": None, "secs": "30-40",
+        "estructura": """Una historia de curiosidad con giro final, SIN mencionar ninguna app en la narración (la marca solo sale en el cartel final del vídeo).
+1. dato_imposible: gancho con la cifra que parece imposible.
+2. empeora: cómo se acumula sin que se dé cuenta, con detalles cotidianos.
+3. giro: el descubrimiento (la cuenta exacta).
+4. resolucion: qué cambia él/ella, concreto y realista.
+5. final: una frase corta con sorpresa o reflexión que deje pensando al espectador. No digas "Pausa" en ninguna parte del texto."""},
+}
+def fmt_counts():
+    c = {k: 0 for k in FORMATS}
+    for f in os.listdir(gdir):
+        if f.endswith(".json"):
+            try: c[json.load(open(os.path.join(gdir, f), encoding="utf-8")).get("formato", "rapido")] += 1
+            except Exception: pass
+    return c
+FORMAT = opt("--format") or min(FORMATS, key=lambda k: (fmt_counts()[k], list(FORMATS).index(k)))
+F = FORMATS[FORMAT]; print("formato:", FORMAT, flush=True)
+
 # ---- model: newest "flash" text model the key can use (not tts / image / lite)
 ms = json.load(urllib.request.urlopen(urllib.request.Request(f"{G}/models?pageSize=1000", headers=H)))["models"]
 cands = [m["name"].split("/")[-1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])
@@ -75,14 +108,10 @@ El tema está en español solo como idea: adáptalo a la vida diaria de {CUR[2]}
 La clave es que sea COTIDIANO: el dato imposible nace de un momento normal que le pasa a cualquiera (volver cansado del trabajo, un día de lluvia, el domingo con resaca, los niños con hambre, la noche de serie, no tener nada en la nevera…), no de un capricho raro. El espectador tiene que pensar "eso me pasa a mí".
 
 Estructura obligatoria, 5 fases en este orden:
-1. dato_imposible: una cifra que parece imposible sobre el/la protagonista y el momento cotidiano que la causa (gancho en la primera frase, p. ej. "Elena se gastó dos mil euros por llegar cansada del trabajo").
-2. empeora: el problema crece.
-3. giro: se da cuenta (hace la cuenta).
-4. resolucion: se pone un reto con Pausa (aquí y solo aquí aparece la palabra Pausa).
-5. final: una frase corta con sorpresa.
+{F['estructura']}
 
 Reglas:
-- 55 a 80 palabras en total, frases cortas, para leer en voz alta en unos 25 segundos. Narrador en tercera persona.
+- {F['words'][0]} a {F['words'][1]} palabras en total, frases cortas, para leer en voz alta en unos {F['secs']} segundos. Narrador en tercera persona.
 - Cada cifra sale de una cuenta simple a partir de los supuestos (precio por pedido realista para {CUR[2].split(' (')[0]}, veces por semana o mes). Pon todas las cuentas en "cuentas" con la operación y el resultado exacto. Nada de estadísticas, estudios ni porcentajes "de la gente".
 - Las cifras que se dicen en el texto van escritas con palabras, como se leerían ("tres mil ciento veinte euros" / "three thousand one hundred twenty dollars"). En pantalla ("cifra") van con dígitos y el formato del país (3.120 € / $3,120 / £3,120 / $3,120 MXN).
 - No nombres marcas reales (ni apps de reparto, ni restaurantes, ni bancos).
@@ -90,8 +119,8 @@ Reglas:
 - Personaje: "mujer", "hombre" (adulto, p. ej. un padre que vuelve del trabajo) o "madre_e_hijo" (madre con su hijo pequeño). Varía. Nombre corriente del país, distinto cada vez; evita Lucía.
 - Cada "cifra" que aparece en pantalla tiene que ser el resultado de una de las "cuentas" o un supuesto (precio por pedido).
 - Tono: sorpresa y cercanía, sin culpar ni hablar de adicción.
-- La palabra Pausa se escribe siempre "Pausa" (es la marca, también en inglés).
-- Planos: entre 9 y 14 en total, uno nuevo cada 1,5-2,5 segundos. "empieza_en" es una palabra que aparece en el texto de esa fase. Usa "cifra" para mostrar en grande la cifra clave del dato imposible y del ahorro; "movil" para la app de pedidos o la pantalla de Pausa (en resolucion); bolsas para mostrar pedidos que se acumulan o desaparecen.
+- Si el formato menciona Pausa, se escribe siempre "Pausa" (es la marca, también en inglés).
+- Planos: entre {F['shots'][0] + 1} y {F['shots'][1] - 1} en total, uno nuevo cada 1,5-2,5 segundos. "empieza_en" es una palabra que aparece en el texto de esa fase. Usa "cifra" para mostrar en grande la cifra clave del dato imposible y del ahorro; "movil" para la app de pedidos, el extracto con lo gastado o (solo donde se menciona Pausa) la pantalla de Pausa; bolsas para mostrar pedidos que se acumulan o desaparecen.
 """
 
 def check_calc(c):
@@ -106,14 +135,18 @@ def validate(d):
     fases = [b["fase"] for b in d["beats"]]
     if fases != ["dato_imposible", "empeora", "giro", "resolucion", "final"]: errs.append(f"fases {fases}")
     text = " ".join(b["texto"] for b in d["beats"]); n = len(text.split())
-    if not 55 <= n <= 80: errs.append(f"{n} palabras")
+    if not F["words"][0] <= n <= F["words"][1]: errs.append(f"{n} palabras (tienen que ser {F['words'][0]}-{F['words'][1]})")
     for b in d["beats"]:
-        if ("pausa" in b["texto"].lower()) != (b["fase"] == "resolucion"): errs.append(f"'Pausa' en fase {b['fase']}")
+        if ("pausa" in b["texto"].lower()) != (b["fase"] == F["pausa"]):
+            errs.append(f"'Pausa' tiene que ir solo en la fase {F['pausa']}" if F["pausa"] else "no se puede decir 'Pausa' en este formato")
+    if FORMAT == "historia":
+        fin = next((b for b in d["beats"] if b["fase"] == "final"), None)
+        if fin and len(fin["texto"].split()) > 18: errs.append("la fase final tiene más de 18 palabras")
         words = [re.sub(r"[^\wáéíóúñü'’]", "", w.lower()) for w in b["texto"].split()]
         for p in b["planos"]:
             if re.sub(r"[^\wáéíóúñü'’]", "", p["empieza_en"].lower()) not in words: errs.append(f"plano en '{p['empieza_en']}' no está en la fase {b['fase']}")
     np_ = sum(len(b["planos"]) for b in d["beats"])
-    if not 8 <= np_ <= 15: errs.append(f"{np_} planos")
+    if not F["shots"][0] <= np_ <= F["shots"][1]: errs.append(f"{np_} planos (tienen que ser {F['shots'][0]}-{F['shots'][1]})")
     if not d["cuentas"]: errs.append("sin cuentas")
     for c in d["cuentas"]:
         e = check_calc(c)
@@ -150,7 +183,7 @@ for attempt in range(1, 15):
 else:
     sys.exit("no salió un guion válido (Gemini saturado o guiones inválidos)")
 
-d.update({"tema": topic, "mercado": MARKET, "idioma": LANG, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
+d.update({"formato": FORMAT, "tema": topic, "mercado": MARKET, "idioma": LANG, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
 name = f"{d['fecha']}-{slug(d['titulo'])}"
 json.dump(d, open(os.path.join(gdir, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 # (pausa/script.txt stays the Lucía short until the generic director reads these plans)

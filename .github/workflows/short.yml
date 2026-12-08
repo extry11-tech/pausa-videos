@@ -144,7 +144,7 @@ jobs:
         run: |
           ls frames | wc -l
           python scripts/compose.py frames work/voice work/out/short.mp4 --fps 30
-          python -c "import json,os;g=json.load(open('pausa/guiones/'+os.environ['NAME']+'.json',encoding='utf-8'));open('work/out/post.txt','w',encoding='utf-8').write(g['titulo']+'\n\n'+g['descripcion_redes']+'\n')"
+          python -c "import json,os;g=json.load(open('pausa/guiones/'+os.environ['NAME']+'.json',encoding='utf-8'));open('work/out/post.txt','w',encoding='utf-8').write(g['titulo']+'\n\n'+g['descripcion_redes']+'\n\n[formato: '+g.get('formato','rapido')+' | '+g.get('mercado','')+']\n')"
           cp work/out/post.txt "work/out/$NAME.txt"
           python scripts/publish.py work/out/short.mp4 "$NAME.mp4" "work/out/$NAME.txt"
       - name: Mark the script as produced
