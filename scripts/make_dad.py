@@ -67,5 +67,6 @@ for v in ("full", "neutral", "shock", "happy"):
     r.filepath = os.path.join(OUT, f"dad_{v}.png"); bpy.ops.render.render(write_still=True); print("RENDERED", v, flush=True)
 set_expr(DADB, "neutral")
 for o in (cam,) + tuple(o for o in bpy.data.objects if o.type == "LIGHT"): bpy.data.objects.remove(o, do_unlink=True)
+bpy.ops.file.pack_all()                     # skin, clothes, hair textures live in the MPFB install: put them inside the file
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "ready", "dad_ready.blend"))
 print("SAVED dad_ready.blend", tuple(round(x, 2) for x in DADB.dimensions), flush=True)
