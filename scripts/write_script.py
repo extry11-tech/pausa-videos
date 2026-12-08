@@ -1,5 +1,5 @@
 # Writes the next short automatically with Gemini (free API key): story + shot plan + checked numbers.
-#   python scripts/write_script.py [--market ES|MX] [--topic "..."]
+#   python scripts/write_script.py [--market ES|MX|US|UK] [--topic "..."]   (ES/MX in Spanish, US/UK in English)
 # Output: pausa/guiones/<date>-<slug>.json (narration in "texto", shot plan in "beats", checked numbers in "cuentas").
 # Rules it enforces (and retries until met): fixed 5-beat structure, 55-80 words, Pausa only in the resolution,
 # every number is the result of a simple calculation that is re-checked here, no real brands, no invented statistics.
@@ -9,8 +9,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = "https://generativelanguage.googleapis.com/v1beta"
 KEY = os.environ["GEMINI_API_KEY"]; H = {"x-goog-api-key": KEY, "Content-Type": "application/json"}
 def opt(k, d=None): return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-MARKET = (opt("--market") or random.choice(["ES", "ES", "MX"])).upper()
-CUR = {"ES": ("€", "euros", "España (español de España)"), "MX": ("$ MXN", "pesos", "México (español de México)")}[MARKET]
+MARKET = (opt("--market") or random.choice(["ES", "MX", "US", "UK"])).upper()
+# currency symbol, currency in words, audience, narration language
+CUR = {"ES": ("€", "euros", "España", "español de España"),
+       "MX": ("$ MXN", "pesos", "México", "español de México"),
+       "US": ("$", "dollars", "Estados Unidos", "inglés de Estados Unidos (American English)"),
+       "UK": ("£", "pounds", "Reino Unido", "inglés británico (British English: takeaway, flat, pounds)")}[MARKET]
+LANG = "en" if MARKET in ("US", "UK") else "es"
 
 def slug(s):
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
@@ -21,10 +26,10 @@ gdir = os.path.join(ROOT, "pausa", "guiones"); os.makedirs(gdir, exist_ok=True)
 used = set()
 for f in os.listdir(gdir):
     if f.endswith(".json"):
-        try: used.add(json.load(open(os.path.join(gdir, f), encoding="utf-8"))["tema"])
+        try: g_ = json.load(open(os.path.join(gdir, f), encoding="utf-8")); used.add((g_["tema"], g_.get("mercado")))
         except Exception: pass
 temas = [l.strip() for l in open(os.path.join(ROOT, "pausa", "temas.md"), encoding="utf-8") if l.strip() and not l.startswith("#")]
-topic = opt("--topic") or next((t for t in temas if t not in used), None) or random.choice(temas)
+topic = opt("--topic") or next((t for t in temas if (t, MARKET) not in used), None) or random.choice(temas)
 print("tema:", topic, "| mercado:", MARKET, flush=True)
 
 # ---- model: newest "flash" text model the key can use (not tts / image / lite)
@@ -41,7 +46,9 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "titulo": {"type": "string"},
-        "protagonista": {"type": "string", "description": "nombre de pila corriente"},
+        "protagonista": {"type": "string", "description": "nombre de pila corriente del país"},
+        "personaje": {"type": "string", "enum": ["mujer", "hombre", "madre_e_hijo"], "description": "quién sale en el vídeo 3D"},
+        "situacion": {"type": "string", "description": "el momento cotidiano que dispara el pedido, en una frase"},
         "supuestos": {"type": "string", "description": "precio por pedido y frecuencia de los que salen las cuentas"},
         "cuentas": {"type": "array", "items": {"type": "object", "properties": {
             "nombre": {"type": "string"}, "operacion": {"type": "string", "description": "solo números y + - * / ( ), p. ej. 20*3*52"},
@@ -58,14 +65,17 @@ SCHEMA = {
                 "required": ["tipo", "empieza_en", "expresion"]}}},
             "required": ["fase", "texto", "planos"]}},
         "descripcion_redes": {"type": "string", "description": "texto para la publicación, 1-2 frases + 3-5 hashtags"}},
-    "required": ["titulo", "protagonista", "supuestos", "cuentas", "beats", "descripcion_redes"]}
+    "required": ["titulo", "protagonista", "personaje", "situacion", "supuestos", "cuentas", "beats", "descripcion_redes"]}
 
 PROMPT = f"""Eres guionista de vídeos cortos virales en 3D (estilo Zack D. Films) para Pausa, una app que ayuda a pedir MENOS comida a domicilio y ahorrar, con un reto mensual (pasar de N pedidos al mes a menos) que muestra el ahorro estimado. No prohíbe pedir: ayuda a pedir menos.
 
-Escribe UN guion para {CUR[2]}. Moneda: {CUR[1]} ({CUR[0]}). Tema: «{topic}».
+Escribe UN guion para {CUR[2]}. IDIOMA DEL GUION (texto, título, rótulos, cifras y descripción para redes): {CUR[3]}. Moneda: {CUR[1]} ({CUR[0]}). Tema: «{topic}».
+El tema está en español solo como idea: adáptalo a la vida diaria de {CUR[2]} (costumbres, horarios, comidas típicas, precios).
+
+La clave es que sea COTIDIANO: el dato imposible nace de un momento normal que le pasa a cualquiera (volver cansado del trabajo, un día de lluvia, el domingo con resaca, los niños con hambre, la noche de serie, no tener nada en la nevera…), no de un capricho raro. El espectador tiene que pensar "eso me pasa a mí".
 
 Estructura obligatoria, 5 fases en este orden:
-1. dato_imposible: una cifra que parece imposible sobre la protagonista (gancho en la primera frase).
+1. dato_imposible: una cifra que parece imposible sobre el/la protagonista y el momento cotidiano que la causa (gancho en la primera frase, p. ej. "Elena se gastó dos mil euros por llegar cansada del trabajo").
 2. empeora: el problema crece.
 3. giro: se da cuenta (hace la cuenta).
 4. resolucion: se pone un reto con Pausa (aquí y solo aquí aparece la palabra Pausa).
@@ -74,12 +84,13 @@ Estructura obligatoria, 5 fases en este orden:
 Reglas:
 - 55 a 80 palabras en total, frases cortas, para leer en voz alta en unos 25 segundos. Narrador en tercera persona.
 - Cada cifra sale de una cuenta simple a partir de los supuestos (precio por pedido realista para {CUR[2].split(' (')[0]}, veces por semana o mes). Pon todas las cuentas en "cuentas" con la operación y el resultado exacto. Nada de estadísticas, estudios ni porcentajes "de la gente".
-- Las cifras que se dicen en el texto van escritas con palabras ("tres mil ciento veinte euros"), como se leerían.
+- Las cifras que se dicen en el texto van escritas con palabras, como se leerían ("tres mil ciento veinte euros" / "three thousand one hundred twenty dollars"). En pantalla ("cifra") van con dígitos y el formato del país (3.120 € / $3,120 / £3,120 / $3,120 MXN).
 - No nombres marcas reales (ni apps de reparto, ni restaurantes, ni bancos).
 - Nada de equivalencias que no estén en las cuentas ("un viaje", "un sueldo", "un coche"): solo cifras calculadas.
-- La protagonista es una mujer adulta (es el personaje 3D disponible). Usa un nombre corriente y distinto cada vez; evita Lucía.
+- Personaje: "mujer", "hombre" (adulto, p. ej. un padre que vuelve del trabajo) o "madre_e_hijo" (madre con su hijo pequeño). Varía. Nombre corriente del país, distinto cada vez; evita Lucía.
 - Cada "cifra" que aparece en pantalla tiene que ser el resultado de una de las "cuentas" o un supuesto (precio por pedido).
 - Tono: sorpresa y cercanía, sin culpar ni hablar de adicción.
+- La palabra Pausa se escribe siempre "Pausa" (es la marca, también en inglés).
 - Planos: entre 9 y 14 en total, uno nuevo cada 1,5-2,5 segundos. "empieza_en" es una palabra que aparece en el texto de esa fase. Usa "cifra" para mostrar en grande la cifra clave del dato imposible y del ahorro; "movil" para la app de pedidos o la pantalla de Pausa (en resolucion); bolsas para mostrar pedidos que se acumulan o desaparecen.
 """
 
@@ -98,9 +109,9 @@ def validate(d):
     if not 55 <= n <= 80: errs.append(f"{n} palabras")
     for b in d["beats"]:
         if ("pausa" in b["texto"].lower()) != (b["fase"] == "resolucion"): errs.append(f"'Pausa' en fase {b['fase']}")
-        words = [re.sub(r"[^\wáéíóúñü]", "", w.lower()) for w in b["texto"].split()]
+        words = [re.sub(r"[^\wáéíóúñü'’]", "", w.lower()) for w in b["texto"].split()]
         for p in b["planos"]:
-            if re.sub(r"[^\wáéíóúñü]", "", p["empieza_en"].lower()) not in words: errs.append(f"plano en '{p['empieza_en']}' no está en la fase {b['fase']}")
+            if re.sub(r"[^\wáéíóúñü'’]", "", p["empieza_en"].lower()) not in words: errs.append(f"plano en '{p['empieza_en']}' no está en la fase {b['fase']}")
     np_ = sum(len(b["planos"]) for b in d["beats"])
     if not 8 <= np_ <= 15: errs.append(f"{np_} planos")
     if not d["cuentas"]: errs.append("sin cuentas")
@@ -139,7 +150,7 @@ for attempt in range(1, 15):
 else:
     sys.exit("no salió un guion válido (Gemini saturado o guiones inválidos)")
 
-d.update({"tema": topic, "mercado": MARKET, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
+d.update({"tema": topic, "mercado": MARKET, "idioma": LANG, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
 name = f"{d['fecha']}-{slug(d['titulo'])}"
 json.dump(d, open(os.path.join(gdir, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 # (pausa/script.txt stays the Lucía short until the generic director reads these plans)

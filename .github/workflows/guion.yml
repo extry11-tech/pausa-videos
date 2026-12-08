@@ -3,7 +3,7 @@ name: guion
 on:
   workflow_dispatch:
     inputs:
-      market: { description: "ES | MX | (vacío = al azar, más ES)", default: "" }
+      market: { description: "ES | MX | US | UK (vacío = al azar)", default: "" }
       topic: { description: "tema concreto (vacío = el siguiente de pausa/temas.md)", default: "" }
       count: { description: "cuántos guiones", default: "1" }
 

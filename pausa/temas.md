@@ -1,24 +1,24 @@
-# Temas para los guiones de Pausa
-# Una idea por línea. El generador elige una que no se haya usado (ver pausa/guiones/).
+# Temas para los guiones de Pausa (se usan para España, México, EE. UU. y Reino Unido; Gemini los adapta a cada país)
+# Una idea por línea: un momento COTIDIANO que acaba en pedido. Cada tema se usa una vez por mercado.
 # Las cifras de cada historia salen de cuentas simples (precio × veces × semanas), nunca de estadísticas inventadas.
 
-Lo que suma al año pedir la cena tres veces por semana
-El "solo esta vez" del viernes que se convierte en todos los viernes
-Pedir a las 23:00 por pereza de cocinar después de trabajar
-El café y el dulce a domicilio cada mañana
-Los gastos de envío y servicio que parecen pequeños pero se repiten en cada pedido
-Pedir para dos en pareja cuatro noches por semana
-El pedido del domingo de resaca, todos los domingos del año
+Volver cansado del trabajo y pedir porque no hay fuerzas para cocinar
+Abrir la nevera y no tener nada preparado para cenar
+Los días de lluvia en los que nadie quiere salir ni cocinar
+El domingo con resaca en el sofá
+Los niños pidiendo pizza cada viernes
+La noche de serie o de partido que siempre acaba en pedido
+Llegar tarde de entrenar y pedir algo "rápido"
 Comer en la oficina pidiendo cada día en vez de llevar táper
-Pedir postre aparte "porque sí" en cada pedido
-Lo que cuesta un pedido al mes comparado con un fin de semana de viaje
-El estudiante que pide con lo que le queda de la beca
-Pedir cuando llueve y acabar pidiendo todo el invierno
-La noche de serie que siempre acaba en pizza
-Dejar de pedir del todo no funciona; reducir a la mitad sí
-Lo que se ahorra con solo quitar un pedido por semana
-El pedido de "me lo merezco" después de un día duro
-Pedir comida a domicilio viviendo solo
-El pedido mínimo que te obliga a añadir algo más
-Repetir el mismo restaurante cada semana sin darte cuenta
-Lo que suman diez años de pedir comida a domicilio
+El desayuno y el café a domicilio antes de empezar a teletrabajar
+Pedir para dos en pareja entre semana porque ninguno quiere cocinar
+Pedir después de hacer la compra porque da pereza cocinar lo comprado
+El "me lo merezco" después de un día duro
+Pedir cuando hay visita en casa en lugar de cocinar
+El antojo de madrugada estudiando o trabajando hasta tarde
+El pedido mínimo que obliga a añadir algo más cada vez
+Los gastos de envío y servicio que se repiten en cada pedido
+Pedir el mismo plato del mismo sitio cada semana sin darse cuenta
+Volver de vacaciones con la nevera vacía y pedir toda la semana
+El lunes "empiezo a cocinar" que nunca llega
+Lo que se ahorra quitando solo un pedido por semana
