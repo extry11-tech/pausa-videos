@@ -113,7 +113,8 @@ def validate(d):
     for b in d["beats"]:
         for p in b["planos"]:
             if p.get("cifra") and re.search(r"\d", p["cifra"]):
-                v = int(re.sub(r"[^\d]", "", p["cifra"].split(",")[0] if "€" in p["cifra"] else p["cifra"].split(".")[0]) or 0)
+                c2 = re.sub(r"[.,](?=\d{3}(?!\d))", "", p["cifra"])          # drop thousands separators (3.120 / 15,600)
+                v = round(float(re.search(r"\d+(?:[.,]\d+)?", c2).group().replace(",", ".")))
                 if v not in allowed: errs.append(f"cifra en pantalla {p['cifra']} no sale de las cuentas")
     return errs, text
 
