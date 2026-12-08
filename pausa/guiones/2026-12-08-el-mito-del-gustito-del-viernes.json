@@ -1,0 +1,116 @@
+{
+ "titulo": "El mito del gustito del viernes",
+ "protagonista": "Sofía",
+ "supuestos": "$300 MXN por pedido cada viernes (52 al año), reduciendo a 1 pedido al mes con Pausa (ahorro de 3 pedidos al mes).",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en envíos del viernes",
+   "operacion": "300*52",
+   "resultado": 15600
+  },
+  {
+   "nombre": "Ahorro anual reduciendo 3 pedidos al mes",
+   "operacion": "300*3*12",
+   "resultado": 10800
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Sofía se gastó quince mil seiscientos pesos en comida por culpa de los viernes.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Sofía",
+     "expresion": "susto",
+     "cifra": "$15,600 MXN",
+     "rotulo": "Gastado en viernes"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "quince",
+     "expresion": "susto"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Todo empezó con una pizza rápida para descansar al salir del trabajo.",
+   "planos": [
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "Todo",
+     "expresion": "contenta"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "pizza",
+     "expresion": "neutral"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Ese capricho semanal sumó trescientos pesos cada semana durante un año entero sin darse cuenta.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Ese",
+     "expresion": "preocupada",
+     "cifra": "$300 MXN",
+     "rotulo": "Cada viernes"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "durante",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Con Pausa aceptó el reto de pedir solo una vez al mes y calculó ahorrar diez mil ochocientos pesos al año.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "contenta",
+     "cifra": "$10,800 MXN",
+     "rotulo": "Reto de ahorro"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "pedir",
+     "expresion": "aliviada"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "calculó",
+     "expresion": "feliz"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Los viernes siguen siendo especiales, pero ahora su cartera también festeja.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Los",
+     "expresion": "feliz"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "pero",
+     "expresion": "feliz"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "¿Tú también pides domicilio 'solo por ser viernes'? Mira cuánto se acumula sin darte cuenta y cómo recuperar tu dinero. #FinanzasPersonales #Ahorro #ComidaADomicilio #PausaApp #Mexico",
+ "tema": "El \"solo esta vez\" del viernes que se convierte en todos los viernes",
+ "mercado": "MX",
+ "modelo": "gemini-3.5-flash",
+ "fecha": "2026-12-08",
+ "texto": "Sofía se gastó quince mil seiscientos pesos en comida por culpa de los viernes. Todo empezó con una pizza rápida para descansar al salir del trabajo. Ese capricho semanal sumó trescientos pesos cada semana durante un año entero sin darse cuenta. Con Pausa aceptó el reto de pedir solo una vez al mes y calculó ahorrar diez mil ochocientos pesos al año. Los viernes siguen siendo especiales, pero ahora su cartera también festeja."
+}

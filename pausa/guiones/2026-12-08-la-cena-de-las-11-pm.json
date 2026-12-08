@@ -1,0 +1,120 @@
+{
+ "titulo": "La cena de las 11 pm",
+ "protagonista": "Sofía",
+ "supuestos": "200 pesos mexicanos por pedido, 4 pedidos a la semana por flojera al salir del trabajo",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual",
+   "operacion": "200*4*52",
+   "resultado": 41600
+  },
+  {
+   "nombre": "Ahorro mensual",
+   "operacion": "200*2*4",
+   "resultado": 1600
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Sofía se cenó cuarenta y un mil seiscientos pesos sin salir de su cama.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Sofía",
+     "expresion": "susto"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "cuarenta",
+     "expresion": "susto",
+     "cifra": "$41,600 MXN",
+     "rotulo": "Gasto anual en cenas"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Cada noche a las once, cansada del trabajo, pedía tacos o hamburguesas por pura flojera de cocinar.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Cada",
+     "expresion": "preocupada",
+     "cifra": "23:00",
+     "rotulo": "Pedido nocturno"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "pedía",
+     "expresion": "neutral"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "flojera",
+     "expresion": "preocupada"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Al sumar esos doscientos pesos cuatro veces por semana, descubrió que regalaba un viaje entero cada año.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Al",
+     "expresion": "susto"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "descubrió",
+     "expresion": "susto",
+     "cifra": "$800 MXN",
+     "rotulo": "Gasto a la semana"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Con Pausa aceptó el reto de reducir sus pedidos a la mitad y ahorrar mil seiscientos pesos al mes.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "contenta",
+     "cifra": "Reto Mensual",
+     "rotulo": "App Pausa"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "reducir",
+     "expresion": "aliviada"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "ahorrar",
+     "expresion": "feliz",
+     "cifra": "$1,600 MXN",
+     "rotulo": "Ahorro mensual estimado"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Y sus sencillas cenas caseras sabían mucho mejor.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Y",
+     "expresion": "feliz"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Sofía descubrió cuánto gastaba en cenas nocturnas por pura flojera. ¡Mira cómo logró ahorrar sin renunciar a sus antojitos! #Ahorro #FinanzasPersonales #PausaApp #CenaEnCasa #Mexico",
+ "tema": "Pedir a las 23:00 por pereza de cocinar después de trabajar",
+ "mercado": "MX",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-08",
+ "texto": "Sofía se cenó cuarenta y un mil seiscientos pesos sin salir de su cama. Cada noche a las once, cansada del trabajo, pedía tacos o hamburguesas por pura flojera de cocinar. Al sumar esos doscientos pesos cuatro veces por semana, descubrió que regalaba un viaje entero cada año. Con Pausa aceptó el reto de reducir sus pedidos a la mitad y ahorrar mil seiscientos pesos al mes. Y sus sencillas cenas caseras sabían mucho mejor."
+}
