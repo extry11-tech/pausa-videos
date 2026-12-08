@@ -3,9 +3,9 @@ name: guion
 on:
   workflow_dispatch:
     inputs:
-      market: { description: "ES | MX | US | UK (vacío = al azar)", default: "" }
+      market: { description: "ES, MX, US, UK o varios separados por comas, p. ej. ES,MX,US,UK (vacío = al azar)", default: "" }
       topic: { description: "tema concreto (vacío = el siguiente de pausa/temas.md)", default: "" }
-      count: { description: "cuántos guiones", default: "1" }
+      count: { description: "cuántos guiones por mercado", default: "1" }
 
 permissions:
   contents: write
@@ -25,9 +25,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          MARKETS="${{ inputs.market }}"; [ -z "$MARKETS" ] && MARKETS="any"
           for i in $(seq 1 ${{ inputs.count }}); do
-            ARGS=""; [ -n "${{ inputs.market }}" ] && ARGS="$ARGS --market ${{ inputs.market }}"
-            if [ -n "${{ inputs.topic }}" ]; then python scripts/write_script.py $ARGS --topic "${{ inputs.topic }}"; else python scripts/write_script.py $ARGS; fi
+            for M in $(echo "$MARKETS" | tr ',' ' '); do
+              ARGS=""; [ "$M" != "any" ] && ARGS="--market $M"
+              if [ -n "${{ inputs.topic }}" ]; then python scripts/write_script.py $ARGS --topic "${{ inputs.topic }}" || true; else python scripts/write_script.py $ARGS || true; fi
+            done
           done
       - name: Commit
         run: |
