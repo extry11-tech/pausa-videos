@@ -35,7 +35,7 @@ print("tema:", topic, "| mercado:", MARKET, flush=True)
 # ---- format: rotate so every format gets tested (least used first), or --format
 FORMATS = {
     "rapido": {"words": (55, 80), "shots": (8, 15), "pausa": "resolucion", "secs": "25",
-        "escena": "En este formato corto usa un solo escenario (cocina o salón, el que pegue con la situación).",
+        "escena": "En este formato corto usa uno o dos escenarios (p. ej. vuelve andando por la calle y luego cocina, o salón solo, o la oficina de casa).",
         "reparto": "normalmente vacío (solo el/la protagonista).",
         "estructura": """1. dato_imposible: una cifra que parece imposible sobre el/la protagonista y el momento cotidiano que la causa (gancho en la primera frase, p. ej. "Elena se gastó dos mil euros por llegar cansada del trabajo").
 2. empeora: el problema crece.
@@ -43,7 +43,7 @@ FORMATS = {
 4. resolucion: se pone un reto con Pausa (aquí y solo aquí aparece la palabra Pausa).
 5. final: una frase corta con sorpresa."""},
     "historia": {"words": (110, 150), "shots": (15, 26), "pausa": "final", "secs": "45-55",
-        "escena": "Usa LOS DOS escenarios: la historia se mueve entre la cocina y el salón (p. ej. llega y abre la nevera en la cocina, se tira al sofá y pide desde allí).",
+        "escena": "Usa VARIOS escenarios (tres o cuatro): la historia se mueve, p. ej. vuelve andando del trabajo por la calle (de día o de noche) o está trabajando con el portátil en la oficina de casa, luego abre la nevera en la cocina y se tira al sofá del salón a pedir.",
         "reparto": "en aproximadamente la mitad de las historias incluye a su pareja y/o al hijo; da más vida a la escena.",
         "estructura": """Una HISTORIA completa con ritmo, como un mini-cortometraje narrado. La app solo aparece en los últimos 5 segundos.
 1. dato_imposible: gancho en la primera frase con la cifra que parece imposible.
@@ -52,7 +52,7 @@ FORMATS = {
 4. resolucion: decide cambiar por sí mismo/a con algo concreto y realista (cocinar dos noches, dejar algo preparado, pedir solo los viernes). Aquí NO aparece Pausa.
 5. final: una o dos frases cortas (máximo 18 palabras) con el resultado en dinero ahorrado; aquí, y solo aquí, se menciona Pausa como la app con la que lo controla."""},
     "sin_app": {"words": (70, 110), "shots": (10, 18), "pausa": None, "secs": "30-40",
-        "escena": "Usa uno o los dos escenarios.",
+        "escena": "Usa dos o tres escenarios.",
         "reparto": "puede incluir pareja o hijo si encaja con la situación.",
         "estructura": """Una historia de curiosidad con giro final, SIN mencionar ninguna app en la narración (la marca solo sale en el cartel final del vídeo).
 1. dato_imposible: gancho con la cifra que parece imposible.
@@ -79,7 +79,8 @@ def rank(n): return ("lite" not in n, [int(x) for x in re.findall(r"\d+", n)[:2]
 MODELS = ([os.environ["GEMINI_TEXT_MODEL"]] if os.environ.get("GEMINI_TEXT_MODEL") else []) + sorted(cands, key=rank, reverse=True)
 MODEL = MODELS[0]; print("modelos:", MODELS[:4], flush=True)
 
-SHOTS = ["general", "cara", "movil", "bolsa_cae", "bolsas_acumulan", "bolsas_desaparecen", "cifra", "tele"]
+SHOTS = ["general", "cara", "movil", "bolsa_cae", "bolsas_acumulan", "bolsas_desaparecen", "cifra", "tele", "camina", "ordenador"]
+PLACES = ["cocina", "salon", "calle", "oficina"]
 EXPR = ["neutral", "contenta", "susto", "preocupada", "aliviada", "feliz"]
 SCHEMA = {
     "type": "object",
@@ -88,6 +89,7 @@ SCHEMA = {
         "protagonista": {"type": "string", "description": "nombre de pila corriente del país"},
         "personaje": {"type": "string", "enum": ["mujer", "hombre", "madre_e_hijo"], "description": "quién sale en el vídeo 3D"},
         "reparto": {"type": "array", "items": {"type": "string", "enum": ["pareja", "hijo"]}, "description": "otras personas en escena (puede ir vacío)"},
+        "hora": {"type": "string", "enum": ["dia", "noche"], "description": "si la historia pasa de día o de noche (afecta a la calle y la luz)"},
         "situacion": {"type": "string", "description": "el momento cotidiano que dispara el pedido, en una frase"},
         "supuestos": {"type": "string", "description": "precio por pedido y frecuencia de los que salen las cuentas"},
         "cuentas": {"type": "array", "items": {"type": "object", "properties": {
@@ -100,7 +102,7 @@ SCHEMA = {
                 "tipo": {"type": "string", "enum": SHOTS},
                 "empieza_en": {"type": "string", "description": "la palabra EXACTA del texto de esta fase donde corta a este plano"},
                 "expresion": {"type": "string", "enum": EXPR},
-                "lugar": {"type": "string", "enum": ["cocina", "salon"]},
+                "lugar": {"type": "string", "enum": PLACES},
                 "quien": {"type": "string", "enum": ["protagonista", "pareja", "hijo"], "description": "a quién enfoca la cámara en planos de cara o cifra"},
                 "cifra": {"type": "string", "description": "solo si tipo=cifra o movil: la cifra a mostrar, p. ej. 3.120 €"},
                 "rotulo": {"type": "string", "description": "texto corto bajo la cifra o titular de la pantalla del móvil"}},
@@ -126,8 +128,10 @@ Reglas:
 - No nombres marcas reales (ni apps de reparto, ni restaurantes, ni bancos).
 - Nada de equivalencias que no estén en las cuentas ("un viaje", "un sueldo", "un coche"): solo cifras calculadas.
 - Personaje: "mujer", "hombre" (adulto, p. ej. un padre que vuelve del trabajo) o "madre_e_hijo" (madre con su hijo pequeño). Varía. Nombre corriente del país, distinto cada vez; evita Lucía.
-- Escenarios: "cocina" (mesa donde se acumulan las bolsas) y "salon" (sofá frente a la tele, mesa baja). {F['escena']}
-- En el salón el personaje está sentado en el sofá con el móvil; el plano "tele" enseña la tele encendiéndose (p. ej. "pone una serie y pide la cena").
+- Escenarios ("lugar" de cada plano): "calle" (vuelve andando a casa por la acera, con casas detrás), "oficina" (trabaja sentado con el portátil en su despacho de casa), "cocina" (mesa donde se acumulan las bolsas) y "salon" (sofá frente a la tele, mesa baja). {F['escena']} Los planos siguen el orden de la historia: no saltes de sala y vuelvas sin motivo.
+- En la calle el personaje va andando (plano "camina"; también "cara", "cifra" o "movil" mientras camina). En la oficina está con el portátil (plano "ordenador" por encima del hombro; también "general", "cara", "movil"). En el salón está sentado en el sofá con el móvil; el plano "tele" enseña la tele encendiéndose (p. ej. "pone una serie y pide la cena").
+- "hora": "noche" si vuelve tarde o es una cena (farolas encendidas); "dia" si no. Varía.
+- La pareja y el hijo solo están en casa (cocina y salón): en calle u oficina "quien" es siempre el protagonista. Las bolsas se acumulan en cocina, salón u oficina, nunca en la calle.
 - "reparto": {F['reparto']} Si hay pareja o hijo, que la historia los mencione (p. ej. "su mujer le pregunta…", "los niños piden pizza") y usa "quien" para enfocarlos en algún plano de cara.
 - Cada "cifra" que aparece en pantalla tiene que ser el resultado de una de las "cuentas" o un supuesto (precio por pedido).
 - Tono: sorpresa y cercanía, sin culpar ni hablar de adicción.
@@ -200,6 +204,12 @@ for b in d["beats"]:
     for p in b["planos"]:
         if p.get("quien", "protagonista") not in ({"protagonista"} | rep_): p["quien"] = "protagonista"
         if p.get("tipo") == "movil": p["quien"] = "protagonista"
+        t_ = p.get("tipo")
+        if t_ == "camina": p["lugar"] = "calle"
+        if t_ == "ordenador": p["lugar"] = "oficina"
+        if t_ == "tele": p["lugar"] = "salon"
+        if p.get("lugar") in ("calle", "oficina"): p["quien"] = "protagonista"
+        if p.get("lugar") == "calle" and t_.startswith("bolsa"): p["lugar"] = "cocina"
 d.update({"formato": FORMAT, "tema": topic, "mercado": MARKET, "idioma": LANG, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
 name = f"{d['fecha']}-{slug(d['titulo'])}"
 json.dump(d, open(os.path.join(gdir, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

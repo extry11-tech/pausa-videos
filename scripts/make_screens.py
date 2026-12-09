@@ -101,3 +101,33 @@ for i, h in enumerate((120, 180, 240, 300, 360, 420)):
     x = 90 + i * 75; d.rounded_rectangle((x, 1080 - h, x + 50, 1080), 12, fill=GREEN if i == 5 else (190, 225, 205))
 im.save(os.path.join(OUT, "screen_ahorro.png"))
 print("screens", MK, "price", price, "spent", spent, "saving/yr", saving_year, "challenge", m_from, "->", m_to, "->", OUT)
+
+# laptop screen for the office (generic work: a spreadsheet with a chart), in the script's language
+LW, LH = 1280, 800
+im = Image.new("RGB", (LW, LH), (250, 250, 252)); d = ImageDraw.Draw(im)
+d.rectangle((0, 0, LW, 46), fill=(38, 120, 82)); d.text((24, 10), ("Q4 report.xlsx" if EN else "Informe trimestral.xlsx"), font=font(24, "SemiBold"), fill=(255, 255, 255))
+d.rectangle((0, 46, LW, 92), fill=(236, 238, 240))
+for i, t in enumerate(("File", "Home", "Insert", "Data", "View") if EN else ("Archivo", "Inicio", "Insertar", "Datos", "Vista")):
+    d.text((24 + i * 130, 58), t, font=font(20, "Medium"), fill=(70, 74, 80))
+cols = ["A", "B", "C", "D", "E", "F"]; cw = 120; x0, y0, rh = 60, 120, 34
+for j, c in enumerate(cols): d.text((x0 + j * cw + 50, y0 - 26), c, font=font(18, "SemiBold"), fill=MUTED)
+import random as _r; _rr = _r.Random(7)
+heads = ("Client", "Jan", "Feb", "Mar", "Total", "%") if EN else ("Cliente", "Ene", "Feb", "Mar", "Total", "%")
+for i in range(18):
+    y = y0 + i * rh; d.text((20, y + 6), str(i + 1), font=font(16, "Medium"), fill=MUTED)
+    for j in range(6):
+        d.rectangle((x0 + j * cw, y, x0 + (j + 1) * cw, y + rh), outline=(214, 217, 222))
+        if i == 0: txt = heads[j]
+        elif j == 0: txt = (["North", "South", "East", "West", "Retail", "Online", "Export"] if EN else ["Norte", "Sur", "Este", "Oeste", "Tiendas", "Online", "Export"])[i % 7]
+        else: txt = f"{_rr.randint(1200, 9800):,}".replace(",", "." if not EN else ",") if j < 5 else f"{_rr.randint(2, 38)}%"
+        d.text((x0 + j * cw + 10, y + 7), txt, font=font(17, "SemiBold" if i == 0 else "Medium"), fill=INK if i else (38, 120, 82))
+cx0, cy0 = 830, 140
+d.rounded_rectangle((cx0, cy0, LW - 30, 560), 14, fill=(255, 255, 255), outline=(220, 222, 226), width=2)
+d.text((cx0 + 24, cy0 + 18), "Sales by month" if EN else "Ventas por mes", font=font(22, "SemiBold"), fill=INK)
+for k in range(8):
+    h_ = _rr.randint(80, 300); bx = cx0 + 40 + k * 46
+    d.rectangle((bx, 520 - h_, bx + 28, 520), fill=(38, 120, 82) if k % 3 else (120, 190, 150))
+d.rounded_rectangle((cx0, 590, LW - 30, 760), 14, fill=(255, 255, 255), outline=(220, 222, 226), width=2)
+d.text((cx0 + 24, 610), ("Deadline: Friday" if EN else "Entrega: viernes"), font=font(22, "SemiBold"), fill=CORAL)
+for k in range(3): d.rounded_rectangle((cx0 + 24, 660 + k * 30, cx0 + 24 + _rr.randint(200, 380), 676 + k * 30), 6, fill=(232, 234, 238))
+im.save(os.path.join(OUT, "screen_laptop.png"))

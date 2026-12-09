@@ -8,6 +8,7 @@ on:
       market: { description: "ES, MX, US, UK o varios separados por comas, p. ej. ES,MX,US,UK (vacío = al azar)", default: "" }
       topic: { description: "tema concreto (vacío = el siguiente de pausa/temas.md)", default: "" }
       count: { description: "cuántos guiones por mercado", default: "1" }
+      format: { description: "rapido, historia o sin_app (vacío = va alternando)", default: "" }
 
 permissions:
   contents: write
@@ -36,7 +37,7 @@ jobs:
           fi
           for i in $(seq 1 ${COUNT:-1}); do
             for M in $(echo "$MARKETS" | tr ',' ' '); do
-              ARGS=""; [ "$M" != "any" ] && ARGS="--market $M"
+              ARGS=""; [ "$M" != "any" ] && ARGS="--market $M"; [ -n "${{ inputs.format }}" ] && ARGS="$ARGS --format ${{ inputs.format }}"
               if [ -n "${{ inputs.topic }}" ]; then python scripts/write_script.py $ARGS --topic "${{ inputs.topic }}" || true; else python scripts/write_script.py $ARGS || true; fi
             done
           done
