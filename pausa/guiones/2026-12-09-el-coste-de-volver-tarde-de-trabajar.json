@@ -1,0 +1,214 @@
+{
+ "titulo": "El coste de volver tarde de trabajar",
+ "protagonista": "Marcos",
+ "personaje": "hombre",
+ "situacion": "Sale tarde de la oficina cansado, vuelve andando de noche y pide cena a domicilio para no cocinar.",
+ "supuestos": "22 € por pedido, 3 pedidos semanales al año (156 pedidos). Reduce a 1 pedido por semana ahorrando 2 cenas semanales.",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual inicial",
+   "operacion": "22*3*52",
+   "resultado": 3432
+  },
+  {
+   "nombre": "Gasto mensual inicial",
+   "operacion": "22*12",
+   "resultado": 264
+  },
+  {
+   "nombre": "Ahorro anual conseguido",
+   "operacion": "2*22*52",
+   "resultado": 2288
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Marcos gastó tres mil cuatrocientos treinta y dos euros volviendo tarde a casa.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Marcos",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "cifra": "3.432 €",
+     "quien": "protagonista",
+     "rotulo": "Gasto anual en cenas"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "tres",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "volviendo",
+     "expresion": "neutral",
+     "lugar": "calle",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Son más de las nueve de la noche. Sale de la oficina cansado, camina bajo las farolas y no tiene ganas de ponerse a cocinar. Al llegar a casa, se tira al sofá con Elena, abre la app y pide hamburguesas por veintidós euros. La escena se repite tres noches por semana. Sin darse cuenta, el salón se llena de bolsas.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Son",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "Sale",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "Al",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "abre",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "22 €",
+     "rotulo": "Hamburguesas a domicilio",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "pide",
+     "expresion": "contenta",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "La",
+     "expresion": "contenta",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "tres",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Sin",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Revisando los gastos del banco en el móvil, Elena le pregunta por esos doscientos sesenta y cuatro euros mensuales en cenas a domicilio. Marcos se queda helado.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Revisando",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "264 €",
+     "rotulo": "Gastos del mes en cenas",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Elena",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "doscientos",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "264 €",
+     "quien": "protagonista",
+     "rotulo": "Al mes en comida"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Marcos",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Deciden dejar la cena medio preparada el fin de semana y pedir solo los viernes.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Deciden",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "el",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "pedir",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Ahora ahorra dos mil doscientos ochenta y ocho euros al año controlando sus pedidos con Pausa.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Ahora",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "2.288 €",
+     "quien": "protagonista",
+     "rotulo": "Ahorro al año"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "controlando",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "2.288 €",
+     "rotulo": "Reto mensual en Pausa",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Volver cansado de trabajar y pedir cena sale más caro de lo que crees. 🛋️🍔 Aprende a pedir con cabeza sin renunciar a tus caprichos. #ahorro #finanzaspersonales #comidaadomicilio #españa",
+ "hora": "noche",
+ "reparto": [
+  "pareja"
+ ],
+ "formato": "historia",
+ "tema": "Salir tarde de trabajar, volver andando de noche y pedir cena",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-09",
+ "texto": "Marcos gastó tres mil cuatrocientos treinta y dos euros volviendo tarde a casa. Son más de las nueve de la noche. Sale de la oficina cansado, camina bajo las farolas y no tiene ganas de ponerse a cocinar. Al llegar a casa, se tira al sofá con Elena, abre la app y pide hamburguesas por veintidós euros. La escena se repite tres noches por semana. Sin darse cuenta, el salón se llena de bolsas. Revisando los gastos del banco en el móvil, Elena le pregunta por esos doscientos sesenta y cuatro euros mensuales en cenas a domicilio. Marcos se queda helado. Deciden dejar la cena medio preparada el fin de semana y pedir solo los viernes. Ahora ahorra dos mil doscientos ochenta y ocho euros al año controlando sus pedidos con Pausa."
+}
