@@ -1,0 +1,227 @@
+{
+ "titulo": "La trampa de la nevera vacía",
+ "protagonista": "Marcos",
+ "personaje": "hombre",
+ "situacion": "Vuelve tarde del trabajo, abre la nevera vacía y acaba pidiendo comida a domicilio desde el sofá.",
+ "supuestos": "22 € por pedido, 3 pedidos por semana habituales (martes, jueves y domingo). Pasan a pedir solo 1 vez por semana.",
+ "cuentas": [
+  {
+   "nombre": "Gasto por pedido",
+   "operacion": "22",
+   "resultado": 22
+  },
+  {
+   "nombre": "Gasto mensual",
+   "operacion": "22*3*4",
+   "resultado": 264
+  },
+  {
+   "nombre": "Gasto anual inicial",
+   "operacion": "22*3*52",
+   "resultado": 3432
+  },
+  {
+   "nombre": "Ahorro anual",
+   "operacion": "22*2*52",
+   "resultado": 2288
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Marcos no se dio cuenta de que una nevera vacía le estaba costando tres mil cuatrocientos treinta y dos euros al año.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Marcos",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "cifra": "3.432 €",
+     "quien": "protagonista",
+     "rotulo": "Gasto anual en cenas"
+    },
+    {
+     "tipo": "ordenador",
+     "empieza_en": "de",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "costando",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Sale tarde de la oficina y camina a casa reventado. Al llegar, abre la nevera: solo hay un limón seco y un bote de salsa. Con su pareja cansada en el sofá, ninguno tiene ganas de ponerse a cocinar. Pide unas hamburguesas en dos toques. Pasa los martes, los jueves y otra vez el domingo.",
+   "planos": [
+    {
+     "tipo": "camina",
+     "empieza_en": "Sale",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "Al",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "solo",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "Con",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "cansada",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "Pide",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "22 €",
+     "rotulo": "Pedido cena",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "hamburguesas",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Pasa",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "A final de mes, Elena revisa la cuenta del banco y se asusta: han volado doscientos sesenta y cuatro euros solo en comida a domicilio.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "A",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "Elena",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "264 €",
+     "rotulo": "Extracto bancario",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "han",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "doscientos",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "264 €",
+     "quien": "protagonista",
+     "rotulo": "Gasto mensual"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Deciden dejar hecho un puchero el domingo y cenar fuera de carta solo los viernes.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Deciden",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "dejar",
+     "expresion": "contenta",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "cenar",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Con Pausa redujeron sus pedidos y ahora ahorran dos mil doscientos ochenta y ocho euros al año.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "2.288 €",
+     "rotulo": "Reto Pausa conseguido",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "ahorran",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "2.288 €",
+     "quien": "protagonista",
+     "rotulo": "Ahorro anual"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "euros",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "¿Llegas cansado y acabas pidiendo cena porque la nevera está vacía? Reducir solo un par de pedidos a la semana cambia por completo tus cuentas a final de año. #Ahorro #FinanzasPersonales #Delivery #PausaApp #ComidaADomicilio",
+ "hora": "noche",
+ "reparto": [
+  "pareja"
+ ],
+ "formato": "historia",
+ "tema": "Llega a casa, abre la nevera vacía y acaba pidiendo comida a domicilio otra vez",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-09",
+ "texto": "Marcos no se dio cuenta de que una nevera vacía le estaba costando tres mil cuatrocientos treinta y dos euros al año. Sale tarde de la oficina y camina a casa reventado. Al llegar, abre la nevera: solo hay un limón seco y un bote de salsa. Con su pareja cansada en el sofá, ninguno tiene ganas de ponerse a cocinar. Pide unas hamburguesas en dos toques. Pasa los martes, los jueves y otra vez el domingo. A final de mes, Elena revisa la cuenta del banco y se asusta: han volado doscientos sesenta y cuatro euros solo en comida a domicilio. Deciden dejar hecho un puchero el domingo y cenar fuera de carta solo los viernes. Con Pausa redujeron sus pedidos y ahora ahorran dos mil doscientos ochenta y ocho euros al año."
+}
