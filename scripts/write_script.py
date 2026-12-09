@@ -35,7 +35,7 @@ print("tema:", topic, "| mercado:", MARKET, flush=True)
 # ---- format: rotate so every format gets tested (least used first), or --format
 FORMATS = {
     "rapido": {"words": (55, 80), "shots": (8, 15), "pausa": "resolucion", "secs": "25",
-        "escena": "En este formato corto usa uno o dos escenarios (p. ej. vuelve andando por la calle y luego cocina, o salón solo, o la oficina de casa).",
+        "escena": "En este formato corto usa uno o dos escenarios (p. ej. vuelve andando del trabajo por la calle y luego cocina, o solo el salón, o la oficina y la calle).",
         "reparto": "normalmente vacío (solo el/la protagonista).",
         "estructura": """1. dato_imposible: una cifra que parece imposible sobre el/la protagonista y el momento cotidiano que la causa (gancho en la primera frase, p. ej. "Elena se gastó dos mil euros por llegar cansada del trabajo").
 2. empeora: el problema crece.
@@ -43,7 +43,7 @@ FORMATS = {
 4. resolucion: se pone un reto con Pausa (aquí y solo aquí aparece la palabra Pausa).
 5. final: una frase corta con sorpresa."""},
     "historia": {"words": (110, 150), "shots": (15, 26), "pausa": "final", "secs": "45-55",
-        "escena": "Usa VARIOS escenarios (tres o cuatro): la historia se mueve, p. ej. vuelve andando del trabajo por la calle (de día o de noche) o está trabajando con el portátil en la oficina de casa, luego abre la nevera en la cocina y se tira al sofá del salón a pedir.",
+        "escena": "Usa VARIOS escenarios (tres o cuatro): la historia se mueve, p. ej. sale tarde de la oficina, vuelve andando a casa de noche, abre la nevera vacía en la cocina y se tira al sofá del salón a pedir la cena.",
         "reparto": "en aproximadamente la mitad de las historias incluye a su pareja y/o al hijo; da más vida a la escena.",
         "estructura": """Una HISTORIA completa con ritmo, como un mini-cortometraje narrado. La app solo aparece en los últimos 5 segundos.
 1. dato_imposible: gancho en la primera frase con la cifra que parece imposible.
@@ -128,7 +128,7 @@ Reglas:
 - No nombres marcas reales (ni apps de reparto, ni restaurantes, ni bancos).
 - Nada de equivalencias que no estén en las cuentas ("un viaje", "un sueldo", "un coche"): solo cifras calculadas.
 - Personaje: "mujer", "hombre" (adulto, p. ej. un padre que vuelve del trabajo) o "madre_e_hijo" (madre con su hijo pequeño). Varía. Nombre corriente del país, distinto cada vez; evita Lucía.
-- Escenarios ("lugar" de cada plano): "calle" (vuelve andando a casa por la acera, con casas detrás), "oficina" (trabaja sentado con el portátil en su despacho de casa), "cocina" (mesa donde se acumulan las bolsas) y "salon" (sofá frente a la tele, mesa baja). {F['escena']} Los planos siguen el orden de la historia: no saltes de sala y vuelvas sin motivo.
+- Escenarios ("lugar" de cada plano): "calle" (vuelve andando a casa por la acera, con casas detrás), "oficina" (su puesto de trabajo FUERA de casa: está sentado con el portátil en la oficina), "cocina" (mesa donde se acumulan las bolsas) y "salon" (sofá frente a la tele, mesa baja). {F['escena']} Los planos siguen el orden de la historia y no se vuelve a un sitio ya dejado: si sale la oficina va primero (trabaja hasta tarde), luego la calle (vuelve andando a casa) y luego la casa (cocina / salón). Pon la oficina y la calle solo si la historia lo cuenta (no todo el mundo trabaja fuera).
 - En la calle el personaje va andando (plano "camina"; también "cara", "cifra" o "movil" mientras camina). En la oficina está con el portátil (plano "ordenador" por encima del hombro; también "general", "cara", "movil"). En el salón está sentado en el sofá con el móvil; el plano "tele" enseña la tele encendiéndose (p. ej. "pone una serie y pide la cena").
 - "hora": "noche" si vuelve tarde o es una cena (farolas encendidas); "dia" si no. Varía.
 - La pareja y el hijo solo están en casa (cocina y salón): en calle u oficina "quien" es siempre el protagonista. Las bolsas se acumulan en cocina, salón u oficina, nunca en la calle.
