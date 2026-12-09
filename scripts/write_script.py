@@ -79,7 +79,7 @@ def rank(n): return ("lite" not in n, [int(x) for x in re.findall(r"\d+", n)[:2]
 MODELS = ([os.environ["GEMINI_TEXT_MODEL"]] if os.environ.get("GEMINI_TEXT_MODEL") else []) + sorted(cands, key=rank, reverse=True)
 MODEL = MODELS[0]; print("modelos:", MODELS[:4], flush=True)
 
-SHOTS = ["general", "cara", "movil", "bolsa_cae", "bolsas_acumulan", "bolsas_desaparecen", "cifra", "tele", "camina", "ordenador"]
+SHOTS = ["general", "cara", "movil", "bolsa_cae", "bolsas_acumulan", "bolsas_desaparecen", "cifra", "tele", "camina", "ordenador", "nevera"]
 PLACES = ["cocina", "salon", "calle", "oficina"]
 EXPR = ["neutral", "contenta", "susto", "preocupada", "aliviada", "feliz"]
 SCHEMA = {
@@ -129,7 +129,7 @@ Reglas:
 - Nada de equivalencias que no estén en las cuentas ("un viaje", "un sueldo", "un coche"): solo cifras calculadas.
 - Personaje: "mujer", "hombre" (adulto, p. ej. un padre que vuelve del trabajo) o "madre_e_hijo" (madre con su hijo pequeño). Varía. Nombre corriente del país, distinto cada vez; evita Lucía.
 - Escenarios ("lugar" de cada plano): "calle" (vuelve andando a casa por la acera, con casas detrás), "oficina" (su puesto de trabajo FUERA de casa: está sentado con el portátil en la oficina), "cocina" (mesa donde se acumulan las bolsas) y "salon" (sofá frente a la tele, mesa baja). {F['escena']} Los planos siguen el orden de la historia y no se vuelve a un sitio ya dejado: si sale la oficina va primero (trabaja hasta tarde), luego la calle (vuelve andando a casa) y luego la casa (cocina / salón). Pon la oficina y la calle solo si la historia lo cuenta (no todo el mundo trabaja fuera).
-- En la calle el personaje va andando (plano "camina"; también "cara", "cifra" o "movil" mientras camina). En la oficina está con el portátil (plano "ordenador" por encima del hombro; también "general", "cara", "movil"). En el salón está sentado en el sofá con el móvil; el plano "tele" enseña la tele encendiéndose (p. ej. "pone una serie y pide la cena").
+- En la calle el personaje va andando (plano "camina"; también "cara", "cifra" o "movil" mientras camina). En la oficina está con el portátil (plano "ordenador" por encima del hombro; también "general", "cara", "movil"). En la cocina puede abrir la nevera (plano "nevera": la abre y mira dentro; perfecto para "la nevera vacía"). En el salón está sentado en el sofá con el móvil; el plano "tele" enseña la tele encendiéndose (p. ej. "pone una serie y pide la cena").
 - "hora": "noche" si vuelve tarde o es una cena (farolas encendidas); "dia" si no. Varía.
 - La pareja y el hijo solo están en casa (cocina y salón): en calle u oficina "quien" es siempre el protagonista. Las bolsas se acumulan en cocina, salón u oficina, nunca en la calle.
 - "reparto": {F['reparto']} Si hay pareja o hijo, que la historia los mencione (p. ej. "su mujer le pregunta…", "los niños piden pizza") y usa "quien" para enfocarlos en algún plano de cara.
@@ -208,6 +208,7 @@ for b in d["beats"]:
         if t_ == "camina": p["lugar"] = "calle"
         if t_ == "ordenador": p["lugar"] = "oficina"
         if t_ == "tele": p["lugar"] = "salon"
+        if t_ == "nevera": p["lugar"] = "cocina"; p["quien"] = "protagonista"
         if p.get("lugar") in ("calle", "oficina"): p["quien"] = "protagonista"
         if p.get("lugar") == "calle" and t_.startswith("bolsa"): p["lugar"] = "cocina"
 d.update({"formato": FORMAT, "tema": topic, "mercado": MARKET, "idioma": LANG, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
