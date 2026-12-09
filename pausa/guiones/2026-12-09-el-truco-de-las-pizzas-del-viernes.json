@@ -1,0 +1,204 @@
+{
+ "titulo": "El truco de las pizzas del viernes",
+ "protagonista": "Marcos",
+ "personaje": "hombre",
+ "situacion": "Llegar cansado el viernes y pedir pizza familiar por inercia todos los fines de semana.",
+ "supuestos": "35 € por pedido de pizza familiar cada viernes (52 semanas al año).",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en pizza",
+   "operacion": "35*52",
+   "resultado": 1820
+  },
+  {
+   "nombre": "Gasto reducido",
+   "operacion": "35*12",
+   "resultado": 420
+  },
+  {
+   "nombre": "Ahorro total",
+   "operacion": "1820-420",
+   "resultado": 1400
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Pedir pizza para cenar todos los viernes con los niños puede costar mil ochocientos veinte euros al año.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Pedir",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "1.820 €",
+     "quien": "protagonista",
+     "rotulo": "Gasto anual en pizza"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "todos",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "costar",
+     "expresion": "susto",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Marcos llega cansado del trabajo un viernes por la tarde. Su hijo corre hacia él gritando que quieren pizza. Marcos suspira, entra en la cocina, ve la nevera vacía y se va al salón. Abre la aplicación en el móvil y pide dos pizzas grandes. El repartidor llega y la familia cena feliz viendo la tele. El problema es que el viernes siguiente se repite la rutina. Y el otro. Las cajas de pizza vacías empiezan a acumularse.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Marcos",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Su",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "hijo"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "entra",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "Abre",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "35 €",
+     "quien": "protagonista",
+     "rotulo": "Pedido de pizza"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "viendo",
+     "expresion": "feliz",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "siguiente",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "cajas",
+     "expresion": "susto",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Un día, su pareja revisa los gastos del banco y se queda helada. Le enseña la pantalla con la suma de los viernes.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Un",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "banco",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "1.820 €",
+     "quien": "pareja",
+     "rotulo": "Total anual en pizzas"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Le",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Marcos decide preparar pizzas caseras con su hijo dos viernes al mes para divertirse juntos.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Marcos",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "hijo",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "hijo"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "divertirse",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Con Pausa fija un reto realista y ahorra mil cuatrocientos euros al año disfrutando en familia.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "1.400 €",
+     "quien": "protagonista",
+     "rotulo": "Ahorro estimado"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "ahorra",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "1.400 €",
+     "quien": "protagonista",
+     "rotulo": "Ahorro anual con Pausa"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "disfrutando",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "¿El viernes siempre cae pizza en casa? Descubre cuánto dinero suma esa costumbre al año y cómo recortarlo sin renunciar al plan en familia. #AhorroEnCasa #PizzasDelViernes #FinanzasFamiliares #PausaApp",
+ "reparto": [
+  "pareja",
+  "hijo"
+ ],
+ "formato": "historia",
+ "tema": "Los niños pidiendo pizza cada viernes",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-09",
+ "texto": "Pedir pizza para cenar todos los viernes con los niños puede costar mil ochocientos veinte euros al año. Marcos llega cansado del trabajo un viernes por la tarde. Su hijo corre hacia él gritando que quieren pizza. Marcos suspira, entra en la cocina, ve la nevera vacía y se va al salón. Abre la aplicación en el móvil y pide dos pizzas grandes. El repartidor llega y la familia cena feliz viendo la tele. El problema es que el viernes siguiente se repite la rutina. Y el otro. Las cajas de pizza vacías empiezan a acumularse. Un día, su pareja revisa los gastos del banco y se queda helada. Le enseña la pantalla con la suma de los viernes. Marcos decide preparar pizzas caseras con su hijo dos viernes al mes para divertirse juntos. Con Pausa fija un reto realista y ahorra mil cuatrocientos euros al año disfrutando en familia."
+}
