@@ -199,6 +199,7 @@ rep_ = set(d.get("reparto") or []) | ({"hijo"} if d.get("personaje") == "madre_e
 for b in d["beats"]:
     for p in b["planos"]:
         if p.get("quien", "protagonista") not in ({"protagonista"} | rep_): p["quien"] = "protagonista"
+        if p.get("tipo") == "movil": p["quien"] = "protagonista"
 d.update({"formato": FORMAT, "tema": topic, "mercado": MARKET, "idioma": LANG, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
 name = f"{d['fecha']}-{slug(d['titulo'])}"
 json.dump(d, open(os.path.join(gdir, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
