@@ -1,0 +1,189 @@
+{
+ "titulo": "Las cenas después de la oficina",
+ "protagonista": "Javier",
+ "personaje": "hombre",
+ "situacion": "Sale tarde de trabajar, vuelve agotado a oscuras y pide cena desde el móvil",
+ "supuestos": "22 euros por pedido, 3 veces por semana durante 52 semanas al año. Pasa a pedir solo 1 vez por semana.",
+ "cuentas": [
+  {
+   "nombre": "coste_anual_actual",
+   "operacion": "22 * 3 * 52",
+   "resultado": 3432
+  },
+  {
+   "nombre": "coste_anual_nuevo",
+   "operacion": "22 * 1 * 52",
+   "resultado": 1144
+  },
+  {
+   "nombre": "ahorro_anual",
+   "operacion": "3432 - 1144",
+   "resultado": 2288
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Javier gasta tres mil cuatrocientos treinta y dos euros al año sin darse cuenta.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Javier",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "tres",
+     "expresion": "susto",
+     "lugar": "oficina",
+     "cifra": "3.432 €",
+     "quien": "protagonista",
+     "rotulo": "Gasto anual en cenas"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Son las nueve de la noche en la oficina. Cierra el portátil cansado y vuelve andando a casa con frío. Al llegar mira la nevera vacía, se sienta en el sofá, enciende la tele y pide unas hamburguesas por veintidós euros. Pasa tres noches por semana, semana tras semana, y las bolsas se van acumulando en el salón.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Son",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "vuelve",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "frío",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "Al",
+     "expresion": "neutral",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "enciende",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "pide",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "22 €",
+     "rotulo": "Pedido a domicilio",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "Pasa",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "semana",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Revisando sus cuentas a fin de mes, suma los pedidos y ve la cifra total.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Revisando",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "3.432 €",
+     "rotulo": "Total anual",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "suma",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Decide dejar comida lista los domingos y limitar los pedidos solo a los viernes.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Decide",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "limitar",
+     "expresion": "contenta",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "viernes",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Con Pausa mantiene su meta y ahorra dos mil doscientos ochenta y ocho euros al año.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "contenta",
+     "lugar": "salon",
+     "cifra": "2.288 €",
+     "rotulo": "Ahorro con Pausa",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "ahorra",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "2.288 €",
+     "quien": "protagonista",
+     "rotulo": "Ahorro al año"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Salir tarde de trabajar y pedir cena sale más caro de lo que crees. Controla tus pedidos sin renunciar a darte un gusto. #finanzaspersonales #ahorro #comidaadomicilio #españa",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "historia",
+ "tema": "Sale tarde de la oficina, vuelve andando de noche a casa y pide la cena",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-09",
+ "texto": "Javier gasta tres mil cuatrocientos treinta y dos euros al año sin darse cuenta. Son las nueve de la noche en la oficina. Cierra el portátil cansado y vuelve andando a casa con frío. Al llegar mira la nevera vacía, se sienta en el sofá, enciende la tele y pide unas hamburguesas por veintidós euros. Pasa tres noches por semana, semana tras semana, y las bolsas se van acumulando en el salón. Revisando sus cuentas a fin de mes, suma los pedidos y ve la cifra total. Decide dejar comida lista los domingos y limitar los pedidos solo a los viernes. Con Pausa mantiene su meta y ahorra dos mil doscientos ochenta y ocho euros al año."
+}
