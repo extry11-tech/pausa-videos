@@ -77,7 +77,9 @@ jobs:
         run: |
           mkdir -p scripts/renders work/test
           python scripts/make_screens.py "$GUION_PATH" work/screens
+          python scripts/run_bpy.py ready/family_ready.blend scripts/room_set.py -- none 16 360 | grep -E "GLASS|rror" || true
           python scripts/run_bpy.py ready/family_ready.blend scripts/kitchen_set.py -- none 16 360
+          python scripts/run_bpy.py scripts/renders/kitchen.blend scripts/living_room.py -- none 16 360 | grep -E "LIVING|SOFA|rror"
           F=none; [ "$MODE" = "test" ] && F=shots
           python scripts/run_bpy.py scripts/renders/kitchen.blend scripts/director.py -- "$GUION_PATH" work/voice work/test $SAMPLES $WIDTH $F | grep -E "SHOTS|TABLE|BAKED|OVERLAYS|FRAME|rror|Traceback"
       - id: meta
