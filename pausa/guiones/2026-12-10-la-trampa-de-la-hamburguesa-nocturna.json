@@ -1,0 +1,227 @@
+{
+ "titulo": "La trampa de la hamburguesa nocturna",
+ "protagonista": "Marcos",
+ "personaje": "hombre",
+ "situacion": "Pedir hamburguesas para cenar casi todas las noches al volver cansado de trabajar.",
+ "supuestos": "Cada pedido cuesta 15 € de media. Marcos pide 4 veces por semana. Con Pausa reduce a 1 pedido por semana (ahorra 3 pedidos semanales).",
+ "cuentas": [
+  {
+   "nombre": "Gasto mensual",
+   "operacion": "15*4*4",
+   "resultado": 240
+  },
+  {
+   "nombre": "Gasto anual",
+   "operacion": "15*4*52",
+   "resultado": 3120
+  },
+  {
+   "nombre": "Ahorro anual",
+   "operacion": "15*3*52",
+   "resultado": 2340
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Marcos gastaba tres mil ciento veinte euros al año cenando hamburguesas en casa sin darse cuenta.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Marcos",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "3.120 €",
+     "quien": "protagonista",
+     "rotulo": "Gasto anual en hamburguesas"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "hamburguesas",
+     "expresion": "contenta",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "darse",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Cada noche salía tarde de la oficina y volvía a casa agotado. Al abrir la nevera y verla vacía, se tiraba al salón, ponía una serie y pedía una hamburguesa. Sonaba el timbre, cogía la bolsa entusiasmado y cenaba en el sofá. Su pareja le advertía, pero cuatro noches por semana repetía el mismo gesto y las bolsas se acumulaban.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Cada",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "volvía",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "abrir",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "tiraba",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "ponía",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "pedía",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "15,00 €",
+     "rotulo": "Pedido confirmado",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "Sonaba",
+     "expresion": "contenta",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "cenaba",
+     "expresion": "feliz",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "pareja",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "bolsas",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Un domingo revisó el extracto del banco y descubrió que gastaba doscientos cuarenta euros al mes solo en envíos a domicilio.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Un",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "240 €/mes",
+     "rotulo": "Extracto bancario",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "descubrió",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "envíos",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "240 €",
+     "quien": "protagonista",
+     "rotulo": "Total del mes"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Decidió organizarse: cocinaría dos noches, dejaría verdura cortada y reservaría las hamburguesas para los viernes.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Decidió",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "cocinaría",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "reservaría",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Redujo tres pedidos por semana y ahorró dos mil trescientos cuarenta euros al año controlándolo con Pausa.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Redujo",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "2.340 €",
+     "rotulo": "Reto activo en Pausa",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "ahorró",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "2.340 €",
+     "quien": "protagonista",
+     "rotulo": "Ahorro anual estimado"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Pausa",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "¿Cenas de delivery por pereza al volver del trabajo? Mira lo que se acumula a fin de mes sin darte cuenta. #Ahorro #ComidaADomicilio #PausaApp #FinanzasPersonales",
+ "hora": "noche",
+ "reparto": [
+  "pareja"
+ ],
+ "formato": "historia",
+ "tema": "Pide hamburguesas casi cada noche: llama el repartidor a la puerta, abre, coge la bolsa y se la come en el sofá",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-10",
+ "texto": "Marcos gastaba tres mil ciento veinte euros al año cenando hamburguesas en casa sin darse cuenta. Cada noche salía tarde de la oficina y volvía a casa agotado. Al abrir la nevera y verla vacía, se tiraba al salón, ponía una serie y pedía una hamburguesa. Sonaba el timbre, cogía la bolsa entusiasmado y cenaba en el sofá. Su pareja le advertía, pero cuatro noches por semana repetía el mismo gesto y las bolsas se acumulaban. Un domingo revisó el extracto del banco y descubrió que gastaba doscientos cuarenta euros al mes solo en envíos a domicilio. Decidió organizarse: cocinaría dos noches, dejaría verdura cortada y reservaría las hamburguesas para los viernes. Redujo tres pedidos por semana y ahorró dos mil trescientos cuarenta euros al año controlándolo con Pausa."
+}
