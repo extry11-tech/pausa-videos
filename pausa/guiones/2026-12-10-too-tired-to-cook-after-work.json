@@ -1,0 +1,159 @@
+{
+ "titulo": "Too Tired to Cook After Work",
+ "protagonista": "Mark",
+ "personaje": "hombre",
+ "situacion": "Llegar exhausto del trabajo y pedir comida a domicilio por no tener fuerzas para cocinar.",
+ "supuestos": "$35 per delivery order, 4 times a week",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual total",
+   "operacion": "35*4*52",
+   "resultado": 7280
+  },
+  {
+   "nombre": "Ahorro anual con el reto",
+   "operacion": "35*3*52",
+   "resultado": 5460
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Mark spent seven thousand two hundred eighty dollars just because he was too tired to cook after work.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Mark",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$7,280",
+     "quien": "protagonista",
+     "rotulo": "SPENT ON TAKEOUT"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "seven",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "tired",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every evening, he collapsed on the couch, opened his phone, and ordered takeout four times a week.",
+   "planos": [
+    {
+     "tipo": "camina",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "collapsed",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "opened",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$35.00",
+     "rotulo": "ORDER CONFIRMED",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "ordered",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "When he checked his bank statement, spending thirty-five dollars per order added up fast.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "When",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$7,280",
+     "rotulo": "ANNUAL TOTAL",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "spending",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "He set a challenge on Pausa to order just once a week.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "He",
+     "expresion": "contenta",
+     "lugar": "salon",
+     "cifra": "1 / week",
+     "rotulo": "PAUSA CHALLENGE",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "order",
+     "expresion": "aliviada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now he saves over five thousand dollars a year without starving.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$5,460",
+     "quien": "protagonista",
+     "rotulo": "YEARLY SAVINGS"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "without",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Coming home exhausted from work usually means ordering takeout. See how cutting back just a little bit can save thousands each year with Pausa. #BudgetingTips #SaveMoney #Takeout #PausaApp #PersonalFinance",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "Volver cansado del trabajo y pedir porque no hay fuerzas para cocinar",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-10",
+ "texto": "Mark spent seven thousand two hundred eighty dollars just because he was too tired to cook after work. Every evening, he collapsed on the couch, opened his phone, and ordered takeout four times a week. When he checked his bank statement, spending thirty-five dollars per order added up fast. He set a challenge on Pausa to order just once a week. Now he saves over five thousand dollars a year without starving."
+}

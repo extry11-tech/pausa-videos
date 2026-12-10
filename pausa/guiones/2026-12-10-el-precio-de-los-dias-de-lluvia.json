@@ -1,0 +1,145 @@
+{
+ "titulo": "El precio de los días de lluvia",
+ "protagonista": "Carlos",
+ "personaje": "hombre",
+ "situacion": "Pedir cena a domicilio cada noche que llueve por pereza de salir",
+ "supuestos": "25 € por pedido en noche de lluvia, 2 pedidos a la semana durante todo el año (52 semanas)",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en pedidos por lluvia",
+   "operacion": "25*2*52",
+   "resultado": 2600
+  },
+  {
+   "nombre": "Ahorro anual reduciendo un pedido a la semana",
+   "operacion": "25*1*52",
+   "resultado": 1300
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Carlos se gastó dos mil seiscientos euros solo por la lluvia. Cada vez que caían cuatro gotas, abría su móvil para pedir cena.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Carlos",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "2.600 €",
+     "quien": "protagonista",
+     "rotulo": "Gasto anual por lluvia"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "móvil",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "25 €",
+     "rotulo": "Pedido a domicilio",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Daba pereza salir y terminaba pidiendo dos veces a la semana por veinticinco euros el pedido.",
+   "planos": [
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Daba",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "semana",
+     "expresion": "contenta",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Al hacer la cuenta del año, se quedó helado.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Al",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "año",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "2.600 €",
+     "quien": "protagonista",
+     "rotulo": "Total 52 semanas"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Con Pausa se puso el reto de reducir los pedidos y ahorrar mil trescientos euros.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "cifra": "Reto activo",
+     "rotulo": "Pausa: 1 pedido/semana",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "ahorrar",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "1.300 €",
+     "quien": "protagonista",
+     "rotulo": "Ahorro estimado"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "euros",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Ahora, si diluvia, prefiere cenar una tortilla de patatas.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "Ahora",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "tortilla",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "¿Los días de lluvia te tienta la comida a domicilio? Descubre cómo reducir pedidos sin privarte de tus caprichos con Pausa. #Ahorro #ComidaADomicilio #PausaApp #ConsejosFinancieros",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "Los días de lluvia en los que nadie quiere salir ni cocinar",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-10",
+ "texto": "Carlos se gastó dos mil seiscientos euros solo por la lluvia. Cada vez que caían cuatro gotas, abría su móvil para pedir cena. Daba pereza salir y terminaba pidiendo dos veces a la semana por veinticinco euros el pedido. Al hacer la cuenta del año, se quedó helado. Con Pausa se puso el reto de reducir los pedidos y ahorrar mil trescientos euros. Ahora, si diluvia, prefiere cenar una tortilla de patatas."
+}

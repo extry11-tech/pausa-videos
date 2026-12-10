@@ -1,0 +1,166 @@
+{
+ "titulo": "El costo de cenar cansado",
+ "protagonista": "Rodrigo",
+ "personaje": "hombre",
+ "situacion": "Llegar exhausto del trabajo por la noche y pedir cena a domicilio por no cocinar.",
+ "supuestos": "180 pesos por pedido, 5 pedidos a la semana",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en cenas a domicilio",
+   "operacion": "180*5*52",
+   "resultado": 46800
+  },
+  {
+   "nombre": "Ahorro anual pidiendo 2 veces menos a la semana",
+   "operacion": "180*2*52",
+   "resultado": 18720
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Rodrigo se sorprende al ver que cenar por aplicación después de trabajar le cuesta más de cuarenta y seis mil pesos al año.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Rodrigo",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$46,800 MXN",
+     "quien": "protagonista",
+     "rotulo": "Gasto anual en cenas"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "sorprende",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "aplicación",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$46,800 MXN",
+     "rotulo": "Historial de pedidos",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Todo empieza al salir de la oficina. Llega cansado a casa, abre la nevera vacía y prefiere pedir unos tacos desde el sillón.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Todo",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "salir",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "abre",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "pedir",
+     "expresion": "neutral",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Parece un gasto pequeño de ciento ochenta pesos por noche, pero al repetirlo cinco días a la semana, la cuenta suma cuarenta y seis mil ochocientos pesos.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Parece",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$180 MXN",
+     "rotulo": "Cena individual",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "repetirlo",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "cuenta",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$46,800 MXN",
+     "quien": "protagonista",
+     "rotulo": "Gasto total al año"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Ahora Rodrigo organiza su cena dos noches a la semana y pide solo tres veces.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Ahora",
+     "expresion": "contenta",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "pide",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Sin dejar sus antojos, guardará dieciocho mil setecientos veinte pesos al año.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Sin",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$18,720 MXN",
+     "quien": "protagonista",
+     "rotulo": "Ahorro anual proyectado"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "guardará",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Llegar cansado del trabajo y pedir cena parece inofensivo, pero las cuentas dicen otra cosa. Reduce un par de pedidos a la semana y nota la diferencia. #Ahorro #Mexico #ComidaADomicilio #FinanzasPersonales #Pausa",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "sin_app",
+ "tema": "Volver cansado del trabajo y pedir porque no hay fuerzas para cocinar",
+ "mercado": "MX",
+ "idioma": "es",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-10",
+ "texto": "Rodrigo se sorprende al ver que cenar por aplicación después de trabajar le cuesta más de cuarenta y seis mil pesos al año. Todo empieza al salir de la oficina. Llega cansado a casa, abre la nevera vacía y prefiere pedir unos tacos desde el sillón. Parece un gasto pequeño de ciento ochenta pesos por noche, pero al repetirlo cinco días a la semana, la cuenta suma cuarenta y seis mil ochocientos pesos. Ahora Rodrigo organiza su cena dos noches a la semana y pide solo tres veces. Sin dejar sus antojos, guardará dieciocho mil setecientos veinte pesos al año."
+}

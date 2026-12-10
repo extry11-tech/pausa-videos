@@ -1,0 +1,170 @@
+{
+ "titulo": "The Exhausted Evening Takeaway Trap",
+ "protagonista": "James",
+ "personaje": "hombre",
+ "situacion": "Volver cansado del trabajo a su piso en Londres y pedir comida por no cocinar",
+ "supuestos": "20 libras por pedido de comida a domicilio, pidiendo 3 veces por semana tras el trabajo",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual inicial",
+   "operacion": "20*3*52",
+   "resultado": 3120
+  },
+  {
+   "nombre": "Gasto anual reducido",
+   "operacion": "20*1*52",
+   "resultado": 1040
+  },
+  {
+   "nombre": "Ahorro anual",
+   "operacion": "3120-1040",
+   "resultado": 2080
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "James spent three thousand one hundred and twenty pounds on takeaway dinners just because he was too tired to cook.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "James",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "spent",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "£3,120",
+     "quien": "protagonista",
+     "rotulo": "TAKEAWAY SPENT"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every evening after work, he stepped into his flat, opened the empty fridge, and ordered food. Three nights a week, twenty pounds per meal. Greasy bags piled up quietly in his kitchen.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "stepped",
+     "expresion": "neutral",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "opened",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "ordered",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "cifra": "£20",
+     "rotulo": "ORDER CONFIRMED",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Greasy",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "When he checked his bank balance, those lazy dinners added up to three thousand one hundred and twenty pounds in a year.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "When",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "£3,120",
+     "rotulo": "ANNUAL TOTAL",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "lazy",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "So he stocked his freezer with quick meals for exhausted evenings, ordering takeaway only once a week.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "So",
+     "expresion": "contenta",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "ordering",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "He saved two thousand and eighty pounds a year without going hungry once.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "He",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "£2,080",
+     "quien": "protagonista",
+     "rotulo": "SAVED THIS YEAR"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "hungry",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Coming home tired after work usually means ordering takeaway without thinking. See how small habits add up to big savings with Pausa. #MoneyTips #Takeaway #Budgeting #UK #Pausa",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "sin_app",
+ "tema": "Volver cansado del trabajo y pedir porque no hay fuerzas para cocinar",
+ "mercado": "UK",
+ "idioma": "en",
+ "modelo": "gemini-3.5-flash",
+ "fecha": "2026-12-10",
+ "texto": "James spent three thousand one hundred and twenty pounds on takeaway dinners just because he was too tired to cook. Every evening after work, he stepped into his flat, opened the empty fridge, and ordered food. Three nights a week, twenty pounds per meal. Greasy bags piled up quietly in his kitchen. When he checked his bank balance, those lazy dinners added up to three thousand one hundred and twenty pounds in a year. So he stocked his freezer with quick meals for exhausted evenings, ordering takeaway only once a week. He saved two thousand and eighty pounds a year without going hungry once."
+}
