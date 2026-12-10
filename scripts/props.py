@@ -123,3 +123,22 @@ def burger(name, sc, bitten=False):
                 p.data.materials.append(BUNIN); m.material_mode = "TRANSFER" if hasattr(m, "material_mode") else m.material_mode
     for p in parts: p.parent = root
     return root
+
+def cap(name, sc, col):
+    """baseball cap: crown (squashed half sphere) + curved brim towards -Y. Origin = centre of the head top."""
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=1.0)
+    for v in list(bm.verts):
+        if v.co.z < 0: v.co.z = 0.0
+    bmesh.ops.scale(bm, vec=(0.1, 0.112, 0.075), verts=bm.verts)
+    brim = bmesh.new(); bmesh.ops.create_circle(brim, cap_ends=True, segments=24, radius=1.0)
+    for v in brim.verts:
+        if v.co.y > 0: v.co.y *= 0.15
+        v.co.x *= 0.095; v.co.y = v.co.y * 0.12 - 0.075; v.co.z = 0.004 - 0.02 * (v.co.x / 0.095) ** 2
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    me2 = bpy.data.meshes.new(name + "Brim"); brim.to_mesh(me2); brim.free()
+    m = _plain(name + "M", col, 0.6)
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); me.materials.append(m)
+    b = bpy.data.objects.new(name + "Brim", me2); sc.collection.objects.link(b); me2.materials.append(m); b.parent = o
+    sol = b.modifiers.new("s", "SOLIDIFY"); sol.thickness = 0.006
+    for p in me.polygons: p.use_smooth = True
+    return o
