@@ -82,8 +82,9 @@ jobs:
           python scripts/run_bpy.py scripts/renders/kitchen.blend scripts/living_room.py -- none 16 360 | grep -E "LIVING|SOFA|rror"
           O=none; [ "$MODE" = "test" ] && O=work/test/zz_office.png
           python scripts/run_bpy.py scripts/renders/kitchen.blend scripts/office_set.py -- $O 16 360 | grep -E "OFFICE|MISSING|RENDERED|rror"
+          python scripts/run_bpy.py scripts/renders/kitchen.blend scripts/entrance_set.py -- none 16 360 | grep -E "ENTRANCE|MISSING|rror"
           F=none; [ "$MODE" = "test" ] && F=shots
-          python scripts/run_bpy.py scripts/renders/kitchen.blend scripts/director.py -- "$GUION_PATH" work/voice work/test $SAMPLES $WIDTH $F | grep -E "SHOTS|TABLE|BAKED|OVERLAYS|FRAME|PLACES|WALK|NIGHT|rror|Traceback"
+          python scripts/run_bpy.py scripts/renders/kitchen.blend scripts/director.py -- "$GUION_PATH" work/voice work/test $SAMPLES $WIDTH $F | grep -E "SHOTS|TABLE|BAKED|OVERLAYS|FRAME|PLACES|WALK|NIGHT|RIDER|rror|Traceback"
       - id: meta
         if: env.MODE != 'voice'
         run: |

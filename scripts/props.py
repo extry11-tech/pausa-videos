@@ -74,3 +74,52 @@ def paper_bag(name, sc, seed=0):
     for k in range(4): part(name + "TicketLine", (tx, fy - 0.0028, tz - 0.03 - 0.022 * k), (0.045 - 0.01 * (k % 2), 0.0008, 0.004), _plain("Ink", (0.15, 0.15, 0.17), 0.6))
     part(name + "Staple", (tx, fy - 0.003, tz - 0.004), (0.016, 0.002, 0.003), _plain("Staple", (0.7, 0.7, 0.72), 0.25))
     return ob
+
+# ---------------------------------------------------------------- burger (bun with sesame, patty, cheese, lettuce, tomato)
+def _blob(name, sc, r, h, z, mat, seg=28, dome=False, wave=0.0, squash=1.0, seed=0):
+    rnd = random.Random(seed); bm = bmesh.new()
+    if dome:
+        bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=12, radius=1.0)
+        for v in list(bm.verts):
+            if v.co.z < -0.05: v.co.z = -0.05
+        bmesh.ops.scale(bm, vec=(r, r, h), verts=bm.verts)
+    else:
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=h)
+        if wave:
+            for v in bm.verts:
+                a = math.atan2(v.co.y, v.co.x); k = 1 + wave * math.sin(a * 9 + rnd.random()) + wave * 0.5 * math.sin(a * 5)
+                v.co.x *= k; v.co.y *= k; v.co.z += wave * 0.15 * math.sin(a * 7) * (1 if abs(v.co.x) + abs(v.co.y) > r * 0.8 else 0)
+    bmesh.ops.translate(bm, vec=(0, 0, z), verts=bm.verts)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); me.materials.append(mat); return o
+
+def burger(name, sc, bitten=False):
+    """returns the root empty (origin at the bottom of the burger). bitten=True takes a bite out of the +X side"""
+    root = bpy.data.objects.new(name, None); sc.collection.objects.link(root)
+    BUN = _plain("Bun", (0.62, 0.3, 0.08), 0.5); BUNIN = _plain("BunInside", (0.93, 0.82, 0.6), 0.8)
+    parts = [
+        _blob(name + "BunBot", sc, 0.055, 0.022, 0.011, BUN),
+        _blob(name + "Patty", sc, 0.058, 0.018, 0.031, _plain("Patty", (0.22, 0.11, 0.06), 0.85), wave=0.02, seed=1),
+        _blob(name + "Cheese", sc, 0.06, 0.004, 0.042, _plain("Cheese", (0.98, 0.7, 0.12), 0.4), seg=4),
+        _blob(name + "Tomato", sc, 0.05, 0.007, 0.048, _plain("Tomato", (0.8, 0.1, 0.06), 0.3)),
+        _blob(name + "Lettuce", sc, 0.06, 0.006, 0.055, _plain("Lettuce", (0.35, 0.65, 0.15), 0.6), wave=0.07, seed=2),
+        _blob(name + "BunTop", sc, 0.057, 0.036, 0.06, BUN, dome=True),
+    ]
+    parts[2].rotation_euler = (0, 0, math.radians(45))
+    rnd = random.Random(5); SES = _plain("Sesame", (0.97, 0.92, 0.78), 0.5)
+    for k in range(22):
+        a = rnd.uniform(0, 2 * math.pi); rr = 0.045 * math.sqrt(rnd.random()); zz = 0.06 + 0.036 * math.sqrt(max(0.0, 1 - (rr / 0.057) ** 2)) - 0.001
+        s_ = _blob(name + "Sesame", sc, 0.0035, 0.0015, 0, SES, seg=8); s_.location = (rr * math.cos(a), rr * math.sin(a), zz)
+        s_.rotation_euler = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), a); s_.scale = (1.0, 0.55, 1.0); parts.append(s_)
+    if bitten:                                         # a round bite out of the +X side (boolean with a hidden sphere)
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=0.034)
+        me = bpy.data.meshes.new(name + "Bite"); bm.to_mesh(me); bm.free()
+        cut = bpy.data.objects.new(name + "Bite", me); sc.collection.objects.link(cut); cut.parent = root
+        cut.location = (0.062, 0.0, 0.045); cut.scale = (1.0, 1.3, 1.25); cut.hide_render = True; cut.display_type = "WIRE"
+        for p in parts:
+            m = p.modifiers.new("bite", "BOOLEAN"); m.operation = "DIFFERENCE"; m.object = cut; m.solver = "EXACT"
+            if p.name.startswith(name + "Bun"):
+                p.data.materials.append(BUNIN); m.material_mode = "TRANSFER" if hasattr(m, "material_mode") else m.material_mode
+    for p in parts: p.parent = root
+    return root

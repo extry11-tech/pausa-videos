@@ -79,8 +79,8 @@ def rank(n): return ("lite" not in n, [int(x) for x in re.findall(r"\d+", n)[:2]
 MODELS = ([os.environ["GEMINI_TEXT_MODEL"]] if os.environ.get("GEMINI_TEXT_MODEL") else []) + sorted(cands, key=rank, reverse=True)
 MODEL = MODELS[0]; print("modelos:", MODELS[:4], flush=True)
 
-SHOTS = ["general", "cara", "movil", "bolsa_cae", "bolsas_acumulan", "bolsas_desaparecen", "cifra", "tele", "camina", "ordenador", "nevera"]
-PLACES = ["cocina", "salon", "calle", "oficina"]
+SHOTS = ["general", "cara", "movil", "bolsa_cae", "bolsas_acumulan", "bolsas_desaparecen", "cifra", "tele", "camina", "ordenador", "nevera", "puerta", "come"]
+PLACES = ["cocina", "salon", "calle", "oficina", "entrada"]
 EXPR = ["neutral", "contenta", "susto", "preocupada", "aliviada", "feliz"]
 SCHEMA = {
     "type": "object",
@@ -128,10 +128,10 @@ Reglas:
 - No nombres marcas reales (ni apps de reparto, ni restaurantes, ni bancos).
 - Nada de equivalencias que no estén en las cuentas ("un viaje", "un sueldo", "un coche"): solo cifras calculadas.
 - Personaje: "mujer", "hombre" (adulto, p. ej. un padre que vuelve del trabajo) o "madre_e_hijo" (madre con su hijo pequeño). Varía. Nombre corriente del país, distinto cada vez; evita Lucía.
-- Escenarios ("lugar" de cada plano): "calle" (vuelve andando a casa por la acera, con casas detrás), "oficina" (su puesto de trabajo FUERA de casa: está sentado con el portátil en la oficina), "cocina" (mesa donde se acumulan las bolsas) y "salon" (sofá frente a la tele, mesa baja). {F['escena']} EL PRINCIPIO ES UN AVANCE: los planos de "dato_imposible" enseñan exactamente lo que dice la voz en ese momento, como un adelanto del momento clave y con emoción fuerte, aunque la historia luego empiece antes. Si la frase habla de la nevera vacía: plano "nevera" y enseguida su "cara" con "susto"; si habla de lo que se gasta: "cifra" o "cara" con "susto" donde pide (sofá, cocina...). Nunca abras con un plano tranquilo de espaldas, andando o trabajando. A partir de "empeora" la historia va en orden y los planos siguen ese orden sin volver a un sitio ya dejado: si sale la oficina va primero (trabaja hasta tarde), luego la calle (vuelve andando a casa) y luego la casa (cocina / salón). Pon la oficina y la calle solo si la historia lo cuenta (no todo el mundo trabaja fuera).
-- En la calle el personaje va andando (plano "camina"; también "cara", "cifra" o "movil" mientras camina). En la oficina está con el portátil (plano "ordenador" por encima del hombro; también "general", "cara", "movil"). En la cocina puede abrir la nevera (plano "nevera": la abre y mira dentro; perfecto para "la nevera vacía"). En el salón está sentado en el sofá con el móvil; el plano "tele" enseña la tele encendiéndose (p. ej. "pone una serie y pide la cena").
+- Escenarios ("lugar" de cada plano): "calle" (vuelve andando a casa por la acera, con casas detrás), "oficina" (su puesto de trabajo FUERA de casa: está sentado con el portátil en la oficina), "cocina" (mesa donde se acumulan las bolsas) "salon" (sofá frente a la tele, mesa baja) y "entrada" (la puerta principal de casa). {F['escena']} EL PRINCIPIO ES UN AVANCE: los planos de "dato_imposible" enseñan exactamente lo que dice la voz en ese momento, como un adelanto del momento clave y con emoción fuerte, aunque la historia luego empiece antes. Si la frase habla de la nevera vacía: plano "nevera" y enseguida su "cara" con "susto"; si habla de lo que se gasta: "cifra" o "cara" con "susto" donde pide (sofá, cocina...). Nunca abras con un plano tranquilo de espaldas, andando o trabajando. A partir de "empeora" la historia va en orden y los planos siguen ese orden sin volver a un sitio ya dejado: si sale la oficina va primero (trabaja hasta tarde), luego la calle (vuelve andando a casa) y luego la casa (cocina / salón). Pon la oficina y la calle solo si la historia lo cuenta (no todo el mundo trabaja fuera).
+- En la calle el personaje va andando (plano "camina"; también "cara", "cifra" o "movil" mientras camina). En la oficina está con el portátil (plano "ordenador" por encima del hombro; también "general", "cara", "movil"). En la entrada llama el repartidor: plano "puerta" (abre la puerta principal y el repartidor le da la bolsa; dale 3-4 segundos), y como mucho una "cara" justo después. Plano "come": se está comiendo una hamburguesa (en el sofá o en la cocina), ideal para el momento del gusto o del final. En la cocina puede abrir la nevera (plano "nevera": la abre y mira dentro; perfecto para "la nevera vacía"). En el salón está sentado en el sofá con el móvil; el plano "tele" enseña la tele encendiéndose (p. ej. "pone una serie y pide la cena").
 - "hora": "noche" si vuelve tarde o es una cena (farolas encendidas); "dia" si no. Varía.
-- La pareja y el hijo solo están en casa (cocina y salón): en calle u oficina "quien" es siempre el protagonista. Las bolsas se acumulan en cocina, salón u oficina, nunca en la calle.
+- La pareja y el hijo solo están en cocina y salón: en calle, oficina y entrada "quien" es siempre el protagonista. Las bolsas se acumulan en cocina, salón u oficina, nunca en la calle.
 - "reparto": {F['reparto']} Si hay pareja o hijo, que la historia los mencione (p. ej. "su mujer le pregunta…", "los niños piden pizza") y usa "quien" para enfocarlos en algún plano de cara.
 - Cada "cifra" que aparece en pantalla tiene que ser el resultado de una de las "cuentas" o un supuesto (precio por pedido).
 - Tono: sorpresa y cercanía, sin culpar ni hablar de adicción.
@@ -212,7 +212,11 @@ for b in d["beats"]:
         if t_ == "ordenador": p["lugar"] = "oficina"
         if t_ == "tele": p["lugar"] = "salon"
         if t_ == "nevera": p["lugar"] = "cocina"; p["quien"] = "protagonista"
-        if p.get("lugar") in ("calle", "oficina"): p["quien"] = "protagonista"
+        if t_ == "puerta": p["lugar"] = "entrada"
+        if p.get("lugar") == "entrada" and t_ not in ("puerta", "cara", "cifra"): p["lugar"] = "cocina"
+        if t_ == "come" and p.get("lugar") not in ("salon", "cocina"): p["lugar"] = "salon"
+        if p.get("lugar") == "entrada": p["quien"] = "protagonista"
+        if p.get("lugar") in ("calle", "oficina", "entrada"): p["quien"] = "protagonista"
         if p.get("lugar") == "calle" and t_.startswith("bolsa"): p["lugar"] = "cocina"
 d.update({"formato": FORMAT, "tema": topic, "mercado": MARKET, "idioma": LANG, "modelo": MODEL, "fecha": datetime.date.today().isoformat(), "texto": text})
 name = f"{d['fecha']}-{slug(d['titulo'])}"
