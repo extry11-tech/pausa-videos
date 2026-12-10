@@ -13,7 +13,7 @@ on:
     inputs:
       guion: { description: "pausa/guiones/<nombre>.json (vacío = el siguiente sin vídeo)", default: "" }
       mode: { description: "full | test | voice", default: "full" }
-      samples: { description: "Cycles samples", default: "24" }
+      samples: { description: "Cycles samples", default: "12" }
       width: { description: "frame width (9:16)", default: "720" }
       shards: { description: "parallel render jobs", default: "20" }
 
@@ -28,7 +28,7 @@ env:
   GH_TOKEN: ${{ github.token }}
   PACK_KEY: ${{ secrets.PACK_KEY }}
   MODE: ${{ inputs.mode || 'full' }}
-  SAMPLES: ${{ inputs.samples || '24' }}
+  SAMPLES: ${{ inputs.samples || '12' }}
   WIDTH: ${{ inputs.width || '720' }}
   SHARDS: ${{ inputs.shards || '20' }}
 

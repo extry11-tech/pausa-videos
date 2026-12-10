@@ -113,10 +113,10 @@ def burger(name, sc, bitten=False):
         s_ = _blob(name + "Sesame", sc, 0.0035, 0.0015, 0, SES, seg=8); s_.location = (rr * math.cos(a), rr * math.sin(a), zz)
         s_.rotation_euler = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), a); s_.scale = (1.0, 0.55, 1.0); parts.append(s_)
     if bitten:                                         # a round bite out of the +X side (boolean with a hidden sphere)
-        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=0.034)
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=0.04)
         me = bpy.data.meshes.new(name + "Bite"); bm.to_mesh(me); bm.free()
         cut = bpy.data.objects.new(name + "Bite", me); sc.collection.objects.link(cut); cut.parent = root
-        cut.location = (0.062, 0.0, 0.045); cut.scale = (1.0, 1.3, 1.25); cut.hide_render = True; cut.display_type = "WIRE"
+        cut.location = (0.06, 0.0, 0.04); cut.scale = (1.0, 1.35, 1.35); cut.hide_render = True; cut.display_type = "WIRE"
         for p in parts:
             m = p.modifiers.new("bite", "BOOLEAN"); m.operation = "DIFFERENCE"; m.object = cut; m.solver = "EXACT"
             if p.name.startswith(name + "Bun"):
