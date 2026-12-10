@@ -1,7 +1,10 @@
 name: personaje
 # One-off: builds the "Dad" character with MPFB2 (real Blender + the free CC0 asset packs), adds it to the
 # encrypted pack and posts test portraits to the `renders` branch. Free (public repo).
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      who: { description: "dad o rider", default: "rider" }
 
 permissions:
   contents: write
@@ -31,13 +34,13 @@ jobs:
           ls -la mpfb_pack
           $B -b -P scripts/mpfb_loadpack.py -- mpfb_pack/system.zip | grep -E "LOADPACK|rror"
           $B -b -P scripts/mpfb_loadpack.py -- mpfb_pack/faceunits01.zip | grep -E "LOADPACK|rror"
-      - name: Build Dad
-        run: /opt/blender/blender -b --factory-startup -P scripts/make_dad.py -- work/dad 2>&1 | grep -E "DAD|AVAILABLE|BODY|RENDERED|SAVED|rror|Traceback"
+      - name: Build ${{ inputs.who }}
+        run: /opt/blender/blender -b --factory-startup -P scripts/make_${{ inputs.who }}.py -- work/char 2>&1 | grep -E "DAD|RIDER|AVAILABLE|BODY|RENDERED|SAVED|rror|Traceback"
       - name: Add to the encrypted pack + portraits to renders
         run: |
-          test -f ready/dad_ready.blend
-          sh pack/repack.sh ready/dad_ready.blend
+          W=${{ inputs.who }}; test -f ready/${W}_ready.blend
+          git pull -q --rebase; sh pack/unpack.sh; sh pack/repack.sh ready/${W}_ready.blend
           git config user.name "pausa-personajes"; git config user.email "actions@github.com"
-          git add pack/pack.tgz.enc && git commit -qm "pack: add Dad character" && git push -q
-          pip install -q pillow && python scripts/contact.py work/dad work/dad_sheet.jpg 4
-          python scripts/publish.py work/dad_sheet.jpg "dad-$(date +%Y%m%d-%H%M).jpg"
+          git add pack/pack.tgz.enc && git commit -qm "pack: add $W character" && git push -q
+          pip install -q pillow && python scripts/contact.py work/char work/char_sheet.jpg 4
+          python scripts/publish.py work/char_sheet.jpg "$W-$(date +%Y%m%d-%H%M).jpg"
