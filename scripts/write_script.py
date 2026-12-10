@@ -128,7 +128,7 @@ Reglas:
 - No nombres marcas reales (ni apps de reparto, ni restaurantes, ni bancos).
 - Nada de equivalencias que no estén en las cuentas ("un viaje", "un sueldo", "un coche"): solo cifras calculadas.
 - Personaje: "mujer", "hombre" (adulto, p. ej. un padre que vuelve del trabajo) o "madre_e_hijo" (madre con su hijo pequeño). Varía. Nombre corriente del país, distinto cada vez; evita Lucía.
-- Escenarios ("lugar" de cada plano): "calle" (vuelve andando a casa por la acera, con casas detrás), "oficina" (su puesto de trabajo FUERA de casa: está sentado con el portátil en la oficina), "cocina" (mesa donde se acumulan las bolsas) y "salon" (sofá frente a la tele, mesa baja). {F['escena']} Los planos siguen el orden de la historia y no se vuelve a un sitio ya dejado: si sale la oficina va primero (trabaja hasta tarde), luego la calle (vuelve andando a casa) y luego la casa (cocina / salón). Pon la oficina y la calle solo si la historia lo cuenta (no todo el mundo trabaja fuera).
+- Escenarios ("lugar" de cada plano): "calle" (vuelve andando a casa por la acera, con casas detrás), "oficina" (su puesto de trabajo FUERA de casa: está sentado con el portátil en la oficina), "cocina" (mesa donde se acumulan las bolsas) y "salon" (sofá frente a la tele, mesa baja). {F['escena']} EL PRINCIPIO ES UN AVANCE: los planos de "dato_imposible" enseñan exactamente lo que dice la voz en ese momento, como un adelanto del momento clave y con emoción fuerte, aunque la historia luego empiece antes. Si la frase habla de la nevera vacía: plano "nevera" y enseguida su "cara" con "susto"; si habla de lo que se gasta: "cifra" o "cara" con "susto" donde pide (sofá, cocina...). Nunca abras con un plano tranquilo de espaldas, andando o trabajando. A partir de "empeora" la historia va en orden y los planos siguen ese orden sin volver a un sitio ya dejado: si sale la oficina va primero (trabaja hasta tarde), luego la calle (vuelve andando a casa) y luego la casa (cocina / salón). Pon la oficina y la calle solo si la historia lo cuenta (no todo el mundo trabaja fuera).
 - En la calle el personaje va andando (plano "camina"; también "cara", "cifra" o "movil" mientras camina). En la oficina está con el portátil (plano "ordenador" por encima del hombro; también "general", "cara", "movil"). En la cocina puede abrir la nevera (plano "nevera": la abre y mira dentro; perfecto para "la nevera vacía"). En el salón está sentado en el sofá con el móvil; el plano "tele" enseña la tele encendiéndose (p. ej. "pone una serie y pide la cena").
 - "hora": "noche" si vuelve tarde o es una cena (farolas encendidas); "dia" si no. Varía.
 - La pareja y el hijo solo están en casa (cocina y salón): en calle u oficina "quien" es siempre el protagonista. Las bolsas se acumulan en cocina, salón u oficina, nunca en la calle.
@@ -155,6 +155,9 @@ def validate(d):
     for b in d["beats"]:
         if ("pausa" in b["texto"].lower()) != (b["fase"] == F["pausa"]):
             errs.append(f"'Pausa' tiene que ir solo en la fase {F['pausa']}" if F["pausa"] else "no se puede decir 'Pausa' en este formato")
+    gp = d["beats"][0]["planos"] if d["beats"] else []
+    if gp and (gp[0]["tipo"] in ("ordenador", "camina", "general", "tele", "bolsas_desaparecen") or not any(p["tipo"] in ("cara", "cifra") and p["expresion"] in ("susto", "preocupada") for p in gp)):
+        errs.append('el avance del principio (dato_imposible) tiene que abrir con la acción clave o la cara, e incluir un plano "cara" o "cifra" con expresión "susto" o "preocupada"')
     if FORMAT == "historia":
         fin = next((b for b in d["beats"] if b["fase"] == "final"), None)
         if fin and len(fin["texto"].split()) > 18: errs.append("la fase final tiene más de 18 palabras")
