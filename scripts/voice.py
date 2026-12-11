@@ -80,6 +80,29 @@ def synth_and_hear():
     else:
         sys.exit("engine?")
 
+    return hear()
+
+def preamble(heard):
+    """Heard words before the first script word: >0 means the TTS read its style instruction aloud."""
+    B_ = [norm(h[0]) for h in heard]
+    m_ = [b for b in difflib.SequenceMatcher(None, A, B_, autojunk=False).get_matching_blocks() if b.size >= 3]
+    return m_[0].b if m_ else 0
+
+def cut_preamble(heard, n):
+    """Cut the raw take at the pause after the read-aloud instruction. Whisper's times for that part are
+    unreliable (it squashes the first script words into it), so cut at a real silence, then listen again."""
+    guess = heard[n - 1][2]
+    log = subprocess.run(["ffmpeg", "-i", raw, "-af", "silencedetect=n=-35dB:d=0.3", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    gaps = [(float(b), float(d)) for b, d in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log)]
+    gaps = [g for g in gaps if 1.0 < g[0] < guess + 8] or [(guess, 0)]
+    cut = max(gaps, key=lambda g: g[1])[0] - 0.1            # the instruction ends in the longest early pause
+    tmp = raw + ".cut.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0, cut):.3f}", "-i", raw, tmp], check=True)
+    os.replace(tmp, raw); print(f"cut {cut:.2f}s of read-aloud instruction ({n} words)")
+    return hear()
+
+def hear():
     # loudness-normalised mono 44.1k for the video, 16k copy for Whisper
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", "loudnorm=I=-15:TP=-1.5:LRA=7", "-ar", "44100", "-ac", "1", wav], check=True)
     w16 = os.path.join(out, "vo16.wav")
@@ -98,6 +121,10 @@ def synth_and_hear():
 A = [norm(w) for w in words]
 for take in range(1, 5):
     heard = synth_and_hear()
+    n = preamble(heard)
+    if n >= 3:
+        heard = cut_preamble(heard, n); n = preamble(heard)
+        if n >= 3 and take < 4: print(f"take {take}: instruction still audible, new take", flush=True); continue
     B = [norm(h[0]) for h in heard]
     ok = sum(b.size for b in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks()) / len(A)
     print(f"take {take}: Whisper understood {ok:.0%} of the script", flush=True)
@@ -116,7 +143,9 @@ while i < len(words):
     if times[i] is None:
         j = i
         while j < len(words) and times[j] is None: j += 1
-        t0 = times[i - 1][1] if i > 0 else 0.1
+        # leading words Whisper misheard ("Margos" for "Marcos"): place them just before the first matched word,
+        # not from 0 - otherwise a read-aloud style preamble survives and the first shot drags on for seconds
+        t0 = times[i - 1][1] if i > 0 else (max(0.1, times[j][0] - 0.38 * (j - i)) if j < len(words) else 0.1)
         t1 = times[j][0] if j < len(words) else total
         n = j - i; step = (t1 - t0) / n
         for k in range(n): times[i + k] = (t0 + step * k, t0 + step * (k + 1))
