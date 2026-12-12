@@ -136,7 +136,7 @@ Reglas:
 - Cada "cifra" que aparece en pantalla tiene que ser el resultado de una de las "cuentas" o un supuesto (precio por pedido).
 - Tono: sorpresa y cercanía, sin culpar ni hablar de adicción.
 - Si el formato menciona Pausa, se escribe siempre "Pausa" (es la marca, también en inglés).
-- Planos: entre {F['shots'][0] + 1} y {F['shots'][1] - 1} en total, uno nuevo cada 1,5-2,5 segundos. Los planos de acción ("camina", "tele", "nevera", "ordenador", "come") necesitan al menos 4 palabras de texto antes del siguiente plano ("puerta" 8) para que se entienda lo que pasa; los cortes rápidos, con "cara" o "cifra". "empieza_en" es una palabra que aparece en el texto de esa fase. Usa "cifra" para mostrar en grande la cifra clave del dato imposible y del ahorro; "movil" para la app de pedidos, el extracto con lo gastado o (solo donde se menciona Pausa) la pantalla de Pausa; bolsas para mostrar pedidos que se acumulan o desaparecen.
+- Planos: entre {F['shots'][0] + 1} y {F['shots'][1] - 1} en total, uno nuevo cada 1,5-2,5 segundos. El principio (dato_imposible) lleva al menos 3 planos rápidos, uno nuevo cada 2-8 palabras (cara de susto, cifra, otra cara), separados al menos 2 palabras para que no se fundan. Los planos de acción ("camina", "tele", "nevera", "ordenador", "come") necesitan al menos 4 palabras de texto antes del siguiente plano ("puerta" 8) para que se entienda lo que pasa; los cortes rápidos, con "cara" o "cifra". "empieza_en" es una palabra que aparece en el texto de esa fase. Usa "cifra" para mostrar en grande la cifra clave del dato imposible y del ahorro; "movil" para la app de pedidos, el extracto con lo gastado o (solo donde se menciona Pausa) la pantalla de Pausa; bolsas para mostrar pedidos que se acumulan o desaparecen.
 """
 
 def check_calc(c):
@@ -146,36 +146,7 @@ def check_calc(c):
     if abs(v - float(c["resultado"])) > 0.5: return f"cuenta mal: {c['operacion']} = {v}, no {c['resultado']}"
     return None
 
-W_ = lambda w: re.sub(r"[^\wáéíóúñü'’]", "", w.lower())
-# words that make an action shot fit the sentence it is under (the opening preview only shows what the voice says)
-TALKS = {"nevera": ("nevera", "fridge", "refri", "refrigerador", "frigo", "empty", "vacía", "groceries", "compra"),
-         "puerta": ("puerta", "door", "timbre", "doorbell", "repartidor", "rider", "delivery", "llega", "arrive"),
-         "tele": ("tele", "tv", "serie", "series", "netflix", "show", "película", "movie", "sofá", "couch", "sofa"),
-         "camina": ("andando", "camina", "calle", "vuelve", "volver", "regresa", "walk", "street", "home", "way back", "commute"),
-         "ordenador": ("oficina", "trabajo", "trabaja", "office", "work", "desk", "portátil", "laptop"),
-         "come": ("come", "comiendo", "cena", "cenar", "hamburguesa", "eat", "eating", "dinner", "burger", "bite")}
-MIN_WORDS = {"camina": 4, "tele": 4, "nevera": 4, "ordenador": 4, "come": 4, "general": 3, "puerta": 8}
-
-def shot_errors(d):
-    errs = []; flat = []                       # (beat index, word index in the whole text) for every shot
-    off = 0
-    for bi, b in enumerate(d["beats"]):
-        words = [W_(w) for w in b["texto"].split()]
-        for p in b["planos"]:
-            w = W_(p["empieza_en"])
-            if w not in words: errs.append(f"plano en '{p['empieza_en']}' no está en la fase {b['fase']}"); continue
-            flat.append((off + words.index(w), p, b))
-        off += len(words)
-    flat.sort(key=lambda x: x[0])
-    for k, (i, p, b) in enumerate(flat):
-        nxt = flat[k + 1][0] if k + 1 < len(flat) else off
-        need = MIN_WORDS.get(p["tipo"], 0)
-        if nxt - i < need:
-            errs.append(f"el plano \"{p['tipo']}\" en '{p['empieza_en']}' dura solo {nxt - i} palabras: una acción necesita al menos {need} palabras "
-                        f"antes del siguiente plano para que se entienda (los cortes rápidos, mejor con planos de cara o cifra)")
-        if b["fase"] == "dato_imposible" and p["tipo"] in TALKS and not any(k_ in b["texto"].lower() for k_ in TALKS[p["tipo"]]):
-            errs.append(f"el plano \"{p['tipo']}\" del principio no cuadra con lo que dice la voz ('{b['texto']}'): en el avance solo enseña lo que se dice; usa \"cara\" o \"cifra\"")
-    return errs
+from shotcheck import shot_errors
 
 def validate(d):
     errs = []
