@@ -1,0 +1,150 @@
+{
+ "titulo": "The Rainy Day Delivery Trap",
+ "protagonista": "Marcus",
+ "personaje": "hombre",
+ "situacion": "Ordering takeout every time it rains because nobody wants to step outside or cook",
+ "supuestos": "Takeout costs $35 per order, ordered 2 times a week on rainy days, reduced by 4 orders a month with Pausa",
+ "cuentas": [
+  {
+   "nombre": "gasto_anual",
+   "operacion": "35*2*52",
+   "resultado": 3640
+  },
+  {
+   "nombre": "ahorro_mensual",
+   "operacion": "35*4",
+   "resultado": 140
+  },
+  {
+   "nombre": "ahorro_anual",
+   "operacion": "35*4*12",
+   "resultado": 1680
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Marcus spent three thousand six hundred forty dollars just avoiding the rain.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Marcus",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$3,640",
+     "quien": "protagonista",
+     "rotulo": "Spent on rainy days"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every rainy evening, he opened the front door to delivery drivers carrying expensive takeout.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Every",
+     "expresion": "neutral",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "opened",
+     "expresion": "neutral",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Checking his bank account on the couch, the total shocked him.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Checking",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$3,640",
+     "rotulo": "Bank statement",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "the",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "So he set a monthly challenge with Pausa to cut orders in half, saving one hundred forty dollars every month.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "So",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "cifra": "$140",
+     "rotulo": "Pausa challenge",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "cut",
+     "expresion": "aliviada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "saving",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$140",
+     "quien": "protagonista",
+     "rotulo": "Monthly savings"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now he still orders on stormy nights, while keeping one thousand six hundred eighty dollars.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$1,680",
+     "quien": "protagonista",
+     "rotulo": "Annual savings"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "orders",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Rainy evenings make food delivery so tempting, but those extra orders add up quick. Here is how ordering just a bit less saves thousands without giving up your comfort meals. #MoneySavingHacks #FoodDelivery #PersonalFinance #BudgetingTips #Pausa",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "Los días de lluvia en los que nadie quiere salir ni cocinar",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-12",
+ "texto": "Marcus spent three thousand six hundred forty dollars just avoiding the rain. Every rainy evening, he opened the front door to delivery drivers carrying expensive takeout. Checking his bank account on the couch, the total shocked him. So he set a monthly challenge with Pausa to cut orders in half, saving one hundred forty dollars every month. Now he still orders on stormy nights, while keeping one thousand six hundred eighty dollars."
+}
