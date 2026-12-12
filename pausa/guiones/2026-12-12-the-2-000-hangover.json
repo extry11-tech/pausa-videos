@@ -1,0 +1,193 @@
+{
+ "titulo": "The $2,000 Hangover",
+ "protagonista": "Jake",
+ "personaje": "hombre",
+ "situacion": "Pedir comida grasienta a domicilio todos los domingos por la mañana para superar la resaca en el sofá.",
+ "supuestos": "$40 per Sunday takeout order, 52 weeks a year.",
+ "cuentas": [
+  {
+   "nombre": "Gasto en pedidos de domingo",
+   "operacion": "40*52",
+   "resultado": 2080
+  },
+  {
+   "nombre": "Ahorro reduciendo a la mitad",
+   "operacion": "40*26",
+   "resultado": 1040
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Jake spent two thousand eighty dollars ordering delivery while nursing Sunday hangovers.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Jake",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$2,080",
+     "quien": "protagonista",
+     "rotulo": "Sunday hangover orders"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "eighty",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "delivery",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every Sunday morning, he woke up with a pounding headache and zero energy to cook. He collapsed on the couch, turned on the TV, and ordered a bacon burger with greasy fries. The food delivered instant comfort, so it became his weekly recovery ritual. The driver arrived at his door every single week, leaving him forty dollars lighter before noon.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "turned",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "bacon",
+     "expresion": "contenta",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "driver",
+     "expresion": "preocupada",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "forty",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "noon",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "cifra": "$40",
+     "quien": "protagonista",
+     "rotulo": "Per Sunday order"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "One Sunday, while checking his banking app on the couch, he noticed the endless charge history. Forty dollars every single week added up to over two thousand dollars a year just on hangover cravings.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "One",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$40.00",
+     "rotulo": "Sunday Takeout",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "endless",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "over",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$2,080",
+     "quien": "protagonista",
+     "rotulo": "Spent in 1 year"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Instead of ordering out every weekend, he bought frozen breakfast burritos to keep in the freezer for rough mornings.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "Instead",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "frozen",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "rough",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "He cut his orders in half and saved one thousand forty dollars using Pausa to track it.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "He",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$1,040",
+     "rotulo": "Pausa savings",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "saved",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "Pausa",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$1,040",
+     "quien": "protagonista",
+     "rotulo": "Yearly savings with Pausa"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Sunday hangovers were costing Jake more than he thought. Here is how cutting back on delivery saved over $1,000 without giving up weekend comfort. #PausaApp #MoneySavingTips #Budgeting #PersonalFinance #Takeout",
+ "hora": "dia",
+ "reparto": [],
+ "formato": "historia",
+ "tema": "El domingo con resaca en el sofá",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-12",
+ "texto": "Jake spent two thousand eighty dollars ordering delivery while nursing Sunday hangovers. Every Sunday morning, he woke up with a pounding headache and zero energy to cook. He collapsed on the couch, turned on the TV, and ordered a bacon burger with greasy fries. The food delivered instant comfort, so it became his weekly recovery ritual. The driver arrived at his door every single week, leaving him forty dollars lighter before noon. One Sunday, while checking his banking app on the couch, he noticed the endless charge history. Forty dollars every single week added up to over two thousand dollars a year just on hangover cravings. Instead of ordering out every weekend, he bought frozen breakfast burritos to keep in the freezer for rough mornings. He cut his orders in half and saved one thousand forty dollars using Pausa to track it."
+}

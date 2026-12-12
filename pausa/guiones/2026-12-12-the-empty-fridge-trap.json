@@ -1,0 +1,172 @@
+{
+ "titulo": "The Empty Fridge Trap",
+ "protagonista": "Callum",
+ "personaje": "hombre",
+ "situacion": "Opening the fridge after a tiring workday and finding nothing ready for dinner.",
+ "supuestos": "Takeaway order cost of £22, ordered 3 times a week across 52 weeks.",
+ "cuentas": [
+  {
+   "nombre": "Annual takeaway expenditure",
+   "operacion": "22*3*52",
+   "resultado": 3432
+  },
+  {
+   "nombre": "Annual savings reducing by two orders a week",
+   "operacion": "22*2*52",
+   "resultado": 2288
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Opening an empty fridge can quietly cost you three thousand four hundred thirty-two pounds.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "Opening",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "cost",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "£3,432",
+     "quien": "protagonista",
+     "rotulo": "annual takeaway cost"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Callum walks home exhausted under the cold London rain. Finding nothing for dinner, he collects a warm takeaway delivery at his door three nights every week.",
+   "planos": [
+    {
+     "tipo": "camina",
+     "empieza_en": "Callum",
+     "expresion": "neutral",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "cold",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "Finding",
+     "expresion": "contenta",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "three",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "At twenty-two pounds per order, Callum was spending three thousand four hundred thirty-two pounds every single year.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "At",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "cifra": "£22",
+     "rotulo": "delivery order",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Callum",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "£3,432",
+     "quien": "protagonista",
+     "rotulo": "spent per year"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "He set a monthly goal to keep his Friday treat while cooking dinner the other two nights.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "He",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "rotulo": "Monthly Goal",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "while",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "cooking",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Without giving up takeaways, Callum saved two thousand two hundred eighty-eight pounds.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Without",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "£2,288",
+     "quien": "protagonista",
+     "rotulo": "annual savings"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "Callum",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "An empty fridge after work can quietly cost you thousands every year. Here is how small weekly adjustments add up to massive savings. #moneysaving #takeaway #ukbudgeting #smartspending",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "sin_app",
+ "tema": "Abrir la nevera y no tener nada preparado para cenar",
+ "mercado": "UK",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-12",
+ "texto": "Opening an empty fridge can quietly cost you three thousand four hundred thirty-two pounds. Callum walks home exhausted under the cold London rain. Finding nothing for dinner, he collects a warm takeaway delivery at his door three nights every week. At twenty-two pounds per order, Callum was spending three thousand four hundred thirty-two pounds every single year. He set a monthly goal to keep his Friday treat while cooking dinner the other two nights. Without giving up takeaways, Callum saved two thousand two hundred eighty-eight pounds."
+}

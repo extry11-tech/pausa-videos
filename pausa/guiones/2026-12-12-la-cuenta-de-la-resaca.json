@@ -1,0 +1,164 @@
+{
+ "titulo": "La cuenta de la resaca",
+ "protagonista": "Sergio",
+ "personaje": "hombre",
+ "situacion": "El dolor de cabeza del domingo le empuja a pedir comida rápida desde el sofá",
+ "supuestos": "Un pedido de 22 € cada domingo de resaca (52 al año). Reducir a 2 pedidos al mes ahorra 26 pedidos al año.",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en resacas",
+   "operacion": "22*52",
+   "resultado": 1144
+  },
+  {
+   "nombre": "Ahorro anual",
+   "operacion": "22*26",
+   "resultado": 572
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Sergio ha pagado mil ciento cuarenta y cuatro euros solo por no levantarse a cocinar los domingos.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Sergio",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "1.144 €",
+     "quien": "protagonista",
+     "rotulo": "Gastado en domingos"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "solo",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Cada domingo de resaca se repetía el mismo ritual: persianas bajadas, tele encendida y una hamburguesa con patatas directas al sofá.",
+   "planos": [
+    {
+     "tipo": "tele",
+     "empieza_en": "Cada",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "persianas",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "22 €",
+     "rotulo": "Confirmar pedido",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "y",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "hamburguesa",
+     "expresion": "contenta",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Eran veintidós euros cada semana. Al sumar todos esos domingos perezosos, la cifra le quitó la resaca de golpe.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Eran",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "22 €",
+     "rotulo": "Total por domingo",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Al",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "cifra",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "1.144 €",
+     "quien": "protagonista",
+     "rotulo": "Gasto anual acumulado"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Ahora se propuso un reto sencillo: pedir solo dos domingos al mes y tener algo congelado para los demás, ahorrándose quinientos setenta y dos euros al año.",
+   "planos": [
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "Ahora",
+     "expresion": "aliviada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "y",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "ahorrándose",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "cifra": "572 €",
+     "quien": "protagonista",
+     "rotulo": "Ahorro anual estimado"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "A veces la mejor cura para la cabeza es no castigar el bolsillo.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "A",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "es",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Ese pedido del domingo parece poca cosa hasta que echas cuentas de todo el año. ¿Cuánto se te va en comida de resaca? #ahorro #finanzaspersonales #comidadomicilio #trucosahorro",
+ "hora": "dia",
+ "reparto": [],
+ "formato": "sin_app",
+ "tema": "El domingo con resaca en el sofá",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-12",
+ "texto": "Sergio ha pagado mil ciento cuarenta y cuatro euros solo por no levantarse a cocinar los domingos. Cada domingo de resaca se repetía el mismo ritual: persianas bajadas, tele encendida y una hamburguesa con patatas directas al sofá. Eran veintidós euros cada semana. Al sumar todos esos domingos perezosos, la cifra le quitó la resaca de golpe. Ahora se propuso un reto sencillo: pedir solo dos domingos al mes y tener algo congelado para los demás, ahorrándose quinientos setenta y dos euros al año. A veces la mejor cura para la cabeza es no castigar el bolsillo."
+}

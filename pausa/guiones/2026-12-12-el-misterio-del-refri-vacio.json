@@ -1,0 +1,145 @@
+{
+ "titulo": "El misterio del refri vacío",
+ "protagonista": "Rodrigo",
+ "personaje": "hombre",
+ "situacion": "Llegar tarde a casa con hambre, abrir el refrigerador y verlo totalmente vacío.",
+ "supuestos": "$250 MXN por pedido de cena a domicilio, pidiendo 3 veces por semana.",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en cenas",
+   "operacion": "250*3*52",
+   "resultado": 39000
+  },
+  {
+   "nombre": "Costo promedio por cena",
+   "operacion": "250",
+   "resultado": 250
+  },
+  {
+   "nombre": "Ahorro mensual con el reto",
+   "operacion": "(12-4)*250",
+   "resultado": 2000
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Rodrigo abrió el refri vacío y acabó gastando treinta y nueve mil pesos en cenas.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "Rodrigo",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "vacío",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "treinta",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$39,000 MXN",
+     "quien": "protagonista",
+     "rotulo": "Gasto en un año"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Cada noche sin guisado terminaba en taquitos a domicilio mientras miraba la tele.",
+   "planos": [
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Cada",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "mientras",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Al revisar sus cuentas descubrió tres pedidos por semana que no recordaba haber hecho.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Al",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$250 MXN",
+     "rotulo": "Costo por cena",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "tres",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Con Pausa aceptó el reto de reducir doce pedidos al mes a solo cuatro.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "contenta",
+     "lugar": "salon",
+     "cifra": "$2,000 MXN",
+     "rotulo": "Ahorro al mes",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "reducir",
+     "expresion": "aliviada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Ahora prepara quesadillas caseras y ya guardó dos mil pesos este primer mes.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "Ahora",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "dos",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "¿Abres el refri sin saber qué cenar y pides tacos por flojera? Mira lo que cuesta ese hábito al año sin darte cuenta. #FinanzasPersonales #AhorroInteligente #PausaApp #ComidaADomicilio #TipsFinancieros",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "Abrir la nevera y no tener nada preparado para cenar",
+ "mercado": "MX",
+ "idioma": "es",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-12",
+ "texto": "Rodrigo abrió el refri vacío y acabó gastando treinta y nueve mil pesos en cenas. Cada noche sin guisado terminaba en taquitos a domicilio mientras miraba la tele. Al revisar sus cuentas descubrió tres pedidos por semana que no recordaba haber hecho. Con Pausa aceptó el reto de reducir doce pedidos al mes a solo cuatro. Ahora prepara quesadillas caseras y ya guardó dos mil pesos este primer mes."
+}
