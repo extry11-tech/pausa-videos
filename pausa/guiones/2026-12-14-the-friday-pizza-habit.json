@@ -1,0 +1,150 @@
+{
+ "titulo": "The Friday Pizza Habit",
+ "protagonista": "Mark",
+ "personaje": "hombre",
+ "situacion": "The kids asking for pizza delivery every Friday night after a exhausting week.",
+ "supuestos": "1 pizza order every Friday at $45 per order (52 weeks a year).",
+ "cuentas": [
+  {
+   "nombre": "Annual pizza orders",
+   "operacion": "45*52",
+   "resultado": 2340
+  },
+  {
+   "nombre": "Annual savings cutting orders in half",
+   "operacion": "45*26",
+   "resultado": 1170
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Mark spent two thousand three hundred forty dollars just on Friday pizza.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Mark",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$2,340",
+     "quien": "protagonista",
+     "rotulo": "Friday pizza total"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "two",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Friday",
+     "expresion": "contenta",
+     "lugar": "salon",
+     "quien": "hijo"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every week, after a long shift, his son asked for pizza. Forty-five dollars felt harmless on tired Friday nights.",
+   "planos": [
+    {
+     "tipo": "tele",
+     "empieza_en": "Every",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "Forty-five",
+     "expresion": "neutral",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Until he checked his bank app and saw fifty-two orders stacked up.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Until",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$2,340",
+     "quien": "protagonista",
+     "rotulo": "52 pizza orders"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "fifty-two",
+     "expresion": "susto",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Now, they bake homemade pizza every other week and order half as much, saving one thousand one hundred seventy dollars.",
+   "planos": [
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "Now,",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "homemade",
+     "expresion": "contenta",
+     "lugar": "cocina",
+     "quien": "hijo"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "saving",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "cifra": "$1,170",
+     "quien": "protagonista",
+     "rotulo": "Yearly savings"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Turns out, the kids did not care about takeout, just Friday night together.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "Turns",
+     "expresion": "contenta",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Friday",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "That harmless Friday night pizza order adds up faster than you think. See how cutting back every other week saves over a grand. #FamilyBudget #MoneyTips #DeliveryHacks #SaveMoney",
+ "hora": "noche",
+ "reparto": [
+  "hijo"
+ ],
+ "formato": "sin_app",
+ "tema": "Los niños pidiendo pizza cada viernes",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-14",
+ "texto": "Mark spent two thousand three hundred forty dollars just on Friday pizza. Every week, after a long shift, his son asked for pizza. Forty-five dollars felt harmless on tired Friday nights. Until he checked his bank app and saw fifty-two orders stacked up. Now, they bake homemade pizza every other week and order half as much, saving one thousand one hundred seventy dollars. Turns out, the kids did not care about takeout, just Friday night together."
+}

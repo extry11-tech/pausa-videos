@@ -1,0 +1,205 @@
+{
+ "titulo": "El costo oculto de las noches de lluvia",
+ "protagonista": "Mariana",
+ "personaje": "mujer",
+ "situacion": "Pedir cena a domicilio cada vez que llueve y el tráfico colapsa la ciudad.",
+ "supuestos": "$350 MXN por pedido de cena para dos personas, 2 veces por semana durante 52 semanas.",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en pedidos por lluvia",
+   "operacion": "350*2*52",
+   "resultado": 36400
+  },
+  {
+   "nombre": "Ahorro anual reduciendo a un pedido semanal",
+   "operacion": "350*1*52",
+   "resultado": 18200
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Mariana gastó treinta y seis mil cuatrocientos pesos solo por no mojarse los pies.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Mariana",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "treinta",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$36,400 MXN",
+     "quien": "protagonista",
+     "rotulo": "en comida a domicilio"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "solo",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Cada tarde nublada salía tarde de la oficina y caminaba empapada esquivando charcos. Sin ganas de cocinar, pedía tacos desde la calle para que llegaran a tiempo. En la puerta recogía el pedido caliente del repartidor empapado antes de cambiarse. Cenaban en el sillón viendo llover, repitiendo la misma historia dos veces por semana.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Cada",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "caminaba",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "pedía",
+     "expresion": "neutral",
+     "lugar": "calle",
+     "cifra": "$350 MXN",
+     "rotulo": "pedido en camino",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "En",
+     "expresion": "aliviada",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "Cenaban",
+     "expresion": "contenta",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "repitiendo",
+     "expresion": "neutral",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Al revisar el estado de cuenta con Diego, descubrió que esos días grises sumaban treinta y seis mil cuatrocientos pesos en comida.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Al",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "descubrió",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "treinta",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$36,400 MXN",
+     "quien": "protagonista",
+     "rotulo": "total en lluvias"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "en",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$36,400 MXN",
+     "rotulo": "extracto bancario",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Mariana decidió congelar porciones los domingos y tener cena lista cuando lloviera, pidiendo solo un antojo por semana.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Mariana",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "tener",
+     "expresion": "aliviada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "pidiendo",
+     "expresion": "contenta",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Ahorró dieciocho mil doscientos pesos al año controlando sus pedidos con Pausa.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Ahorró",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$18,200 MXN",
+     "quien": "protagonista",
+     "rotulo": "ahorro anual"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "controlando",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$18,200 MXN",
+     "rotulo": "reto Pausa",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Pausa",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "¿Lluvia y tráfico en la ciudad? Descubre cómo esos pedidos de cena se convierten en miles de pesos al año sin darte cuenta. #FinanzasPersonales #AhorroInteligente #ComidaADomicilio #PausaApp #CDMX",
+ "hora": "noche",
+ "reparto": [
+  "pareja"
+ ],
+ "formato": "historia",
+ "tema": "Los días de lluvia en los que nadie quiere salir ni cocinar",
+ "mercado": "MX",
+ "idioma": "es",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-14",
+ "texto": "Mariana gastó treinta y seis mil cuatrocientos pesos solo por no mojarse los pies. Cada tarde nublada salía tarde de la oficina y caminaba empapada esquivando charcos. Sin ganas de cocinar, pedía tacos desde la calle para que llegaran a tiempo. En la puerta recogía el pedido caliente del repartidor empapado antes de cambiarse. Cenaban en el sillón viendo llover, repitiendo la misma historia dos veces por semana. Al revisar el estado de cuenta con Diego, descubrió que esos días grises sumaban treinta y seis mil cuatrocientos pesos en comida. Mariana decidió congelar porciones los domingos y tener cena lista cuando lloviera, pidiendo solo un antojo por semana. Ahorró dieciocho mil doscientos pesos al año controlando sus pedidos con Pausa."
+}

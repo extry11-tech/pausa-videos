@@ -1,0 +1,139 @@
+{
+ "titulo": "The Rainy Evening Trap",
+ "protagonista": "Callum",
+ "personaje": "hombre",
+ "situacion": "Ordering comfort takeaways on cold, rainy evenings instead of cooking",
+ "supuestos": "£24 per takeaway, 2 orders a week during rainy weather",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en pedidos",
+   "operacion": "24*2*52",
+   "resultado": 2496
+  },
+  {
+   "nombre": "Ahorro anual con el reto",
+   "operacion": "5*24*12",
+   "resultado": 1440
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Callum spent two thousand four hundred and ninety-six pounds just because it would not stop raining.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Callum",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "two",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "£2,496",
+     "rotulo": "spent on wet nights"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "because",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every drizzly London evening, cooking felt impossible, so he ordered warm curries straight to his sofa.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "£24",
+     "rotulo": "Takeaway app",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "curries",
+     "expresion": "neutral",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Two takeaways a week soon piled up dozens of brown paper bags.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Two",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "piled",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "With Pausa, he set a challenge to cut down to three a month, saving one thousand four hundred and forty pounds.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "With",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "rotulo": "Monthly challenge",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "saving",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "£1,440",
+     "rotulo": "saved per year"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "hundred",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "It still pours outside, but his bank account stays completely dry.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "It",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Rainy British weather makes takeaway delivery too tempting. Here is how Callum took control of his spending. #PausaApp #MoneySavingTips #UKBudgeting #TakeawayTracker",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "Los días de lluvia en los que nadie quiere salir ni cocinar",
+ "mercado": "UK",
+ "idioma": "en",
+ "modelo": "gemini-3.7-flash",
+ "fecha": "2026-12-14",
+ "texto": "Callum spent two thousand four hundred and ninety-six pounds just because it would not stop raining. Every drizzly London evening, cooking felt impossible, so he ordered warm curries straight to his sofa. Two takeaways a week soon piled up dozens of brown paper bags. With Pausa, he set a challenge to cut down to three a month, saving one thousand four hundred and forty pounds. It still pours outside, but his bank account stays completely dry."
+}

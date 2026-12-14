@@ -1,0 +1,142 @@
+{
+ "titulo": "La pizza de los viernes",
+ "protagonista": "Javier",
+ "personaje": "hombre",
+ "situacion": "Pedir pizza a domicilio cada viernes para cenar con su hijo",
+ "supuestos": "28 € por pedido de pizza familiar cada viernes (52 semanas al año); reto de reducir a 2 pedidos al mes (ahorro de 2 pedidos al mes, 24 al año)",
+ "cuentas": [
+  {
+   "nombre": "gasto_anual",
+   "operacion": "28*52",
+   "resultado": 1456
+  },
+  {
+   "nombre": "ahorro_anual",
+   "operacion": "28*2*12",
+   "resultado": 672
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Javier se gastó mil cuatrocientos cincuenta y seis euros por complacer a su hijo cada viernes.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Javier",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "1.456 €",
+     "quien": "protagonista",
+     "rotulo": "Pizzas de viernes"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "mil",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "a",
+     "expresion": "contenta",
+     "lugar": "salon",
+     "quien": "hijo"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Llegaba agotado los viernes, el niño pedía pizza y terminaban encargando cena siempre.",
+   "planos": [
+    {
+     "tipo": "tele",
+     "empieza_en": "Llegaba",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "terminaban",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Echó cuentas: veintiocho euros semanales sumaban una barbaridad.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Echó",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "28 €",
+     "rotulo": "Cada viernes",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "veintiocho",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Con el reto de Pausa, pasaron a dos pedidos al mes y ahorró seiscientos setenta y dos euros.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Con",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "cifra": "672 €",
+     "rotulo": "Ahorro anual",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "dos",
+     "expresion": "aliviada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "ahorró",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Y ahora los otros viernes cocinan juntos en casa.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "Y",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Ceder a la pizza del viernes sale más caro de lo que parece. Con un pequeño reto mensual puedes recortar gastos sin renunciar a los caprichos con los peques. #ahorro #finanzaspersonales #comidaadomicilio #españa #planesconniños",
+ "hora": "noche",
+ "reparto": [
+  "hijo"
+ ],
+ "formato": "rapido",
+ "tema": "Los niños pidiendo pizza cada viernes",
+ "mercado": "ES",
+ "idioma": "es",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-14",
+ "texto": "Javier se gastó mil cuatrocientos cincuenta y seis euros por complacer a su hijo cada viernes. Llegaba agotado los viernes, el niño pedía pizza y terminaban encargando cena siempre. Echó cuentas: veintiocho euros semanales sumaban una barbaridad. Con el reto de Pausa, pasaron a dos pedidos al mes y ahorró seiscientos setenta y dos euros. Y ahora los otros viernes cocinan juntos en casa."
+}
