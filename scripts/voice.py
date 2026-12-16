@@ -58,7 +58,9 @@ def synth_and_hear():
             def rank(n): return ("flash" in n, "lite" not in n, [int(x) for x in re.findall(r"\d+", n)[:2]], "preview" not in n)
             model = sorted(tts, key=rank)[-1]
         style = os.environ.get("GEMINI_STYLE") or ("Narra en español de España, con energía y ritmo de vídeo corto viral, como un narrador que cuenta un dato sorprendente")
-        body = {"contents": [{"parts": [{"text": f"{style}:\n\n{text}"}]}],
+        # retakes ask differently: the full style line can leak into the audio, a short one less, none never
+        style = [style, "Say energetically, like a viral short-video narrator", None][(TAKE - 1) % 3]
+        body = {"contents": [{"parts": [{"text": f"{style}:\n\n{text}" if style else text}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": os.environ.get("GEMINI_VOICE") or "Fenrir"}}}}}
         for attempt in range(4):
@@ -119,16 +121,18 @@ def hear():
     return heard
 
 A = [norm(w) for w in words]
-for take in range(1, 5):
+LAST = 6
+for take in range(1, LAST + 1):
+    TAKE = take
     heard = synth_and_hear()
     n = preamble(heard)
     if n >= 3:
         heard = cut_preamble(heard, n); n = preamble(heard)
-        if n >= 3 and take < 4: print(f"take {take}: instruction still audible, new take", flush=True); continue
+        if n >= 3 and take < LAST: print(f"take {take}: instruction still audible, new take", flush=True); continue
     # Whisper can skip speech that is not in the script (the TTS reading its instruction mid-take): it then stretches
     # one word over that stretch, and the captions freeze on it. A real word never lasts this long: new take.
     longest = max((h[2] - h[1] for h in heard), default=0)
-    if longest > 1.3 and take < 4: print(f"take {take}: a word lasts {longest:.1f}s (unscripted speech), new take", flush=True); continue
+    if longest > 1.3 and take < LAST: print(f"take {take}: a word lasts {longest:.1f}s (unscripted speech), new take", flush=True); continue
     B = [norm(h[0]) for h in heard]
     ok = sum(b.size for b in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks()) / len(A)
     print(f"take {take}: Whisper understood {ok:.0%} of the script", flush=True)
