@@ -1,7 +1,7 @@
 # Writes the next short automatically with Gemini (free API key): story + shot plan + checked numbers.
 #   python scripts/write_script.py [--market ES|MX|US|UK] [--topic "..."]   (ES/MX in Spanish, US/UK in English)
 # Output: pausa/guiones/<date>-<slug>.json (narration in "texto", shot plan in "beats", checked numbers in "cuentas").
-# Rules it enforces (and retries until met): fixed 5-beat structure, 55-80 words, Pausa only in the resolution,
+# Rules it enforces (and retries until met): fixed 5-beat structure, 55-80 words, Saveout only in the resolution,
 # every number is the result of a simple calculation that is re-checked here, no real brands, no invented statistics.
 import os, sys, json, re, random, datetime, urllib.request, urllib.error, unicodedata, time
 
@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = "https://generativelanguage.googleapis.com/v1beta"
 KEY = os.environ["GEMINI_API_KEY"]; H = {"x-goog-api-key": KEY, "Content-Type": "application/json"}
 def opt(k, d=None): return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-MARKET = (opt("--market") or random.choice(["ES", "MX", "US", "UK"])).upper()
+MARKET = (opt("--market") or "US").upper()
 # currency symbol, currency in words, audience, narration language
 CUR = {"ES": ("€", "euros", "España", "español de España"),
        "MX": ("$ MXN", "pesos", "México", "español de México"),
@@ -40,7 +40,7 @@ FORMATS = {
         "estructura": """1. dato_imposible: una cifra que parece imposible sobre el/la protagonista y el momento cotidiano que la causa (gancho en la primera frase, p. ej. "Elena se gastó dos mil euros por llegar cansada del trabajo").
 2. empeora: el problema crece.
 3. giro: se da cuenta (hace la cuenta).
-4. resolucion: se pone un reto con Pausa (aquí y solo aquí aparece la palabra Pausa).
+4. resolucion: se pone un reto con Saveout (aquí y solo aquí aparece la palabra Saveout).
 5. final: una frase corta con sorpresa."""},
     "historia": {"words": (110, 150), "shots": (15, 26), "pausa": "final", "secs": "45-55",
         "escena": "Usa VARIOS escenarios (tres o cuatro): la historia se mueve, p. ej. sale tarde de la oficina, vuelve andando a casa de noche, abre la nevera vacía en la cocina y se tira al sofá del salón a pedir la cena.",
@@ -49,8 +49,8 @@ FORMATS = {
 1. dato_imposible: gancho en la primera frase con la cifra que parece imposible.
 2. empeora: cuenta su vida cotidiana con detalles concretos (qué día, qué hora, qué pide, cómo se siente), el hábito se repite semana tras semana y la cifra va creciendo. Es la parte más larga.
 3. giro: un momento concreto en el que se da cuenta (mira el extracto, alguien le pregunta, hace la cuenta) y la cifra real le impacta.
-4. resolucion: decide cambiar por sí mismo/a con algo concreto y realista (cocinar dos noches, dejar algo preparado, pedir solo los viernes). Aquí NO aparece Pausa.
-5. final: una o dos frases cortas (máximo 18 palabras) con el resultado en dinero ahorrado; aquí, y solo aquí, se menciona Pausa como la app con la que lo controla."""},
+4. resolucion: decide cambiar por sí mismo/a con algo concreto y realista (cocinar dos noches, dejar algo preparado, pedir solo los viernes). Aquí NO aparece Saveout.
+5. final: una o dos frases cortas (máximo 18 palabras) con el resultado en dinero ahorrado; aquí, y solo aquí, se menciona Saveout como la app con la que lo controla."""},
     "sin_app": {"words": (70, 110), "shots": (10, 18), "pausa": None, "secs": "30-40",
         "escena": "Usa dos o tres escenarios.",
         "reparto": "puede incluir pareja o hijo si encaja con la situación.",
@@ -59,7 +59,7 @@ FORMATS = {
 2. empeora: cómo se acumula sin que se dé cuenta, con detalles cotidianos.
 3. giro: el descubrimiento (la cuenta exacta).
 4. resolucion: qué cambia él/ella, concreto y realista.
-5. final: una frase corta con sorpresa o reflexión que deje pensando al espectador. No digas "Pausa" en ninguna parte del texto."""},
+5. final: una frase corta con sorpresa o reflexión que deje pensando al espectador. No digas "Saveout" en ninguna parte del texto."""},
 }
 def fmt_counts():
     c = {k: 0 for k in FORMATS}
@@ -111,7 +111,7 @@ SCHEMA = {
         "descripcion_redes": {"type": "string", "description": "texto para la publicación, 1-2 frases + 3-5 hashtags"}},
     "required": ["titulo", "protagonista", "personaje", "situacion", "supuestos", "cuentas", "beats", "descripcion_redes"]}
 
-PROMPT = f"""Eres guionista de vídeos cortos virales en 3D (estilo Zack D. Films) para Pausa, una app que ayuda a pedir MENOS comida a domicilio y ahorrar, con un reto mensual (pasar de N pedidos al mes a menos) que muestra el ahorro estimado. No prohíbe pedir: ayuda a pedir menos.
+PROMPT = f"""Eres guionista de vídeos cortos virales en 3D (estilo Zack D. Films) para Saveout, una app que ayuda a pedir MENOS comida a domicilio y ahorrar, con un reto mensual (pasar de N pedidos al mes a menos) que muestra el ahorro estimado. No prohíbe pedir: ayuda a pedir menos.
 
 Escribe UN guion para {CUR[2]}. IDIOMA DEL GUION (texto, título, rótulos, cifras y descripción para redes): {CUR[3]}. Moneda: {CUR[1]} ({CUR[0]}). Tema: «{topic}».
 El tema está en español solo como idea: adáptalo a la vida diaria de {CUR[2]} (costumbres, horarios, comidas típicas, precios).
@@ -123,7 +123,7 @@ Estructura obligatoria, 5 fases en este orden:
 
 Reglas:
 - {F['words'][0]} a {F['words'][1]} palabras en total, frases cortas, para leer en voz alta en unos {F['secs']} segundos. Narrador en tercera persona.
-- Cada cifra sale de una cuenta simple a partir de los supuestos (precio por pedido realista para {CUR[2].split(' (')[0]}, veces por semana o mes). Pon todas las cuentas en "cuentas" con la operación y el resultado exacto. Nada de estadísticas, estudios ni porcentajes "de la gente".
+- Cada cifra sale de una cuenta simple a partir de los supuestos (precio por pedido realista para {CUR[2].split(' (')[0]}, veces por semana o mes){' En Estados Unidos un pedido a domicilio típico lleva gastos de envío, tasas de servicio y propina: usa lo que de verdad paga un estadounidense por cena (una persona o la familia, según la historia) y el hábito real de pedir varias veces por semana; cifras en dólares redondas y creíbles.' if MARKET == 'US' else ''}. Pon todas las cuentas en "cuentas" con la operación y el resultado exacto. Nada de estadísticas, estudios ni porcentajes "de la gente".
 - Las cifras que se dicen en el texto van escritas con palabras, como se leerían ("tres mil ciento veinte euros" / "three thousand one hundred twenty dollars"). En pantalla ("cifra") van con dígitos y el formato del país (3.120 € / $3,120 / £3,120 / $3,120 MXN).
 - No nombres marcas reales (ni apps de reparto, ni restaurantes, ni bancos).
 - Nada de equivalencias que no estén en las cuentas ("un viaje", "un sueldo", "un coche"): solo cifras calculadas.
@@ -135,8 +135,8 @@ Reglas:
 - "reparto": {F['reparto']} Si hay pareja o hijo, que la historia los mencione (p. ej. "su mujer le pregunta…", "los niños piden pizza") y usa "quien" para enfocarlos en algún plano de cara.
 - Cada "cifra" que aparece en pantalla tiene que ser el resultado de una de las "cuentas" o un supuesto (precio por pedido).
 - Tono: sorpresa y cercanía, sin culpar ni hablar de adicción.
-- Si el formato menciona Pausa, se escribe siempre "Pausa" (es la marca, también en inglés).
-- Planos: entre {F['shots'][0] + 1} y {F['shots'][1] - 1} en total, uno nuevo cada 1,5-2,5 segundos. El principio (dato_imposible) lleva al menos 3 planos rápidos, uno nuevo cada 2-8 palabras (cara de susto, cifra, otra cara), separados al menos 2 palabras para que no se fundan. Los planos de acción ("camina", "tele", "nevera", "ordenador", "come") necesitan al menos 4 palabras de texto antes del siguiente plano ("puerta" 8) para que se entienda lo que pasa; los cortes rápidos, con "cara" o "cifra". "empieza_en" es una palabra que aparece en el texto de esa fase. Usa "cifra" para mostrar en grande la cifra clave del dato imposible y del ahorro; "movil" para la app de pedidos, el extracto con lo gastado o (solo donde se menciona Pausa) la pantalla de Pausa; bolsas para mostrar pedidos que se acumulan o desaparecen.
+- Si el formato menciona la app, se escribe siempre "Saveout" (es la marca, también en español).
+- Planos: entre {F['shots'][0] + 1} y {F['shots'][1] - 1} en total, uno nuevo cada 1,5-2,5 segundos. El principio (dato_imposible) lleva al menos 3 planos rápidos, uno nuevo cada 2-8 palabras (cara de susto, cifra, otra cara), separados al menos 2 palabras para que no se fundan. Los planos de acción ("camina", "tele", "nevera", "ordenador", "come") necesitan al menos 4 palabras de texto antes del siguiente plano ("puerta" 8) para que se entienda lo que pasa; los cortes rápidos, con "cara" o "cifra". "empieza_en" es una palabra que aparece en el texto de esa fase. Usa "cifra" para mostrar en grande la cifra clave del dato imposible y del ahorro; "movil" para la app de pedidos, el extracto con lo gastado o (solo donde se menciona Saveout) la pantalla de Saveout; bolsas para mostrar pedidos que se acumulan o desaparecen.
 """
 
 def check_calc(c):
@@ -155,8 +155,8 @@ def validate(d):
     text = " ".join(b["texto"] for b in d["beats"]); n = len(text.split())
     if not F["words"][0] <= n <= F["words"][1]: errs.append(f"{n} palabras (tienen que ser {F['words'][0]}-{F['words'][1]})")
     for b in d["beats"]:
-        if ("pausa" in b["texto"].lower()) != (b["fase"] == F["pausa"]):
-            errs.append(f"'Pausa' tiene que ir solo en la fase {F['pausa']}" if F["pausa"] else "no se puede decir 'Pausa' en este formato")
+        if ("saveout" in b["texto"].lower()) != (b["fase"] == F["pausa"]):
+            errs.append(f"'Saveout' tiene que ir solo en la fase {F['pausa']}" if F["pausa"] else "no se puede decir 'Saveout' en este formato")
     gp = d["beats"][0]["planos"] if d["beats"] else []
     if gp and (gp[0]["tipo"] in ("ordenador", "camina", "general", "tele", "bolsas_desaparecen") or not any(p["tipo"] in ("cara", "cifra") and p["expresion"] in ("susto", "preocupada") for p in gp)):
         errs.append('el avance del principio (dato_imposible) tiene que abrir con la acción clave o la cara, e incluir un plano "cara" o "cifra" con expresión "susto" o "preocupada"')

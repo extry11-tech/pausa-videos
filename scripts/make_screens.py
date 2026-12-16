@@ -83,9 +83,9 @@ fitc(d, 330, str(n_orders), 190, INK); center(d, 540, T["n_orders"], font(40, "S
 d.rounded_rectangle((40, 660, W - 40, 900), 30, fill=(255, 238, 235))
 center(d, 690, T["spent"], font(36, "SemiBold"), CORAL); fitc(d, 750, money(spent), 110, CORAL)
 im.save(os.path.join(OUT, "screen_history.png"))
-# 3. Pausa challenge
+# 3. Saveout challenge
 im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im); status(d)
-center(d, 110, "pausa", font(56, "ExtraBold"), INK); center(d, 250, T["challenge"], font(36, "SemiBold"), MUTED)
+center(d, 110, "Saveout", font(56, "ExtraBold"), INK); center(d, 250, T["challenge"], font(36, "SemiBold"), MUTED)
 fitc(d, 330, f"{m_from} → {m_to}", 150, INK); center(d, 510, T["per_month"], font(40, "SemiBold"), MUTED)
 d.rounded_rectangle((60, 640, W - 60, 676), 18, fill=(225, 224, 218)); d.rounded_rectangle((60, 640, 60 + (W - 120) * 0.35, 676), 18, fill=GREEN)
 center(d, 700, T["used"].format(m=m_to), font(30, "Medium"), MUTED)
@@ -93,9 +93,9 @@ d.rounded_rectangle((40, 800, W - 40, 980), 30, fill=(228, 245, 236))
 center(d, 825, T["est"], font(34, "SemiBold"), GREEN); fitc(d, 875, f"{money(saving_year / 12)} {T['mo']}", 64, GREEN)
 d.rounded_rectangle((40, H - 220, W - 40, H - 110), 55, fill=INK); center(d, H - 195, T["log"], font(40, "Bold"), (255, 255, 255))
 im.save(os.path.join(OUT, "screen_reto.png"))
-# 4. Pausa saving
+# 4. Saveout saving
 im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im); status(d)
-center(d, 110, "pausa", font(56, "ExtraBold"), INK); center(d, 300, T["saved_year"], font(40, "SemiBold"), MUTED)
+center(d, 110, "Saveout", font(56, "ExtraBold"), INK); center(d, 300, T["saved_year"], font(40, "SemiBold"), MUTED)
 fitc(d, 390, money(saving_year), 122, GREEN); center(d, 580, T["still"], font(40, "SemiBold"), INK)
 for i, h in enumerate((120, 180, 240, 300, 360, 420)):
     x = 90 + i * 75; d.rounded_rectangle((x, 1080 - h, x + 50, 1080), 12, fill=GREEN if i == 5 else (190, 225, 205))

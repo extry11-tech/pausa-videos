@@ -30,10 +30,10 @@ jobs:
         run: |
           MARKETS="${{ inputs.market }}"; [ -z "$MARKETS" ] && MARKETS="any"; COUNT="${{ inputs.count }}"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            # nightly: only top up when fewer than 4 scripts are waiting for a video (one per country)
-            PENDING=$(python -c "import os;d=set(open('pausa/producidos.txt').read().split()) if os.path.exists('pausa/producidos.txt') else set();print(sum(1 for f in os.listdir('pausa/guiones') if f.endswith('.json') and f[:-5] not in d))")
-            echo "pendientes: $PENDING"; [ "$PENDING" -ge 4 ] && exit 0
-            MARKETS="ES,MX,US,UK"; COUNT=1
+            # nightly: only US scripts now (Saveout); top up when fewer than 3 are waiting for a video
+            PENDING=$(python scripts/next_guion.py --count)
+            echo "pendientes: $PENDING"; [ "$PENDING" -ge 3 ] && exit 0
+            MARKETS="US"; COUNT=$((3 - PENDING))
           fi
           for i in $(seq 1 ${COUNT:-1}); do
             for M in $(echo "$MARKETS" | tr ',' ' '); do
