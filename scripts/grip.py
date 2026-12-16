@@ -10,6 +10,7 @@ TILT = 52                   # hand across the back of the phone: fingers point u
 PALM_OFF = 0.032            # palm to phone back (m)
 SLIDE = 0.062               # wrist to phone centre along the fingers (m)
 SIDE_OFF = -0.011           # phone centre shift towards the pinky (m)
+LOWER = 0.025               # hand holds the lower part of the phone: wrist this much further down the phone's y (m)
 _cache = {}
 
 def _local_axes(arm, side):
@@ -31,7 +32,7 @@ def grip_matrices(arm, side, phone_m):
     R = phone_m.to_3x3().normalized(); x, y, z = R.col[0], R.col[1], R.col[2]; c = phone_m.translation
     sgn = 1 if side == "R" else -1
     a = math.radians(TILT); d = (y * math.cos(a) - x * math.sin(a) * sgn).normalized(); n = z   # diagonal across the back, palm behind it
-    head = c - d * SLIDE - n * PALM_OFF + x * (-SIDE_OFF * sgn)
+    head = c - d * SLIDE - n * PALM_OFF + x * (-SIDE_OFF * sgn) - y * LOWER
     yl, nl, _ = _local_axes(arm, side)
     Rw = _frame(d, n) @ _frame(yl, nl).inverted()
     return Rw, head
@@ -55,5 +56,5 @@ def phone_from_hand(arm, side, upd):
     d = Rw @ yl; n = Rw @ nl; sgn = 1 if side == "R" else -1; a = math.radians(TILT)
     z = n; xd = d.cross(z)                             # undo the diagonal: rotate d back by TILT around the screen normal
     y = (d * math.cos(a) + xd * math.sin(a) * sgn).normalized(); x = y.cross(z)
-    c = Mw.translation + d * SLIDE + n * PALM_OFF + x * (SIDE_OFF * sgn)
+    c = Mw.translation + d * SLIDE + n * PALM_OFF + x * (SIDE_OFF * sgn) + y * LOWER
     return Matrix.Translation(c) @ Matrix((x, y, z)).transposed().to_4x4()
