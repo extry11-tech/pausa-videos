@@ -125,6 +125,10 @@ for take in range(1, 5):
     if n >= 3:
         heard = cut_preamble(heard, n); n = preamble(heard)
         if n >= 3 and take < 4: print(f"take {take}: instruction still audible, new take", flush=True); continue
+    # Whisper can skip speech that is not in the script (the TTS reading its instruction mid-take): it then stretches
+    # one word over that stretch, and the captions freeze on it. A real word never lasts this long: new take.
+    longest = max((h[2] - h[1] for h in heard), default=0)
+    if longest > 1.3 and take < 4: print(f"take {take}: a word lasts {longest:.1f}s (unscripted speech), new take", flush=True); continue
     B = [norm(h[0]) for h in heard]
     ok = sum(b.size for b in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks()) / len(A)
     print(f"take {take}: Whisper understood {ok:.0%} of the script", flush=True)
