@@ -1,0 +1,146 @@
+{
+ "titulo": "Game Night Food Delivery Cost",
+ "protagonista": "Jake",
+ "personaje": "hombre",
+ "situacion": "Ordering delivery every time there is a game or show on TV",
+ "supuestos": "$35 per takeout order including fees and tip, 2 orders per week",
+ "cuentas": [
+  {
+   "nombre": "annual_spending",
+   "operacion": "35*2*52",
+   "resultado": 3640
+  },
+  {
+   "nombre": "total_orders",
+   "operacion": "2*52",
+   "resultado": 104
+  },
+  {
+   "nombre": "annual_savings",
+   "operacion": "35*1*52",
+   "resultado": 1820
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Jake spent three thousand six hundred forty dollars just watching sports on his couch.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Jake",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$3,640",
+     "quien": "protagonista",
+     "rotulo": "Game night takeout"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "watching",
+     "expresion": "neutral",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every Sunday football game meant wings and pizza with heavy delivery fees.",
+   "planos": [
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Every",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "wings",
+     "expresion": "contenta",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "When he checked his card, he had ordered one hundred four times.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "When",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "104 orders",
+     "quien": "protagonista",
+     "rotulo": "Takeout orders"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "one",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "With Saveout, he challenged himself to skip one delivery a week, saving one thousand eight hundred twenty dollars.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "With",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "cifra": "Save 1 order/week",
+     "quien": "protagonista",
+     "rotulo": "Saveout Challenge"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "saving",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "cifra": "$1,820",
+     "quien": "protagonista",
+     "rotulo": "Annual savings"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "twenty",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now game nights taste better, and his savings won.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Game night delivery fees add up fast without you noticing. Cut back just one order a week and keep the cash. #moneyhacks #budgeting #gamenight #savemoney #takeout",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "La noche de serie o de partido que siempre acaba en pedido",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-16",
+ "texto": "Jake spent three thousand six hundred forty dollars just watching sports on his couch. Every Sunday football game meant wings and pizza with heavy delivery fees. When he checked his card, he had ordered one hundred four times. With Saveout, he challenged himself to skip one delivery a week, saving one thousand eight hundred twenty dollars. Now game nights taste better, and his savings won."
+}
