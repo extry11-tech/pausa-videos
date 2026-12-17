@@ -1,0 +1,189 @@
+{
+ "titulo": "The Post-Workout Habit That Cost Thousands",
+ "protagonista": "Marcus",
+ "personaje": "hombre",
+ "situacion": "Coming home late and exhausted from the gym and ordering delivery dinner",
+ "supuestos": "3 delivery orders per week at $38 each (including meal, service fee, and tip)",
+ "cuentas": [
+  {
+   "nombre": "Weekly takeout cost",
+   "operacion": "38*3",
+   "resultado": 114
+  },
+  {
+   "nombre": "Annual takeout spending",
+   "operacion": "38*3*52",
+   "resultado": 5928
+  },
+  {
+   "nombre": "Annual savings reducing two orders weekly",
+   "operacion": "38*2*52",
+   "resultado": 3952
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Marcus burned five thousand nine hundred twenty-eight dollars just by working out.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Marcus",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "five",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$5,928",
+     "rotulo": "Spent on post-gym food"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "dollars",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every Tuesday and Thursday night, he walked back exhausted from the gym after eight. Too drained to cook, he opened his empty fridge, collapsed on the couch, and tapped for a quick warm bowl. Between delivery fees and tips, each meal was thirty-eight dollars, repeating three nights a week without him noticing.",
+   "planos": [
+    {
+     "tipo": "camina",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "exhausted",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "opened",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "tapped",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$38",
+     "rotulo": "Order total",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "Between",
+     "expresion": "contenta",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "repeating",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Looking at his credit card statement one Sunday, the yearly food delivery total hit him.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Looking",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$5,928",
+     "rotulo": "Takeout statement",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "yearly",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Marcus decided to meal prep grilled chicken twice a week and only order takeout on Friday nights.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "Marcus",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "twice",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "order",
+     "expresion": "contenta",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Tracking his weekly progress with Saveout, Marcus saves three thousand nine hundred fifty-two dollars every year.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Tracking",
+     "expresion": "contenta",
+     "lugar": "salon",
+     "cifra": "$3,952",
+     "rotulo": "Saveout challenge savings",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Marcus",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$3,952",
+     "rotulo": "Saved per year"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Ordering food after the gym feels harmless until you see the yearly number. Track your orders and save thousands with Saveout. #Saveout #MealPrep #MoneySavingTips #FitnessRoutine #BudgetHacks",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "historia",
+ "tema": "Llegar tarde de entrenar y pedir algo \"rápido\"",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-17",
+ "texto": "Marcus burned five thousand nine hundred twenty-eight dollars just by working out. Every Tuesday and Thursday night, he walked back exhausted from the gym after eight. Too drained to cook, he opened his empty fridge, collapsed on the couch, and tapped for a quick warm bowl. Between delivery fees and tips, each meal was thirty-eight dollars, repeating three nights a week without him noticing. Looking at his credit card statement one Sunday, the yearly food delivery total hit him. Marcus decided to meal prep grilled chicken twice a week and only order takeout on Friday nights. Tracking his weekly progress with Saveout, Marcus saves three thousand nine hundred fifty-two dollars every year."
+}

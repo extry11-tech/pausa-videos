@@ -1,0 +1,174 @@
+{
+ "titulo": "The Hidden Cost of Daily Office Lunch Delivery",
+ "protagonista": "Mark",
+ "personaje": "hombre",
+ "situacion": "Ordering delivery lunch to his office desk every workday instead of bringing food from home",
+ "supuestos": "$20 per lunch delivery (including fees and tip), ordered 4 times a week for 52 weeks",
+ "cuentas": [
+  {
+   "nombre": "Coste anual pedidos comida oficina",
+   "operacion": "20*4*52",
+   "resultado": 4160
+  },
+  {
+   "nombre": "Ahorro al cocinar dos dias a la semana",
+   "operacion": "20*2*52",
+   "resultado": 2080
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Mark was spending four thousand one hundred sixty dollars a year just on lunch delivered to his office desk.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Mark",
+     "expresion": "susto",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "four",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "cifra": "$4,160",
+     "quien": "protagonista",
+     "rotulo": "annual office lunch cost"
+    },
+    {
+     "tipo": "ordenador",
+     "empieza_en": "just",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every weekday noon he skipped meal prep and tapped a delivery app for salads burgers and bowls.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Every",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "tapped",
+     "expresion": "contenta",
+     "lugar": "oficina",
+     "cifra": "$20.00",
+     "rotulo": "lunch order total",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "salads",
+     "expresion": "contenta",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "When he checked his bank app those twenty dollar daily orders added up fast.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "When",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "cifra": "$4,160",
+     "rotulo": "yearly lunch summary",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "those",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "added",
+     "expresion": "susto",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Instead of ordering daily Mark started bringing leftovers twice a week and cut two orders.",
+   "planos": [
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "Instead",
+     "expresion": "contenta",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "bringing",
+     "expresion": "feliz",
+     "lugar": "oficina",
+     "cifra": "-2 orders/week",
+     "rotulo": "Saveout monthly goal",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "cut",
+     "expresion": "aliviada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "He kept enjoying delivery treats while saving two thousand eighty dollars effortlessly.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "He",
+     "expresion": "feliz",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "saving",
+     "expresion": "feliz",
+     "lugar": "oficina",
+     "cifra": "$2,080",
+     "quien": "protagonista",
+     "rotulo": "saved per year"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "dollars",
+     "expresion": "feliz",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Ordering lunch to your office desk every day adds up faster than you think. See how cutting just two delivery orders a week can save you over $2,000 a year! #MoneyTips #WorkplaceLunch #Budgeting #SaveMoney #LunchIdeas",
+ "hora": "dia",
+ "reparto": [],
+ "formato": "sin_app",
+ "tema": "Comer en la oficina pidiendo cada día en vez de llevar táper",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.5-flash",
+ "fecha": "2026-12-17",
+ "texto": "Mark was spending four thousand one hundred sixty dollars a year just on lunch delivered to his office desk. Every weekday noon he skipped meal prep and tapped a delivery app for salads burgers and bowls. When he checked his bank app those twenty dollar daily orders added up fast. Instead of ordering daily Mark started bringing leftovers twice a week and cut two orders. He kept enjoying delivery treats while saving two thousand eighty dollars effortlessly."
+}

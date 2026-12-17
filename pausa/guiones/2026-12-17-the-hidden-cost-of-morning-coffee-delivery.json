@@ -1,0 +1,194 @@
+{
+ "titulo": "The Hidden Cost of Morning Coffee Delivery",
+ "protagonista": "Sarah",
+ "personaje": "mujer",
+ "situacion": "Ordering iced lattes and breakfast sandwiches every morning before remote work meetings.",
+ "supuestos": "An iced latte and breakfast sandwich delivery averages $20 including fees and tip, ordered 4 mornings a week.",
+ "cuentas": [
+  {
+   "nombre": "Weekly breakfast delivery spend",
+   "operacion": "20*4",
+   "resultado": 80
+  },
+  {
+   "nombre": "Yearly breakfast delivery spend",
+   "operacion": "20*4*52",
+   "resultado": 4160
+  },
+  {
+   "nombre": "Yearly savings by ordering once a week",
+   "operacion": "20*3*52",
+   "resultado": 3120
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Sarah spent four thousand one hundred sixty dollars just getting morning coffee and breakfast delivered.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Sarah",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "four",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$4,160",
+     "quien": "protagonista",
+     "rotulo": "Breakfast delivery"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "just",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every morning before remote work, Sarah opened her completely empty fridge. Too rushed to brew coffee before meetings, ordering an iced latte and warm bagel cost twenty dollars. Delivery drivers pulled up to her front door four mornings every single week. Soon, greasy brown paper bags piled up across her kitchen counter.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Too",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "ordering",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "cifra": "$20",
+     "rotulo": "Latte & Bagel",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "Delivery",
+     "expresion": "neutral",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Soon",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "While reviewing her bank statement one evening, she added up the breakfast orders and froze in shock.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "While",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$4,160",
+     "rotulo": "Yearly breakfast orders",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "she",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "and",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$4,160",
+     "quien": "protagonista",
+     "rotulo": "Total spent"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Sarah decided to brew coffee at home and meal prep sandwiches, keeping delivery only for Friday mornings.",
+   "planos": [
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "Sarah",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "and",
+     "expresion": "contenta",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "keeping",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "With Saveout tracking her monthly challenge, she easily saved three thousand one hundred twenty dollars.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "With",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$3,120",
+     "rotulo": "Saveout Challenge",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "she",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$3,120",
+     "quien": "protagonista",
+     "rotulo": "Saved in one year"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "twenty",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "That daily iced latte and breakfast sandwich before work adds up faster than you think. See how cutting back without quitting can save thousands. #Saveout #RemoteWork #MorningRoutine #MoneySavingHacks #FoodDelivery",
+ "hora": "dia",
+ "reparto": [],
+ "formato": "historia",
+ "tema": "El desayuno y el café a domicilio antes de empezar a teletrabajar",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-17",
+ "texto": "Sarah spent four thousand one hundred sixty dollars just getting morning coffee and breakfast delivered. Every morning before remote work, Sarah opened her completely empty fridge. Too rushed to brew coffee before meetings, ordering an iced latte and warm bagel cost twenty dollars. Delivery drivers pulled up to her front door four mornings every single week. Soon, greasy brown paper bags piled up across her kitchen counter. While reviewing her bank statement one evening, she added up the breakfast orders and froze in shock. Sarah decided to brew coffee at home and meal prep sandwiches, keeping delivery only for Friday mornings. With Saveout tracking her monthly challenge, she easily saved three thousand one hundred twenty dollars."
+}
