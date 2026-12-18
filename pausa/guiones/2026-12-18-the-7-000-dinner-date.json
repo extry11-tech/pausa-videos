@@ -1,0 +1,192 @@
+{
+ "titulo": "The $7,000 Dinner Date",
+ "protagonista": "Sarah",
+ "personaje": "mujer",
+ "situacion": "Coming home late from the office and ordering delivery with her partner because they are too tired to cook.",
+ "supuestos": "$50 per delivery for two people, 3 times per week.",
+ "cuentas": [
+  {
+   "nombre": "Yearly delivery cost",
+   "operacion": "3*50*52",
+   "resultado": 7800
+  },
+  {
+   "nombre": "Monthly delivery cost",
+   "operacion": "13*50",
+   "resultado": 650
+  },
+  {
+   "nombre": "Annual savings",
+   "operacion": "2*50*52",
+   "resultado": 5200
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "This couple is literally eating seven thousand eight hundred dollars every year.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "This",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "seven",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$7,800",
+     "quien": "protagonista",
+     "rotulo": "YEARLY DELIVERY"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "dollars",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Sarah gets home at seven p.m. from the office. The fridge is empty, and her husband is scrolling through menus. They order Thai food on Tuesday, fresh sushi on Wednesday, and burgers by Thursday night.",
+   "planos": [
+    {
+     "tipo": "camina",
+     "empieza_en": "Sarah",
+     "expresion": "neutral",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "The",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "is",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$50",
+     "quien": "protagonista",
+     "rotulo": "DINNER FOR TWO"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "Thai",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "fresh",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "burgers",
+     "expresion": "neutral",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "When they checked their bank statement, they realized these three casual nights were costing them over six hundred fifty dollars a month.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "checked",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$650",
+     "quien": "protagonista",
+     "rotulo": "BANK STATEMENT"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "realized",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$650",
+     "quien": "protagonista",
+     "rotulo": "MONTHLY TOTAL"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "six",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "pareja"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Now, they prep meals on Sunday and only order out on Fridays.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "prep",
+     "expresion": "contenta",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "only",
+     "expresion": "aliviada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Saving five thousand two hundred dollars a year was actually much easier than deciding what to eat.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "five",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$5,200",
+     "quien": "protagonista",
+     "rotulo": "TOTAL SAVED"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "was",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "deciding",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Stop letting your weeknight fatigue drain your bank account! 🥡💸 See how Sarah and her partner saved thousands by making one simple change. #Saveout #MealPrep #SaveMoney #DeliveryFees #BudgetingTips",
+ "hora": "noche",
+ "reparto": [
+  "pareja"
+ ],
+ "formato": "sin_app",
+ "tema": "Pedir para dos en pareja entre semana porque ninguno quiere cocinar",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3-flash-preview",
+ "fecha": "2026-12-18",
+ "texto": "This couple is literally eating seven thousand eight hundred dollars every year. Sarah gets home at seven p.m. from the office. The fridge is empty, and her husband is scrolling through menus. They order Thai food on Tuesday, fresh sushi on Wednesday, and burgers by Thursday night. When they checked their bank statement, they realized these three casual nights were costing them over six hundred fifty dollars a month. Now, they prep meals on Sunday and only order out on Fridays. Saving five thousand two hundred dollars a year was actually much easier than deciding what to eat."
+}
