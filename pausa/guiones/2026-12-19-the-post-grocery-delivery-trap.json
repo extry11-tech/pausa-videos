@@ -1,0 +1,149 @@
+{
+ "titulo": "The Post-Grocery Delivery Trap",
+ "protagonista": "Marcus",
+ "personaje": "hombre",
+ "situacion": "Ordering takeout right after buying groceries because he is exhausted from shopping and unpacking",
+ "supuestos": "$40 per takeout order (meal, delivery fees, service fees, and tip), ordered once a week every Sunday after grocery shopping (52 weeks a year).",
+ "cuentas": [
+  {
+   "nombre": "Annual takeout spend after groceries",
+   "operacion": "40*52",
+   "resultado": 2080
+  },
+  {
+   "nombre": "Annual savings cooking on Sundays",
+   "operacion": "40*26",
+   "resultado": 1040
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Marcus spent two thousand eighty dollars on delivery with a fridge full of groceries.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Marcus",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$2,080",
+     "quien": "protagonista",
+     "rotulo": "Spent on takeout"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "delivery",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "fridge",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every Sunday, after hauling bags from the store, cooking felt impossible, so he tapped his phone.",
+   "planos": [
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "cooking",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "tapped",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "cifra": "$40",
+     "rotulo": "Takeout app",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Checking his bank app, forty dollars every single weekend had quietly drained his account.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Checking",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$40",
+     "rotulo": "Weekly takeout",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "quietly",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "He set a challenge on Saveout to cook on Sundays, saving one thousand forty dollars.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "He",
+     "expresion": "contenta",
+     "lugar": "cocina",
+     "cifra": "$1,040",
+     "rotulo": "Saveout challenge",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "saving",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now he actually eats what he buys, and delivery is just a weekend treat.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "delivery",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Buying groceries just to order takeout hours later? It costs more than you realize. #Saveout #MealPrep #SaveMoney #FoodDelivery #BudgetHacks",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "Pedir después de hacer la compra porque da pereza cocinar lo comprado",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-19",
+ "texto": "Marcus spent two thousand eighty dollars on delivery with a fridge full of groceries. Every Sunday, after hauling bags from the store, cooking felt impossible, so he tapped his phone. Checking his bank app, forty dollars every single weekend had quietly drained his account. He set a challenge on Saveout to cook on Sundays, saving one thousand forty dollars. Now he actually eats what he buys, and delivery is just a weekend treat."
+}
