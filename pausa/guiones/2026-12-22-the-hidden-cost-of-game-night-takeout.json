@@ -1,0 +1,170 @@
+{
+ "titulo": "The Hidden Cost of Game Night Takeout",
+ "protagonista": "David",
+ "personaje": "hombre",
+ "situacion": "Ordering delivery every weekend when friends visit instead of cooking.",
+ "supuestos": "Group delivery order for hosting costs $75 once a week (52 weeks a year). Reducing delivery by 2 orders per month (24 orders a year) saves $1,800.",
+ "cuentas": [
+  {
+   "nombre": "Annual takeout hosting",
+   "operacion": "75*52",
+   "resultado": 3900
+  },
+  {
+   "nombre": "Annual savings",
+   "operacion": "75*24",
+   "resultado": 1800
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Hosting friends cost David three thousand nine hundred dollars in takeout.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Hosting",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "David",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$3,900",
+     "quien": "protagonista",
+     "rotulo": "Annual takeout"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "dollars",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every weekend the delivery driver knocked on his door with dinner. David brought massive takeout bags straight to the living room couch.",
+   "planos": [
+    {
+     "tipo": "puerta",
+     "empieza_en": "Every",
+     "expresion": "neutral",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "David",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$75",
+     "rotulo": "Weekend delivery",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "takeout",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Seventy-five dollars each weekend quietly turned into three thousand nine hundred dollars a year just for hosting.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Seventy-five",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$75",
+     "rotulo": "Per weekend"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "turned",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$3,900",
+     "rotulo": "Total hosting spent"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "He switched to easy oven snacks and cut delivery to twice a month, saving one thousand eight hundred dollars.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "He",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "and",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "saving",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "cifra": "$1,800",
+     "rotulo": "Annual savings"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "eight",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "His guests still loved the food, and his wallet finally got a break.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "His",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "and",
+     "expresion": "contenta",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Hosting friends doesn't have to cost thousands in takeout fees. Here is how small habits make a huge difference. #budgeting #moneysavingtips #hosting #personalfinance #delivery",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "sin_app",
+ "tema": "Pedir cuando hay visita en casa en lugar de cocinar",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-22",
+ "texto": "Hosting friends cost David three thousand nine hundred dollars in takeout. Every weekend the delivery driver knocked on his door with dinner. David brought massive takeout bags straight to the living room couch. Seventy-five dollars each weekend quietly turned into three thousand nine hundred dollars a year just for hosting. He switched to easy oven snacks and cut delivery to twice a month, saving one thousand eight hundred dollars. His guests still loved the food, and his wallet finally got a break."
+}

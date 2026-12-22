@@ -1,0 +1,202 @@
+{
+ "titulo": "The Tiredness Tax",
+ "protagonista": "James",
+ "personaje": "hombre",
+ "situacion": "James and his wife order expensive takeout three times a week because they are too exhausted to cook after work.",
+ "supuestos": "$50 per delivery order including fees and tips, three times per week.",
+ "cuentas": [
+  {
+   "nombre": "Weekly cost",
+   "operacion": "50*3",
+   "resultado": 150
+  },
+  {
+   "nombre": "Yearly total",
+   "operacion": "150*52",
+   "resultado": 7800
+  },
+  {
+   "nombre": "Monthly savings",
+   "operacion": "50*8",
+   "resultado": 400
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "James spent seven thousand eight hundred dollars just because he was tired after work.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "James",
+     "expresion": "susto",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "thousand",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "cifra": "$7,800",
+     "quien": "protagonista",
+     "rotulo": "Total spent"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "dollars",
+     "expresion": "susto",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "It is eight PM. James leaves his office, exhausted. He walks home, dreading his empty fridge. He knows the kitchen is bare. When he finally opens his heavy front door, his wife, Sarah, is just as drained. They feel they deserve a treat. They sit on the couch and order a fifty-dollar dinner. This happens every Tuesday, Thursday, and Sunday. Bags of takeout pile up in the kitchen as the weeks pass, and the cost of convenience quietly drains their savings.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "It",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "He",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "empty",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "When",
+     "expresion": "neutral",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "Sarah",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "feel",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "order",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$50.00",
+     "rotulo": "Food Delivery",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Tuesday",
+     "expresion": "neutral",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "cost",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$7,800",
+     "quien": "protagonista",
+     "rotulo": "Yearly Total"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "While checking his bank app, James sees the terrifying yearly total. His jaw drops.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "While",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$7,800",
+     "rotulo": "Takeout History",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "sees",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "They decide to meal prep on Sundays and only enjoy a delivery on Friday nights.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "They",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "enjoy",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "James saved four hundred dollars this month using Saveout to track his progress.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "James",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "cifra": "$400",
+     "quien": "protagonista",
+     "rotulo": "Monthly Savings"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "Saveout",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "Goal met!",
+     "rotulo": "Saveout",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Is your 'I deserve it' dinner costing you thousands? 🥡💸 Stop the drain and start saving with a simple plan. #savingsgoals #foodie #budgeting #Saveout #mealprep",
+ "hora": "noche",
+ "reparto": [
+  "pareja"
+ ],
+ "formato": "historia",
+ "tema": "El \"me lo merezco\" después de un día duro",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3-flash-preview",
+ "fecha": "2026-12-22",
+ "texto": "James spent seven thousand eight hundred dollars just because he was tired after work. It is eight PM. James leaves his office, exhausted. He walks home, dreading his empty fridge. He knows the kitchen is bare. When he finally opens his heavy front door, his wife, Sarah, is just as drained. They feel they deserve a treat. They sit on the couch and order a fifty-dollar dinner. This happens every Tuesday, Thursday, and Sunday. Bags of takeout pile up in the kitchen as the weeks pass, and the cost of convenience quietly drains their savings. While checking his bank app, James sees the terrifying yearly total. His jaw drops. They decide to meal prep on Sundays and only enjoy a delivery on Friday nights. James saved four hundred dollars this month using Saveout to track his progress."
+}
