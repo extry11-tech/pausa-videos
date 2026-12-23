@@ -1,0 +1,152 @@
+{
+ "titulo": "The Late-Night Study Bill",
+ "protagonista": "Jake",
+ "personaje": "hombre",
+ "situacion": "Jake orders expensive delivery every time he stays up late studying for his exams.",
+ "supuestos": "$30 per order including fees and tips, ordered 3 times a week.",
+ "cuentas": [
+  {
+   "nombre": "Yearly total",
+   "operacion": "30*3*52",
+   "resultado": 4680
+  },
+  {
+   "nombre": "Monthly savings",
+   "operacion": "30*8",
+   "resultado": 240
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Jake spent four thousand six hundred eighty dollars on late-night snacks while studying.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Jake",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "thousand",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$4,680",
+     "quien": "protagonista",
+     "rotulo": "YEARLY TOTAL"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "late-night",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "cifra": "$4,680",
+     "rotulo": "ORDER HISTORY",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "He is grinding for his exams, the fridge is empty, and those delivery apps are just too easy.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "He",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "fridge",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "apps",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "rotulo": "BURRITO APP",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "But ordering three times a week adds up to thirty dollars every single night.",
+   "planos": [
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "But",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "thirty",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$30",
+     "quien": "protagonista",
+     "rotulo": "PER ORDER"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Now Jake uses Saveout to limit himself to one order a week, saving two hundred forty dollars monthly.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Now",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "rotulo": "SAVEOUT GOAL",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "limit",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "saving",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "cifra": "$240",
+     "quien": "protagonista",
+     "rotulo": "MONTHLY SAVINGS"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "He finally passed the bar exam with a full wallet.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "He",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Jake was blowing his budget on late-night burritos while studying for his exams. Saveout helped him track his habits and save $240 every month! #savingmoney #collegelife #delivery #productivity #saveout",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "El antojo de madrugada estudiando o trabajando hasta tarde",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3-flash-preview",
+ "fecha": "2026-12-23",
+ "texto": "Jake spent four thousand six hundred eighty dollars on late-night snacks while studying. He is grinding for his exams, the fridge is empty, and those delivery apps are just too easy. But ordering three times a week adds up to thirty dollars every single night. Now Jake uses Saveout to limit himself to one order a week, saving two hundred forty dollars monthly. He finally passed the bar exam with a full wallet."
+}
