@@ -1,0 +1,230 @@
+{
+ "titulo": "The $20 Minimum Trap",
+ "protagonista": "David",
+ "personaje": "hombre",
+ "situacion": "Coming home late from work and adding unnecessary items to meet the minimum delivery requirement.",
+ "supuestos": "$25 per order plus $5 in unnecessary extras, three times a week.",
+ "cuentas": [
+  {
+   "nombre": "Total delivery spending",
+   "operacion": "25*3*52",
+   "resultado": 3900
+  },
+  {
+   "nombre": "Minimum order waste",
+   "operacion": "5*3*52",
+   "resultado": 780
+  },
+  {
+   "nombre": "Monthly savings",
+   "operacion": "25*2*4.33",
+   "resultado": 216
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "David spent three thousand nine hundred dollars last year on delivery because he hated paying for shipping.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "David",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$3,900",
+     "quien": "protagonista",
+     "rotulo": "Delivery Total"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "nine",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "delivery",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "rotulo": "History",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every Tuesday and Thursday, he finishes work late at the office and walks home exhausted. His fridge is always empty. He wants a fifteen-dollar burrito, but the app demands a twenty-dollar minimum for free delivery. To save five dollars on shipping, he adds a six-dollar side of guacamole he doesn't even want. He finally opens the front door for the food delivery driver and sits on his sofa to eat, he has spent thirty dollars including tips.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Every",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "walks",
+     "expresion": "neutral",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "is",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "a",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "twenty-dollar",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "rotulo": "$20 Minimum",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "guacamole",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "rotulo": "Guacamole +$6",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "opens",
+     "expresion": "neutral",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "general",
+     "empieza_en": "sits",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "eat",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "dollars",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$30",
+     "quien": "protagonista",
+     "rotulo": "Single Order"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "One night, he checked his bank app and realized those small extras cost him seven hundred eighty dollars a year.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "night",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "bank",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "rotulo": "Statement",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "seven",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$780",
+     "quien": "protagonista",
+     "rotulo": "Fees Waste"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Now, he keeps frozen meals for those late nights and only orders on Fridays.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Now",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "frozen",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "only",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "David tracks his progress with Saveout and saves two hundred sixteen dollars every month.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "David",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "rotulo": "Saveout Goals",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "two",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$216",
+     "quien": "protagonista",
+     "rotulo": "Monthly Savings"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Stop falling for the 'minimum order' trap! 🌯 Those extra sides add up to thousands. Save more with Saveout. #budgeting #delivery #savings #smartspender #saveout",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "historia",
+ "tema": "El pedido mínimo que obliga a añadir algo más cada vez",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3-flash-preview",
+ "fecha": "2026-12-27",
+ "texto": "David spent three thousand nine hundred dollars last year on delivery because he hated paying for shipping. Every Tuesday and Thursday, he finishes work late at the office and walks home exhausted. His fridge is always empty. He wants a fifteen-dollar burrito, but the app demands a twenty-dollar minimum for free delivery. To save five dollars on shipping, he adds a six-dollar side of guacamole he doesn't even want. He finally opens the front door for the food delivery driver and sits on his sofa to eat, he has spent thirty dollars including tips. One night, he checked his bank app and realized those small extras cost him seven hundred eighty dollars a year. Now, he keeps frozen meals for those late nights and only orders on Fridays. David tracks his progress with Saveout and saves two hundred sixteen dollars every month."
+}

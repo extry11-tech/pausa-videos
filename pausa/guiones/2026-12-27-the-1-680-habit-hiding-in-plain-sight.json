@@ -1,0 +1,135 @@
+{
+ "titulo": "The $1,680 Habit Hiding in Plain Sight",
+ "protagonista": "Tyler",
+ "personaje": "hombre",
+ "situacion": "Tapping 'reorder' on the same Thursday night burger without checking the total.",
+ "supuestos": "$35 per burger combo order (including delivery fee, service fees, and tip), ordered 4 times every month.",
+ "cuentas": [
+  {
+   "nombre": "Annual spend on Thursday burger orders",
+   "operacion": "35*4*12",
+   "resultado": 1680
+  },
+  {
+   "nombre": "Annual savings with Saveout challenge",
+   "operacion": "35*2*12",
+   "resultado": 840
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Tyler spent one thousand six hundred eighty dollars on the exact same takeout burger.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Tyler",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "thousand",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$1,680",
+     "quien": "protagonista",
+     "rotulo": "Yearly Burger Orders"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "exact",
+     "expresion": "neutral",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every Thursday night, Tyler tapped reorder without thinking. Minutes later, the doorbell rang with that familiar bag.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Every",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "rotulo": "Quick Reorder",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "Minutes",
+     "expresion": "neutral",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Checking his bank statement, he realized forty-eight identical charges added up to one thousand six hundred eighty dollars.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Checking",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "one",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$1,680",
+     "quien": "protagonista",
+     "rotulo": "48 Identical Orders"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "He set a monthly challenge on Saveout to order twice a month, saving eight hundred forty dollars a year.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "He",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "cifra": "$840",
+     "rotulo": "Monthly Savings Goal",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "saving",
+     "expresion": "aliviada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now he actually enjoys that burger twice as much.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "lugar": "salon"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Do you also have that one weekly takeout meal you reorder without even looking? See how much you could save with Saveout. #Saveout #TakeoutBudget #MoneySavingTips #PersonalFinance #FoodDelivery",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "Pedir el mismo plato del mismo sitio cada semana sin darse cuenta",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.7-flash",
+ "fecha": "2026-12-27",
+ "texto": "Tyler spent one thousand six hundred eighty dollars on the exact same takeout burger. Every Thursday night, Tyler tapped reorder without thinking. Minutes later, the doorbell rang with that familiar bag. Checking his bank statement, he realized forty-eight identical charges added up to one thousand six hundred eighty dollars. He set a monthly challenge on Saveout to order twice a month, saving eight hundred forty dollars a year. Now he actually enjoys that burger twice as much."
+}

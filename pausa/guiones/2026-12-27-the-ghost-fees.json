@@ -1,0 +1,170 @@
+{
+ "titulo": "The Ghost Fees",
+ "protagonista": "Mike",
+ "personaje": "hombre",
+ "situacion": "Coming home exhausted from the office with no food in the fridge.",
+ "supuestos": "$8 in combined delivery fees, service fees, and tips per order, 3 times a week.",
+ "cuentas": [
+  {
+   "nombre": "Annual delivery costs",
+   "operacion": "8*3*52",
+   "resultado": 1248
+  },
+  {
+   "nombre": "Annual savings by picking up twice a week",
+   "operacion": "8*2*52",
+   "resultado": 832
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Mike didn't realize he was paying one thousand two hundred forty-eight dollars just for delivery fees.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Mike",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "realize",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$1,248",
+     "quien": "protagonista",
+     "rotulo": "Annual Fees"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "paying",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "just",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "It starts with a long day at the office followed by an empty fridge. He is tired, so he taps his phone. Every time he orders a burger, he adds eight dollars in fees and tips.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "starts",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "empty",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "tired",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "phone",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$8.00",
+     "quien": "protagonista",
+     "rotulo": "Fees & Tips"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "burger",
+     "expresion": "contenta",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Three nights a week, those extra charges pile up. Mike checked his bank app and saw the truth: twelve hundred dollars spent on nothing but service fees.",
+   "planos": [
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "pile",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "app",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$1,248",
+     "quien": "protagonista",
+     "rotulo": "Total Fees"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Now, he picks up his food on his way home. That small change is keeping eight hundred dollars in his pocket.",
+   "planos": [
+    {
+     "tipo": "camina",
+     "empieza_en": "home",
+     "expresion": "neutral",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "keeping",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "cifra": "$832",
+     "quien": "protagonista",
+     "rotulo": "Annual Savings"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "pocket",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Those tiny fees really do add up.",
+   "planos": [
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "add",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Stop letting delivery fees eat your budget! 🍔💸 Save over $800 a year with one simple habit change. #Saveout #DeliveryFees #MoneySavingTips #Budgeting #USLife",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "sin_app",
+ "tema": "Los gastos de envío y servicio que se repiten en cada pedido",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3-flash-preview",
+ "fecha": "2026-12-27",
+ "texto": "Mike didn't realize he was paying one thousand two hundred forty-eight dollars just for delivery fees. It starts with a long day at the office followed by an empty fridge. He is tired, so he taps his phone. Every time he orders a burger, he adds eight dollars in fees and tips. Three nights a week, those extra charges pile up. Mike checked his bank app and saw the truth: twelve hundred dollars spent on nothing but service fees. Now, he picks up his food on his way home. That small change is keeping eight hundred dollars in his pocket. Those tiny fees really do add up."
+}
