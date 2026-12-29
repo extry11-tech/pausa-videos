@@ -1,0 +1,201 @@
+{
+ "titulo": "The Empty Fridge Trap",
+ "protagonista": "Michael",
+ "personaje": "hombre",
+ "situacion": "Returning from vacation to an empty kitchen leads to an expensive week of non-stop food delivery.",
+ "supuestos": "$55 per delivery for two people including fees and tip, 6 orders during the first week back, 3 orders per week normally.",
+ "cuentas": [
+  {
+   "nombre": "Annual delivery cost",
+   "operacion": "55*3*52",
+   "resultado": 8580
+  },
+  {
+   "nombre": "One week cost",
+   "operacion": "55*6",
+   "resultado": 330
+  },
+  {
+   "nombre": "Yearly savings",
+   "operacion": "8580/2",
+   "resultado": 4290
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Michael didn't realize that his empty fridge would cost him eight thousand five hundred eighty dollars a year.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Michael",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "empty",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "eight",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$8,580",
+     "quien": "protagonista",
+     "rotulo": "Annual delivery cost"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "dollars",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Returning from vacation Sunday night, the kitchen was bare. Exhausted, he turned on the TV and ordered sushi for fifty-five dollars. Monday, he worked late and ordered tacos. Tuesday was burgers. Wednesday, Thai food. Every night, a delivery driver arrived at the door. This fifty-five dollar habit became his new normal.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "Returning",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "Exhausted",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Monday",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "and",
+     "expresion": "neutral",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "Every",
+     "expresion": "neutral",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "fifty-five",
+     "expresion": "neutral",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "While checking his bank app on Friday, the total hit him: three hundred thirty dollars in six days.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "While",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$330.00",
+     "rotulo": "Weekly total",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "total",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$330",
+     "quien": "protagonista",
+     "rotulo": "6 days total"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "He and his wife decided to prep just three simple dinners on Sundays, cutting orders in half.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "He",
+     "expresion": "contenta",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "three",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "cutting",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now he saves four thousand two hundred ninety dollars a year by tracking his goal with Saveout.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$4,290",
+     "quien": "protagonista",
+     "rotulo": "Yearly Savings"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "tracking",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "Saveout",
+     "rotulo": "Goal reached!",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Stop letting an empty fridge drain your bank account. Michael saved over $4,000 a year just by cutting back on deliveries. #savingmoney #budgeting #fooddelivery #Saveout #mealprep",
+ "hora": "noche",
+ "reparto": [
+  "pareja"
+ ],
+ "formato": "historia",
+ "tema": "Volver de vacaciones con la nevera vacía y pedir toda la semana",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3-flash-preview",
+ "fecha": "2026-12-29",
+ "texto": "Michael didn't realize that his empty fridge would cost him eight thousand five hundred eighty dollars a year. Returning from vacation Sunday night, the kitchen was bare. Exhausted, he turned on the TV and ordered sushi for fifty-five dollars. Monday, he worked late and ordered tacos. Tuesday was burgers. Wednesday, Thai food. Every night, a delivery driver arrived at the door. This fifty-five dollar habit became his new normal. While checking his bank app on Friday, the total hit him: three hundred thirty dollars in six days. He and his wife decided to prep just three simple dinners on Sundays, cutting orders in half. Now he saves four thousand two hundred ninety dollars a year by tracking his goal with Saveout."
+}
