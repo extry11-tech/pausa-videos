@@ -1,0 +1,160 @@
+{
+ "titulo": "The Monday Cooking Myth",
+ "protagonista": "Ryan",
+ "personaje": "hombre",
+ "situacion": "Always delaying cooking on Monday due to work tiredness and ordering takeout instead",
+ "supuestos": "$35 per order (food, delivery fee, service fee, and tip), ordering 4 times a week",
+ "cuentas": [
+  {
+   "nombre": "Cost per week",
+   "operacion": "35*4",
+   "resultado": 140
+  },
+  {
+   "nombre": "Cost per year",
+   "operacion": "35*4*52",
+   "resultado": 7280
+  },
+  {
+   "nombre": "Savings per year",
+   "operacion": "35*3*52",
+   "resultado": 5460
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Ryan always promised he would cook on Monday, but that habit cost him seven thousand two hundred eighty dollars.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Ryan",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "cook",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "cifra": "$7,280",
+     "quien": "protagonista",
+     "rotulo": "Annual takeout spent"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "habit",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "seven",
+     "expresion": "susto",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every evening right after work, fatigue completely won. He opened up an empty fridge, placed a thirty-five dollar delivery order, and turned on the television while waiting.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "nevera",
+     "empieza_en": "opened",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "placed",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$35",
+     "quien": "protagonista",
+     "rotulo": "Takeout total with tip"
+    },
+    {
+     "tipo": "tele",
+     "empieza_en": "turned",
+     "expresion": "neutral",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "When checking his bank balance, he discovered ordering four times a week drained his budget.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "When",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "4 / week",
+     "quien": "protagonista",
+     "rotulo": "Weekly delivery order frequency"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "discovered",
+     "expresion": "susto",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "He set a goal to cook three extra nights, saving five thousand four hundred sixty dollars.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "He",
+     "expresion": "aliviada",
+     "lugar": "cocina",
+     "cifra": "$5,460",
+     "quien": "protagonista",
+     "rotulo": "Estimated annual savings goal"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "saving",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now Monday actually means a real home-cooked dinner.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Breaking the takeout cycle after work is easier than you think. Cut back on delivery and keep thousands in your pocket! #TakeoutSavings #FinancialGoals #BudgetingTips #SaveMoney",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "sin_app",
+ "tema": "El lunes \"empiezo a cocinar\" que nunca llega",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-30",
+ "texto": "Ryan always promised he would cook on Monday, but that habit cost him seven thousand two hundred eighty dollars. Every evening right after work, fatigue completely won. He opened up an empty fridge, placed a thirty-five dollar delivery order, and turned on the television while waiting. When checking his bank balance, he discovered ordering four times a week drained his budget. He set a goal to cook three extra nights, saving five thousand four hundred sixty dollars. Now Monday actually means a real home-cooked dinner."
+}

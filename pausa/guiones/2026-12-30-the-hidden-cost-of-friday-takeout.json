@@ -1,0 +1,151 @@
+{
+ "titulo": "The Hidden Cost of Friday Takeout",
+ "protagonista": "Jason",
+ "personaje": "hombre",
+ "situacion": "Pedir comida a domicilio todos los viernes al volver cansado del trabajo",
+ "supuestos": "$35 por pedido con gastos y propina, 1 pedido por semana (52 al año)",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual en un pedido de viernes a la semana",
+   "operacion": "35*52",
+   "resultado": 1820
+  },
+  {
+   "nombre": "Ahorro mensual recortando solo un pedido a la semana",
+   "operacion": "35*4",
+   "resultado": 140
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Jason spent one thousand eight hundred twenty dollars just because he was tired on Friday nights.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Jason",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$1,820",
+     "quien": "protagonista",
+     "rotulo": "Spent on Friday takeout"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "dollars",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "Friday",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$35",
+     "quien": "protagonista",
+     "rotulo": "1 order per week"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "After a long week, opening a delivery app on the couch was his easy fix.",
+   "planos": [
+    {
+     "tipo": "tele",
+     "empieza_en": "After",
+     "expresion": "neutral",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "delivery",
+     "expresion": "contenta",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Then he did the math: thirty-five dollars every single week adds up fast.",
+   "planos": [
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Then",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "thirty-five",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$35",
+     "quien": "protagonista",
+     "rotulo": "Per single order"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "adds",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "With Saveout, he set a challenge to skip just one delivery a week and saved one hundred forty dollars a month.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "With",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "cifra": "$140",
+     "quien": "protagonista",
+     "rotulo": "Monthly challenge"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "skip",
+     "expresion": "contenta",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "saved",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$1,820",
+     "quien": "protagonista",
+     "rotulo": "Yearly savings"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now Friday pizza night is homemade.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "lugar": "cocina"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Cutting back just one takeout order a week can save you over $1,800 a year without giving up good food. #Saveout #BudgetTips #MoneyHacks #SmartSavings #TakeoutHabits",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "Lo que se ahorra quitando solo un pedido por semana",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.6-flash",
+ "fecha": "2026-12-30",
+ "texto": "Jason spent one thousand eight hundred twenty dollars just because he was tired on Friday nights. After a long week, opening a delivery app on the couch was his easy fix. Then he did the math: thirty-five dollars every single week adds up fast. With Saveout, he set a challenge to skip just one delivery a week and saved one hundred forty dollars a month. Now Friday pizza night is homemade."
+}
