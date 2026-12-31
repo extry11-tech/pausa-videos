@@ -1,0 +1,239 @@
+{
+ "titulo": "The Desk Lunch Trap",
+ "protagonista": "David",
+ "personaje": "hombre",
+ "situacion": "Ordering takeout to the office every single workday instead of bringing lunch from home.",
+ "supuestos": "$25 per office lunch delivery with fees and tips, 4 times a week, 50 working weeks a year.",
+ "cuentas": [
+  {
+   "nombre": "single_order",
+   "operacion": "25",
+   "resultado": 25
+  },
+  {
+   "nombre": "monthly_spend",
+   "operacion": "25*4*4",
+   "resultado": 400
+  },
+  {
+   "nombre": "annual_spend",
+   "operacion": "25*4*50",
+   "resultado": 5000
+  },
+  {
+   "nombre": "annual_savings",
+   "operacion": "25*2*50",
+   "resultado": 2500
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "David spent five thousand dollars just ordering desk lunches this year.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "David",
+     "expresion": "susto",
+     "lugar": "oficina",
+     "cifra": "$5,000",
+     "quien": "protagonista",
+     "rotulo": "Desk Lunch Total"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "five",
+     "expresion": "susto",
+     "lugar": "oficina",
+     "cifra": "$5,000",
+     "quien": "protagonista",
+     "rotulo": "Annual Takeout"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "ordering",
+     "expresion": "susto",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every busy morning at work, packing lunch felt impossible. By noon at his desk, David tapped his phone to order a quick sandwich. With service fees and tips, each meal reached twenty-five dollars. Delivery bags kept piling up quietly around his workspace. Later, walking home through sunny afternoon streets, his wallet felt strangely light.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Every",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "packing",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "David",
+     "expresion": "neutral",
+     "lugar": "oficina",
+     "quien": "protagonista",
+     "rotulo": "Ordering Delivery"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "twenty-five",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "cifra": "$25",
+     "quien": "protagonista",
+     "rotulo": "Single Lunch"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "bags",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "camina",
+     "empieza_en": "walking",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "streets",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "At the kitchen table, his wife showed him their bank statement. Seeing four hundred dollars vanish on workday takeout every month shocked him completely.",
+   "planos": [
+    {
+     "tipo": "general",
+     "empieza_en": "At",
+     "expresion": "neutral",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "wife",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "pareja"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "bank",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$400",
+     "quien": "protagonista",
+     "rotulo": "Monthly Takeout"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "four",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$400",
+     "quien": "protagonista",
+     "rotulo": "Every Month"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "shocked",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "Instead of ordering four times weekly, David decided to prep easy lunches at home and order out only twice.",
+   "planos": [
+    {
+     "tipo": "nevera",
+     "empieza_en": "Instead",
+     "expresion": "neutral",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "David",
+     "expresion": "aliviada",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "come",
+     "empieza_en": "prep",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "order",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Tracking his challenge on Saveout, David saves two thousand five hundred dollars every year.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "Tracking",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "cifra": "$2,500",
+     "quien": "protagonista",
+     "rotulo": "Saveout Challenge"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "two",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "cifra": "$2,500",
+     "quien": "protagonista",
+     "rotulo": "Annual Savings"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "every",
+     "expresion": "feliz",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Those daily desk lunches cost way more than you think once delivery fees kick in. See how cutting back two orders a week adds up fast. #Saveout #MealPrep #OfficeLife #BudgetingTips #PersonalFinance",
+ "hora": "dia",
+ "reparto": [
+  "pareja"
+ ],
+ "formato": "historia",
+ "tema": "Comer en la oficina pidiendo cada día en vez de llevar táper",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2026-12-31",
+ "texto": "David spent five thousand dollars just ordering desk lunches this year. Every busy morning at work, packing lunch felt impossible. By noon at his desk, David tapped his phone to order a quick sandwich. With service fees and tips, each meal reached twenty-five dollars. Delivery bags kept piling up quietly around his workspace. Later, walking home through sunny afternoon streets, his wallet felt strangely light. At the kitchen table, his wife showed him their bank statement. Seeing four hundred dollars vanish on workday takeout every month shocked him completely. Instead of ordering four times weekly, David decided to prep easy lunches at home and order out only twice. Tracking his challenge on Saveout, David saves two thousand five hundred dollars every year."
+}
