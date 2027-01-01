@@ -1,0 +1,175 @@
+{
+ "titulo": "The Default Order",
+ "protagonista": "Marcus",
+ "personaje": "hombre",
+ "situacion": "Ordering the exact same pad thai every Tuesday night after late shift",
+ "supuestos": "$35 per order including tip and fees, 2 times every week, 52 weeks a year",
+ "cuentas": [
+  {
+   "nombre": "gasto_anual",
+   "operacion": "35*2*52",
+   "resultado": 3640
+  },
+  {
+   "nombre": "coste_pedido",
+   "operacion": "35",
+   "resultado": 35
+  },
+  {
+   "nombre": "ahorro_anual",
+   "operacion": "35*1*52",
+   "resultado": 1820
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Marcus spent three thousand six hundred forty dollars ordering the exact same takeout bowl.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Marcus",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$3,640",
+     "quien": "protagonista",
+     "rotulo": "Spent on the same order"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "forty",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsa_cae",
+     "empieza_en": "exact",
+     "expresion": "neutral",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every Tuesday and Thursday, he walked back exhausted after late office shifts. Too tired to cook, he tapped reorder without even looking at the screen.",
+   "planos": [
+    {
+     "tipo": "camina",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "calle",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "puerta",
+     "empieza_en": "Too",
+     "expresion": "neutral",
+     "lugar": "entrada",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "screen",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$35",
+     "rotulo": "Reorder again",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "Thirty-five dollars per bag, over one hundred times a year. Paper bags quietly took over his kitchen table.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Thirty-five",
+     "expresion": "susto",
+     "lugar": "cocina",
+     "cifra": "$35",
+     "quien": "protagonista",
+     "rotulo": "Per dinner"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "hundred",
+     "expresion": "preocupada",
+     "lugar": "cocina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Paper",
+     "expresion": "preocupada",
+     "lugar": "cocina"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "He challenged himself to cut just one delivery night a week. In twelve months, he kept one thousand eight hundred twenty dollars in his checking account.",
+   "planos": [
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "He",
+     "expresion": "contenta",
+     "lugar": "cocina"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "one",
+     "expresion": "contenta",
+     "lugar": "salon",
+     "cifra": "$1,820",
+     "quien": "protagonista",
+     "rotulo": "Saved this year"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "checking",
+     "expresion": "aliviada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "And that takeout order? It tastes way better now.",
+   "planos": [
+    {
+     "tipo": "come",
+     "empieza_en": "And",
+     "expresion": "feliz",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "better",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Do you also tap 'reorder' on autopilot after work? See how fast that default dinner adds up. #personalfinance #moneytok #deliveryapps #habits #moneysavingtips",
+ "hora": "noche",
+ "reparto": [],
+ "formato": "sin_app",
+ "tema": "Pedir el mismo plato del mismo sitio cada semana sin darse cuenta",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.8-flash",
+ "fecha": "2027-01-01",
+ "texto": "Marcus spent three thousand six hundred forty dollars ordering the exact same takeout bowl. Every Tuesday and Thursday, he walked back exhausted after late office shifts. Too tired to cook, he tapped reorder without even looking at the screen. Thirty-five dollars per bag, over one hundred times a year. Paper bags quietly took over his kitchen table. He challenged himself to cut just one delivery night a week. In twelve months, he kept one thousand eight hundred twenty dollars in his checking account. And that takeout order? It tastes way better now."
+}
