@@ -1,0 +1,146 @@
+{
+ "titulo": "The Morning Coffee Trap",
+ "protagonista": "Jake",
+ "personaje": "hombre",
+ "situacion": "Pedir café y desayuno a domicilio antes de empezar la jornada de teletrabajo.",
+ "supuestos": "$20 por pedido de café y desayuno con gastos y propina, 3 veces por semana durante 52 semanas.",
+ "cuentas": [
+  {
+   "nombre": "Gasto anual desayuno",
+   "operacion": "20*3*52",
+   "resultado": 3120
+  },
+  {
+   "nombre": "Ahorro anual con reto",
+   "operacion": "20*2*52",
+   "resultado": 2080
+  }
+ ],
+ "beats": [
+  {
+   "fase": "dato_imposible",
+   "texto": "Jake spent three thousand one hundred twenty dollars ordering coffee and breakfast before working from home.",
+   "planos": [
+    {
+     "tipo": "cifra",
+     "empieza_en": "Jake",
+     "expresion": "neutral",
+     "lugar": "salon",
+     "cifra": "$3,120",
+     "quien": "protagonista",
+     "rotulo": "Yearly breakfast delivery"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "three",
+     "expresion": "susto",
+     "lugar": "salon",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "movil",
+     "empieza_en": "ordering",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "cifra": "$20",
+     "quien": "protagonista",
+     "rotulo": "Breakfast delivery app"
+    }
+   ]
+  },
+  {
+   "fase": "empeora",
+   "texto": "Every morning before logging on, he felt too tired to cook. Delivery bags kept piling up by his computer.",
+   "planos": [
+    {
+     "tipo": "ordenador",
+     "empieza_en": "Every",
+     "expresion": "preocupada",
+     "lugar": "oficina",
+     "quien": "protagonista"
+    },
+    {
+     "tipo": "bolsas_acumulan",
+     "empieza_en": "Delivery",
+     "expresion": "preocupada",
+     "lugar": "salon"
+    }
+   ]
+  },
+  {
+   "fase": "giro",
+   "texto": "He checked his bank account and realized twenty dollars three days a week was draining his savings.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "He",
+     "expresion": "susto",
+     "lugar": "salon",
+     "cifra": "$3,120",
+     "quien": "protagonista",
+     "rotulo": "Bank statement"
+    },
+    {
+     "tipo": "cara",
+     "empieza_en": "twenty",
+     "expresion": "preocupada",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  },
+  {
+   "fase": "resolucion",
+   "texto": "With Saveout, Jake challenged himself to order only once a week, saving two thousand eighty dollars a year.",
+   "planos": [
+    {
+     "tipo": "movil",
+     "empieza_en": "With",
+     "expresion": "contenta",
+     "lugar": "salon",
+     "cifra": "$2,080",
+     "quien": "protagonista",
+     "rotulo": "Saveout Challenge"
+    },
+    {
+     "tipo": "bolsas_desaparecen",
+     "empieza_en": "saving",
+     "expresion": "aliviada",
+     "lugar": "salon"
+    },
+    {
+     "tipo": "cifra",
+     "empieza_en": "dollars",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "cifra": "$2,080",
+     "quien": "protagonista",
+     "rotulo": "Yearly savings"
+    }
+   ]
+  },
+  {
+   "fase": "final",
+   "texto": "Now his homemade coffee tastes like pure victory.",
+   "planos": [
+    {
+     "tipo": "cara",
+     "empieza_en": "Now",
+     "expresion": "feliz",
+     "lugar": "salon",
+     "quien": "protagonista"
+    }
+   ]
+  }
+ ],
+ "descripcion_redes": "Ordering coffee before remote work adds up faster than you think. Cut back easy with Saveout and keep your hard-earned cash! #Saveout #WorkFromHome #BudgetingHacks #SaveMoney #MorningRoutine",
+ "hora": "dia",
+ "reparto": [],
+ "formato": "rapido",
+ "tema": "El desayuno y el café a domicilio antes de empezar a teletrabajar",
+ "mercado": "US",
+ "idioma": "en",
+ "modelo": "gemini-3.5-flash",
+ "fecha": "2027-01-02",
+ "texto": "Jake spent three thousand one hundred twenty dollars ordering coffee and breakfast before working from home. Every morning before logging on, he felt too tired to cook. Delivery bags kept piling up by his computer. He checked his bank account and realized twenty dollars three days a week was draining his savings. With Saveout, Jake challenged himself to order only once a week, saving two thousand eighty dollars a year. Now his homemade coffee tastes like pure victory."
+}
